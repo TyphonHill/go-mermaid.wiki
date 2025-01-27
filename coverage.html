@@ -3,7 +3,7 @@
 <html>
 	<head>
 		<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-		<title>flowchart: Go Coverage Report</title>
+		<title>classdiagram: Go Coverage Report</title>
 		<style>
 			body {
 				background: black;
@@ -55,17 +55,31 @@
 			<div id="nav">
 				<select id="files">
 				
-				<option value="file0">github.com/BruceNocentini13/go-mermaid/flowchart/class.go (100.0%)</option>
+				<option value="file0">github.com/TyphonHill/go-mermaid/classdiagram/class.go (100.0%)</option>
 				
-				<option value="file1">github.com/BruceNocentini13/go-mermaid/flowchart/flowchart.go (100.0%)</option>
+				<option value="file1">github.com/TyphonHill/go-mermaid/classdiagram/classdiagram.go (100.0%)</option>
 				
-				<option value="file2">github.com/BruceNocentini13/go-mermaid/flowchart/link.go (100.0%)</option>
+				<option value="file2">github.com/TyphonHill/go-mermaid/classdiagram/field.go (100.0%)</option>
 				
-				<option value="file3">github.com/BruceNocentini13/go-mermaid/flowchart/node.go (100.0%)</option>
+				<option value="file3">github.com/TyphonHill/go-mermaid/classdiagram/method.go (100.0%)</option>
 				
-				<option value="file4">github.com/BruceNocentini13/go-mermaid/flowchart/nodestyle.go (100.0%)</option>
+				<option value="file4">github.com/TyphonHill/go-mermaid/classdiagram/namespace.go (100.0%)</option>
 				
-				<option value="file5">github.com/BruceNocentini13/go-mermaid/flowchart/subgraph.go (100.0%)</option>
+				<option value="file5">github.com/TyphonHill/go-mermaid/classdiagram/note.go (100.0%)</option>
+				
+				<option value="file6">github.com/TyphonHill/go-mermaid/classdiagram/relation.go (100.0%)</option>
+				
+				<option value="file7">github.com/TyphonHill/go-mermaid/flowchart/class.go (100.0%)</option>
+				
+				<option value="file8">github.com/TyphonHill/go-mermaid/flowchart/flowchart.go (100.0%)</option>
+				
+				<option value="file9">github.com/TyphonHill/go-mermaid/flowchart/link.go (100.0%)</option>
+				
+				<option value="file10">github.com/TyphonHill/go-mermaid/flowchart/node.go (100.0%)</option>
+				
+				<option value="file11">github.com/TyphonHill/go-mermaid/flowchart/nodestyle.go (100.0%)</option>
+				
+				<option value="file12">github.com/TyphonHill/go-mermaid/flowchart/subgraph.go (100.0%)</option>
 				
 				</select>
 			</div>
@@ -79,7 +93,482 @@
 		</div>
 		<div id="content">
 		
-		<pre class="file" id="file0" style="display: none">package flowchart
+		<pre class="file" id="file0" style="display: none">package classdiagram
+
+import (
+        "fmt"
+        "strings"
+)
+
+type classAnnotation string
+
+const (
+        ClassAnnotationNone        classAnnotation = ""
+        ClassAnnotationInterface   classAnnotation = "&lt;&lt;Interface&gt;&gt;"
+        ClassAnnotationAbstract    classAnnotation = "&lt;&lt;Abstract&gt;&gt;"
+        ClassAnnotationService     classAnnotation = "&lt;&lt;Service&gt;&gt;"
+        ClassAnnotationEnumeration classAnnotation = "&lt;&lt;Enumeration&gt;&gt;"
+)
+
+const (
+        baseClassStartString      string = "\tclass %s%s{\n"
+        baseClassEndString        string = "\t}\n"
+        baseClassLabelString      string = "[\"%s\"]"
+        baseClassAnnotationString string = "\t\t%s\n"
+        baseClassMemberString     string = "\t%s\n"
+)
+
+type Class struct {
+        Name       string
+        Label      string
+        Annotation classAnnotation
+        methods    []*Method
+        fields     []*Field
+}
+
+// Creates a new Class and sets default values to some attributes
+func NewClass(name string) (newClass *Class) <span class="cov8" title="1">{
+        newClass = &amp;Class{
+                Name: name,
+        }
+
+        return
+}</span>
+
+func (c *Class) AddMethod(name string) (newMethod *Method) <span class="cov8" title="1">{
+        newMethod = NewMethod(name)
+
+        c.methods = append(c.methods, newMethod)
+
+        return
+}</span>
+
+func (c *Class) AddField(fieldName string, fieldType string) (newField *Field) <span class="cov8" title="1">{
+        newField = NewField(fieldName, fieldType)
+
+        c.fields = append(c.fields, newField)
+
+        return
+}</span>
+
+func (c *Class) String(curIndentation string) string <span class="cov8" title="1">{
+        var sb strings.Builder
+
+        label := ""
+        if len(c.Label) &gt; 0 </span><span class="cov8" title="1">{
+                label = fmt.Sprintf(string(baseClassLabelString), c.Label)
+        }</span>
+
+        <span class="cov8" title="1">sb.WriteString(fmt.Sprintf(curIndentation, fmt.Sprintf(string(baseClassStartString), c.Name, label)))
+
+        if c.Annotation != ClassAnnotationNone </span><span class="cov8" title="1">{
+                sb.WriteString(fmt.Sprintf(curIndentation, fmt.Sprintf(string(baseClassAnnotationString), string(c.Annotation))))
+        }</span>
+
+        <span class="cov8" title="1">for _, field := range c.fields </span><span class="cov8" title="1">{
+                sb.WriteString(fmt.Sprintf(curIndentation, fmt.Sprintf(string(baseClassMemberString), field.String())))
+        }</span>
+
+        <span class="cov8" title="1">for _, method := range c.methods </span><span class="cov8" title="1">{
+                sb.WriteString(fmt.Sprintf(curIndentation, fmt.Sprintf(string(baseClassMemberString), method.String())))
+        }</span>
+
+        <span class="cov8" title="1">sb.WriteString(fmt.Sprintf(curIndentation, baseClassEndString))
+
+        return sb.String()</span>
+}
+</pre>
+		
+		<pre class="file" id="file1" style="display: none">package classdiagram
+
+import (
+        "fmt"
+        "strings"
+)
+
+type classDiagramDirection string
+
+// List of possible Class Diagram directions.
+// Reference: https://mermaid.js.org/syntax/classDiagram.html#setting-the-direction-of-the-diagram
+const (
+        ClassDiagramDirectionTopToBottom classDiagramDirection = "TB"
+        ClassDiagramDirectionBottomUp    classDiagramDirection = "BT"
+        ClassDiagramDirectionRightLeft   classDiagramDirection = "RL"
+        ClassDiagramDirectionLeftRight   classDiagramDirection = "LR"
+)
+
+const (
+        baseClassDiagramTitleString     string = "---\ntitle: %s\n---\n\n"
+        baseClassDiagramString          string = "classDiagram\n"
+        baseClassDiagramDirectionString string = "\tdirection %s\n"
+)
+
+type ClassDiagram struct {
+        Title      string
+        Direction  classDiagramDirection
+        namespaces []*Namespace
+        notes      []*Note
+        classes    []*Class
+        relations  []*Relation
+}
+
+func NewClassDiagram() (newClassDiagram *ClassDiagram) <span class="cov8" title="1">{
+        newClassDiagram = &amp;ClassDiagram{
+                Direction: ClassDiagramDirectionTopToBottom,
+        }
+
+        return
+}</span>
+
+func (cd *ClassDiagram) String() string <span class="cov8" title="1">{
+        var sb strings.Builder
+
+        if len(cd.Title) &gt; 0 </span><span class="cov8" title="1">{
+                sb.WriteString(fmt.Sprintf(string(baseClassDiagramTitleString), cd.Title))
+        }</span>
+
+        <span class="cov8" title="1">sb.WriteString(baseClassDiagramString)
+
+        sb.WriteString(fmt.Sprintf(string(baseClassDiagramDirectionString), string(cd.Direction)))
+
+        for _, note := range cd.notes </span><span class="cov8" title="1">{
+                sb.WriteString(note.String())
+        }</span>
+
+        <span class="cov8" title="1">for _, namespace := range cd.namespaces </span><span class="cov8" title="1">{
+                sb.WriteString(namespace.String())
+        }</span>
+
+        <span class="cov8" title="1">for _, class := range cd.classes </span><span class="cov8" title="1">{
+                sb.WriteString(class.String("%s"))
+        }</span>
+
+        <span class="cov8" title="1">for _, relation := range cd.relations </span><span class="cov8" title="1">{
+                sb.WriteString(relation.String())
+        }</span>
+
+        <span class="cov8" title="1">return sb.String()</span>
+}
+
+func (cd *ClassDiagram) AddNamespace(name string) (newNamespace *Namespace) <span class="cov8" title="1">{
+        newNamespace = NewNamespace(name)
+
+        cd.namespaces = append(cd.namespaces, newNamespace)
+
+        return
+}</span>
+
+func (cd *ClassDiagram) AddNote(text string, class *Class) <span class="cov8" title="1">{
+        newNote := NewNote(text, class)
+
+        cd.notes = append(cd.notes, newNote)
+}</span>
+
+func (cd *ClassDiagram) AddClass(name string, namespace *Namespace) (newClass *Class) <span class="cov8" title="1">{
+        if namespace == nil </span><span class="cov8" title="1">{
+                newClass = NewClass(name)
+                cd.classes = append(cd.classes, newClass)
+        }</span> else<span class="cov8" title="1"> {
+                newClass = namespace.AddClass(name)
+        }</span>
+
+        <span class="cov8" title="1">return</span>
+}
+
+func (cd *ClassDiagram) AddRelation(classA *Class, classB *Class) (newRelation *Relation) <span class="cov8" title="1">{
+        newRelation = NewRelation(classA, classB)
+
+        cd.relations = append(cd.relations, newRelation)
+
+        return
+}</span>
+</pre>
+		
+		<pre class="file" id="file2" style="display: none">package classdiagram
+
+import (
+        "fmt"
+        "strings"
+)
+
+type fieldVisibility string
+type fieldClassifier string
+
+const (
+        FieldVisibilityPublic    fieldVisibility = "+"
+        FieldVisibilityPrivate   fieldVisibility = "-"
+        FieldVisibilityProtected fieldVisibility = "#"
+        FieldVisibilityInternal  fieldVisibility = "~"
+)
+
+const (
+        FieldClassifierStatic fieldClassifier = "$"
+)
+
+const (
+        baseFieldBaseString  string = "\t%s%s %s%s"
+        baseFieldParamString string = "%s:%s,"
+)
+
+type Field struct {
+        Name       string
+        Type       string
+        Visibility fieldVisibility
+        Classifier fieldClassifier
+}
+
+func NewField(fieldName string, fieldType string) (newField *Field) <span class="cov8" title="1">{
+        newField = &amp;Field{
+                Name:       fieldName,
+                Type:       fieldType,
+                Visibility: FieldVisibilityPublic,
+        }
+
+        return
+}</span>
+
+func (m *Field) String() string <span class="cov8" title="1">{
+        var sb strings.Builder
+
+        sb.WriteString(fmt.Sprintf(string(baseFieldBaseString), m.Visibility, m.Type, m.Name, m.Classifier))
+
+        return sb.String()
+}</span>
+</pre>
+		
+		<pre class="file" id="file3" style="display: none">package classdiagram
+
+import (
+        "fmt"
+        "strings"
+)
+
+type methodVisibility string
+type methodClassifier string
+
+const (
+        MethodVisibilityPublic    methodVisibility = "+"
+        MethodVisibilityPrivate   methodVisibility = "-"
+        MethodVisibilityProtected methodVisibility = "#"
+        MethodVisibilityInternal  methodVisibility = "~"
+)
+
+const (
+        MethodClassifierAbstract methodClassifier = "*"
+        MethodClassifierStatic   methodClassifier = "$"
+)
+
+const (
+        baseMethodBaseString  string = "\t%s%s(%s)%s %s"
+        baseMethodParamString string = "%s:%s,"
+)
+
+type Parameter struct {
+        Name string
+        Type string
+}
+
+type Method struct {
+        Name       string
+        Parameters []Parameter
+        ReturnType string
+        Visibility methodVisibility
+        Classifier methodClassifier
+}
+
+func NewMethod(name string) (newMethod *Method) <span class="cov8" title="1">{
+        newMethod = &amp;Method{
+                Name:       name,
+                Visibility: MethodVisibilityPublic,
+        }
+
+        return
+}</span>
+
+func (m *Method) AddParameter(paramName string, paramType string) <span class="cov8" title="1">{
+        m.Parameters = append(m.Parameters, Parameter{Name: paramName, Type: paramType})
+}</span>
+
+func (m *Method) String() string <span class="cov8" title="1">{
+        var sb strings.Builder
+
+        params := ""
+        for _, param := range m.Parameters </span><span class="cov8" title="1">{
+                params += fmt.Sprintf(string(baseMethodParamString), param.Name, param.Type)
+        }</span>
+        <span class="cov8" title="1">params = strings.Trim(params, ",")
+
+        sb.WriteString(fmt.Sprintf(string(baseMethodBaseString), m.Visibility, m.Name, params, m.Classifier, m.ReturnType))
+
+        return sb.String()</span>
+}
+</pre>
+		
+		<pre class="file" id="file4" style="display: none">package classdiagram
+
+import (
+        "fmt"
+        "strings"
+)
+
+const (
+        baseNamespaceStartString string = "\tnamespace %s{\n"
+        baseNamespaceEndString   string = "\t}\n"
+)
+
+type Namespace struct {
+        Name    string
+        classes []*Class
+}
+
+func NewNamespace(name string) (newNamespace *Namespace) <span class="cov8" title="1">{
+        newNamespace = &amp;Namespace{
+                Name: name,
+        }
+
+        return
+}</span>
+
+func (n *Namespace) AddClass(name string) (newClass *Class) <span class="cov8" title="1">{
+        newClass = NewClass(name)
+
+        n.classes = append(n.classes, newClass)
+
+        return
+}</span>
+
+func (n *Namespace) String() string <span class="cov8" title="1">{
+        var sb strings.Builder
+
+        if len(n.classes) &gt; 0 </span><span class="cov8" title="1">{
+                sb.WriteString(fmt.Sprintf(string(baseNamespaceStartString), n.Name))
+
+                for _, class := range n.classes </span><span class="cov8" title="1">{
+                        sb.WriteString(class.String("\t%s"))
+                }</span>
+
+                <span class="cov8" title="1">sb.WriteString(baseNamespaceEndString)</span>
+        }
+
+        <span class="cov8" title="1">return sb.String()</span>
+}
+</pre>
+		
+		<pre class="file" id="file5" style="display: none">package classdiagram
+
+import (
+        "fmt"
+        "strings"
+)
+
+const (
+        baseDiagramNoteString string = "\tnote \"%s\"\n"
+        baseClassNoteString   string = "\tnote for %s \"%s\"\n"
+)
+
+type Note struct {
+        Text  string
+        Class *Class
+}
+
+func NewNote(text string, class *Class) (newNote *Note) <span class="cov8" title="1">{
+        newNote = &amp;Note{
+                Text:  text,
+                Class: class,
+        }
+
+        return
+}</span>
+
+func (n *Note) String() string <span class="cov8" title="1">{
+        var sb strings.Builder
+
+        if n.Class == nil </span><span class="cov8" title="1">{
+                sb.WriteString(fmt.Sprintf(string(baseDiagramNoteString), n.Text))
+        }</span> else<span class="cov8" title="1"> {
+                sb.WriteString(fmt.Sprintf(string(baseClassNoteString), n.Class.Name, n.Text))
+        }</span>
+
+        <span class="cov8" title="1">return sb.String()</span>
+}
+</pre>
+		
+		<pre class="file" id="file6" style="display: none">package classdiagram
+
+import (
+        "fmt"
+        "strings"
+)
+
+type relationType string
+type relationLink string
+type relationCardinality string
+
+const (
+        RelationTypeAssociation     relationType = "&gt;"
+        RelationTypeAssociationLeft relationType = "&lt;"
+        RelationTypeInheritance     relationType = "|&gt;"
+        RelationTypeInheritanceLeft relationType = "&lt;|"
+        RelationTypeComposition     relationType = "*"
+        RelationTypeAggregation     relationType = "o"
+)
+
+const (
+        RelationLinkSolid  relationLink = "--"
+        RelationLinkDashed relationLink = ".."
+)
+
+const (
+        RelationCardinalityOnlyOne   relationCardinality = "\"1\""
+        RelationCardinalityZeroOrOne relationCardinality = "\"0..1\""
+        RelationCardinalityOneOrMore relationCardinality = "\"1..*\""
+        RelationCardinalityMany      relationCardinality = "\"*\""
+        RelationCardinalityN         relationCardinality = "\"n\""
+        RelationCardinalityZeroToN   relationCardinality = "\"0..n\""
+        RelationCardinalityOneToN    relationCardinality = "\"1..n\""
+)
+
+const (
+        baseRelationString     string = "\t%s %s%s%s%s%s %s%s\n"
+        baseRelationTextString string = " : %s"
+)
+
+type Relation struct {
+        ClassA              *Class
+        ClassB              *Class
+        RelationToClassA    relationType
+        RelationToClassB    relationType
+        CardinalityToClassA relationCardinality
+        CardinalityToClassB relationCardinality
+        Link                relationLink
+        Label               string
+}
+
+func NewRelation(classA *Class, classB *Class) (newRelation *Relation) <span class="cov8" title="1">{
+        newRelation = &amp;Relation{
+                ClassA: classA,
+                ClassB: classB,
+                Link:   RelationLinkSolid,
+        }
+
+        return
+}</span>
+
+func (r *Relation) String() string <span class="cov8" title="1">{
+        var sb strings.Builder
+
+        label := ""
+        if len(r.Label) &gt; 0 </span><span class="cov8" title="1">{
+                label = fmt.Sprintf(string(baseRelationTextString), r.Label)
+        }</span>
+
+        <span class="cov8" title="1">sb.WriteString(fmt.Sprintf(string(baseRelationString), r.ClassA.Name, r.CardinalityToClassA, r.RelationToClassA, r.Link, r.RelationToClassB, r.CardinalityToClassB, r.ClassB.Name, label))
+
+        return sb.String()</span>
+}
+</pre>
+		
+		<pre class="file" id="file7" style="display: none">package flowchart
 
 import (
         "fmt"
@@ -119,7 +608,7 @@ func (c *Class) String() string <span class="cov8" title="1">{
 }
 </pre>
 		
-		<pre class="file" id="file1" style="display: none">package flowchart
+		<pre class="file" id="file8" style="display: none">package flowchart
 
 import (
         "fmt"
@@ -267,7 +756,7 @@ func (f *Flowchart) AddClass(name string) (newClass *Class) <span class="cov8" t
 }</span>
 </pre>
 		
-		<pre class="file" id="file2" style="display: none">package flowchart
+		<pre class="file" id="file9" style="display: none">package flowchart
 
 import (
         "fmt"
@@ -347,7 +836,7 @@ func (l *Link) String() string <span class="cov8" title="1">{
 }
 </pre>
 		
-		<pre class="file" id="file3" style="display: none">package flowchart
+		<pre class="file" id="file10" style="display: none">package flowchart
 
 import (
         "fmt"
@@ -419,7 +908,7 @@ func (n *Node) String() string <span class="cov8" title="1">{
 }
 </pre>
 		
-		<pre class="file" id="file4" style="display: none">package flowchart
+		<pre class="file" id="file11" style="display: none">package flowchart
 
 import (
         "fmt"
@@ -480,7 +969,7 @@ func (n *NodeStyle) String() string <span class="cov8" title="1">{
 }
 </pre>
 		
-		<pre class="file" id="file5" style="display: none">package flowchart
+		<pre class="file" id="file12" style="display: none">package flowchart
 
 import (
         "fmt"
