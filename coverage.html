@@ -1273,7 +1273,7 @@ func (s *Subgraph) String(curIndentation string) string <span class="cov8" title
 }
 </pre>
 		
-		<pre class="file" id="file13" style="display: none">package sequence_diagram
+		<pre class="file" id="file13" style="display: none">package sequencediagram
 
 // ActorType represents the visual representation of an actor in a sequence diagram.
 type ActorType string
@@ -1301,7 +1301,7 @@ func NewActor(id, name string, actorType ActorType) *Actor <span class="cov8" ti
 }</span>
 </pre>
 		
-		<pre class="file" id="file14" style="display: none">package sequence_diagram
+		<pre class="file" id="file14" style="display: none">package sequencediagram
 
 // MessageType represents the different types of messages in a sequence diagram.
 type MessageType string
@@ -1354,7 +1354,7 @@ func (m *Message) AddNestedMessage(from, to *Actor, msgType MessageType, text st
 }</span>
 </pre>
 		
-		<pre class="file" id="file15" style="display: none">package sequence_diagram
+		<pre class="file" id="file15" style="display: none">package sequencediagram
 
 // NotePosition represents the positioning of a note in a sequence diagram.
 type NotePosition string
@@ -1383,7 +1383,7 @@ func NewNote(position NotePosition, text string, actors ...*Actor) *Note <span c
 }</span>
 </pre>
 		
-		<pre class="file" id="file16" style="display: none">package sequence_diagram
+		<pre class="file" id="file16" style="display: none">package sequencediagram
 
 import (
         "fmt"
