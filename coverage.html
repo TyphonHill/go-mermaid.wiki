@@ -126,6 +126,8 @@ const (
         baseClassMemberString     string = "\t%s\n"
 )
 
+// Class represents a class in the Mermaid class diagram,
+// containing information about its name, label, annotation, methods, and fields.
 type Class struct {
         Name       string
         Label      string
@@ -134,7 +136,8 @@ type Class struct {
         fields     []*Field
 }
 
-// Creates a new Class and sets default values to some attributes
+// NewClass creates a new Class with the given name.
+// It initializes the class with default values and returns a pointer to the new Class.
 func NewClass(name string) (newClass *Class) <span class="cov8" title="1">{
         newClass = &amp;Class{
                 Name: name,
@@ -143,6 +146,8 @@ func NewClass(name string) (newClass *Class) <span class="cov8" title="1">{
         return
 }</span>
 
+// AddMethod creates and adds a new method to the class.
+// It returns the newly created Method, allowing for further configuration.
 func (c *Class) AddMethod(name string) (newMethod *Method) <span class="cov8" title="1">{
         newMethod = NewMethod(name)
 
@@ -151,6 +156,8 @@ func (c *Class) AddMethod(name string) (newMethod *Method) <span class="cov8" ti
         return
 }</span>
 
+// AddField creates and adds a new field to the class.
+// It returns the newly created Field, allowing for further configuration.
 func (c *Class) AddField(fieldName string, fieldType string) (newField *Field) <span class="cov8" title="1">{
         newField = NewField(fieldName, fieldType)
 
@@ -159,6 +166,9 @@ func (c *Class) AddField(fieldName string, fieldType string) (newField *Field) <
         return
 }</span>
 
+// String generates the Mermaid syntax representation of the class.
+// The curIndentation parameter allows for nested formatting of the class diagram.
+// It includes the class name, label, annotation, fields, and methods.
 func (c *Class) String(curIndentation string) string <span class="cov8" title="1">{
         var sb strings.Builder
 
@@ -213,6 +223,8 @@ const (
         baseClassDiagramDirectionString string = "\tdirection %s\n"
 )
 
+// ClassDiagram represents a Mermaid class diagram with various diagram components
+// such as classes, namespaces, relations, and notes.
 type ClassDiagram struct {
         Title         string
         Direction     classDiagramDirection
@@ -223,16 +235,20 @@ type ClassDiagram struct {
         markdownFence bool
 }
 
-// EnableMarkdownFence enables markdown fencing in the output
+// EnableMarkdownFence enables markdown code fencing for the diagram output,
+// which adds ```mermaid markers when converting the diagram to a string.
 func (cd *ClassDiagram) EnableMarkdownFence() <span class="cov8" title="1">{
         cd.markdownFence = true
 }</span>
 
-// DisableMarkdownFence disables markdown fencing in the output
+// DisableMarkdownFence disables markdown code fencing for the diagram output,
+// removing the ```mermaid markers when converting the diagram to a string.
 func (cd *ClassDiagram) DisableMarkdownFence() <span class="cov8" title="1">{
         cd.markdownFence = false
 }</span>
 
+// NewClassDiagram creates and returns a new ClassDiagram with default settings.
+// The default direction is set to top-to-bottom.
 func NewClassDiagram() (newClassDiagram *ClassDiagram) <span class="cov8" title="1">{
         newClassDiagram = &amp;ClassDiagram{
                 Direction: ClassDiagramDirectionTopToBottom,
@@ -241,10 +257,11 @@ func NewClassDiagram() (newClassDiagram *ClassDiagram) <span class="cov8" title=
         return
 }</span>
 
+// String generates the Mermaid syntax representation of the class diagram.
+// It includes title, direction, notes, namespaces, classes, and relations.
 func (cd *ClassDiagram) String() string <span class="cov8" title="1">{
         var sb strings.Builder
 
-        // Add markdown fence if enabled
         if cd.markdownFence </span><span class="cov8" title="1">{
                 sb.WriteString("```mermaid\n")
         }</span>
@@ -273,7 +290,6 @@ func (cd *ClassDiagram) String() string <span class="cov8" title="1">{
                 sb.WriteString(relation.String())
         }</span>
 
-        // Close markdown fence if enabled
         <span class="cov8" title="1">if cd.markdownFence </span><span class="cov8" title="1">{
                 sb.WriteString("```\n")
         }</span>
@@ -281,28 +297,24 @@ func (cd *ClassDiagram) String() string <span class="cov8" title="1">{
         <span class="cov8" title="1">return sb.String()</span>
 }
 
-// RenderToFile saves the diagram to a file at the specified path
-// If the file extension is .md, markdown fencing is automatically enabled
+// RenderToFile saves the diagram to a file at the specified path.
+// If the file extension is .md, markdown fencing is automatically enabled.
+// It creates the directory if it does not exist and writes the diagram content.
 func (cd *ClassDiagram) RenderToFile(path string) error <span class="cov8" title="1">{
-        // Create directory if it doesn't exist
         dir := filepath.Dir(path)
         if err := os.MkdirAll(dir, 0755); err != nil </span><span class="cov0" title="0">{
                 return fmt.Errorf("failed to create directory: %w", err)
         }</span>
 
-        // If file has .md extension, enable markdown fencing
         <span class="cov8" title="1">originalFenceState := cd.markdownFence
         if strings.ToLower(filepath.Ext(path)) == ".md" </span><span class="cov8" title="1">{
                 cd.EnableMarkdownFence()
         }</span>
 
-        // Generate diagram content
         <span class="cov8" title="1">content := cd.String()
 
-        // Restore original fence state
         cd.markdownFence = originalFenceState
 
-        // Write to file
         if err := os.WriteFile(path, []byte(content), 0644); err != nil </span><span class="cov8" title="1">{
                 return fmt.Errorf("failed to write file: %w", err)
         }</span>
@@ -310,6 +322,8 @@ func (cd *ClassDiagram) RenderToFile(path string) error <span class="cov8" title
         <span class="cov8" title="1">return nil</span>
 }
 
+// AddNamespace creates and adds a new namespace to the class diagram.
+// It returns the newly created Namespace.
 func (cd *ClassDiagram) AddNamespace(name string) (newNamespace *Namespace) <span class="cov8" title="1">{
         newNamespace = NewNamespace(name)
 
@@ -318,12 +332,17 @@ func (cd *ClassDiagram) AddNamespace(name string) (newNamespace *Namespace) <spa
         return
 }</span>
 
+// AddNote creates and adds a new note to the class diagram.
+// The note can be associated with a specific class or be a general diagram note.
 func (cd *ClassDiagram) AddNote(text string, class *Class) <span class="cov8" title="1">{
         newNote := NewNote(text, class)
 
         cd.notes = append(cd.notes, newNote)
 }</span>
 
+// AddClass creates and adds a new class to the class diagram.
+// If namespace is nil, the class is added directly to the diagram.
+// Returns the newly created Class.
 func (cd *ClassDiagram) AddClass(name string, namespace *Namespace) (newClass *Class) <span class="cov8" title="1">{
         if namespace == nil </span><span class="cov8" title="1">{
                 newClass = NewClass(name)
@@ -335,6 +354,8 @@ func (cd *ClassDiagram) AddClass(name string, namespace *Namespace) (newClass *C
         <span class="cov8" title="1">return</span>
 }
 
+// AddRelation creates and adds a new relation between two classes.
+// Returns the newly created Relation.
 func (cd *ClassDiagram) AddRelation(classA *Class, classB *Class) (newRelation *Relation) <span class="cov8" title="1">{
         newRelation = NewRelation(classA, classB)
 
@@ -351,9 +372,13 @@ import (
         "strings"
 )
 
+// fieldVisibility represents the access modifier for a field in a class diagram.
 type fieldVisibility string
+
+// fieldClassifier represents additional modifiers for a field, such as static.
 type fieldClassifier string
 
+// Field visibility constants define the access levels for class fields.
 const (
         FieldVisibilityPublic    fieldVisibility = "+"
         FieldVisibilityPrivate   fieldVisibility = "-"
@@ -361,15 +386,19 @@ const (
         FieldVisibilityInternal  fieldVisibility = "~"
 )
 
+// Field classifier constants define additional field characteristics.
 const (
         FieldClassifierStatic fieldClassifier = "$"
 )
 
+// Formatting constants for field string representation.
 const (
         baseFieldBaseString  string = "\t%s%s %s%s"
         baseFieldParamString string = "%s:%s,"
 )
 
+// Field represents a field (attribute) in a class diagram.
+// It contains information about the field's name, type, visibility, and classifier.
 type Field struct {
         Name       string
         Type       string
@@ -377,6 +406,8 @@ type Field struct {
         Classifier fieldClassifier
 }
 
+// NewField creates a new Field with the given name and type.
+// It initializes the field with default public visibility.
 func NewField(fieldName string, fieldType string) (newField *Field) <span class="cov8" title="1">{
         newField = &amp;Field{
                 Name:       fieldName,
@@ -387,6 +418,8 @@ func NewField(fieldName string, fieldType string) (newField *Field) <span class=
         return
 }</span>
 
+// String generates the Mermaid syntax representation of the field.
+// It includes the field's visibility, type, name, and classifier.
 func (m *Field) String() string <span class="cov8" title="1">{
         var sb strings.Builder
 
@@ -403,9 +436,13 @@ import (
         "strings"
 )
 
+// methodVisibility represents the access modifier for a method in a class diagram.
 type methodVisibility string
+
+// methodClassifier represents additional modifiers for a method, such as abstract or static.
 type methodClassifier string
 
+// Method visibility constants define the access levels for class methods.
 const (
         MethodVisibilityPublic    methodVisibility = "+"
         MethodVisibilityPrivate   methodVisibility = "-"
@@ -413,21 +450,27 @@ const (
         MethodVisibilityInternal  methodVisibility = "~"
 )
 
+// Method classifier constants define additional method characteristics.
 const (
         MethodClassifierAbstract methodClassifier = "*"
         MethodClassifierStatic   methodClassifier = "$"
 )
 
+// Formatting constants for method string representation.
 const (
         baseMethodBaseString  string = "\t%s%s(%s)%s %s"
         baseMethodParamString string = "%s:%s,"
 )
 
+// Parameter represents a single parameter in a method signature.
 type Parameter struct {
         Name string
         Type string
 }
 
+// Method represents a method in a class diagram.
+// It contains information about the method's name, parameters, return type,
+// visibility, and classifier.
 type Method struct {
         Name       string
         Parameters []Parameter
@@ -436,6 +479,8 @@ type Method struct {
         Classifier methodClassifier
 }
 
+// NewMethod creates a new Method with the given name.
+// It initializes the method with default public visibility.
 func NewMethod(name string) (newMethod *Method) <span class="cov8" title="1">{
         newMethod = &amp;Method{
                 Name:       name,
@@ -445,10 +490,13 @@ func NewMethod(name string) (newMethod *Method) <span class="cov8" title="1">{
         return
 }</span>
 
+// AddParameter adds a new parameter to the method's parameter list.
 func (m *Method) AddParameter(paramName string, paramType string) <span class="cov8" title="1">{
         m.Parameters = append(m.Parameters, Parameter{Name: paramName, Type: paramType})
 }</span>
 
+// String generates the Mermaid syntax representation of the method.
+// It includes the method's visibility, name, parameters, classifier, and return type.
 func (m *Method) String() string <span class="cov8" title="1">{
         var sb strings.Builder
 
@@ -471,16 +519,21 @@ import (
         "strings"
 )
 
+// Namespace constants for formatting the Mermaid syntax representation.
 const (
         baseNamespaceStartString string = "\tnamespace %s{\n"
         baseNamespaceEndString   string = "\t}\n"
 )
 
+// Namespace represents a grouping of related classes in a class diagram.
+// It contains a name and a collection of classes within that namespace.
 type Namespace struct {
         Name    string
         classes []*Class
 }
 
+// NewNamespace creates a new Namespace with the given name.
+// It initializes an empty collection of classes.
 func NewNamespace(name string) (newNamespace *Namespace) <span class="cov8" title="1">{
         newNamespace = &amp;Namespace{
                 Name: name,
@@ -489,6 +542,8 @@ func NewNamespace(name string) (newNamespace *Namespace) <span class="cov8" titl
         return
 }</span>
 
+// AddClass creates and adds a new class to the namespace.
+// It returns the newly created Class, allowing for further configuration.
 func (n *Namespace) AddClass(name string) (newClass *Class) <span class="cov8" title="1">{
         newClass = NewClass(name)
 
@@ -497,6 +552,9 @@ func (n *Namespace) AddClass(name string) (newClass *Class) <span class="cov8" t
         return
 }</span>
 
+// String generates the Mermaid syntax representation of the namespace.
+// It includes the namespace name and all classes within the namespace.
+// If no classes exist, an empty string is returned.
 func (n *Namespace) String() string <span class="cov8" title="1">{
         var sb strings.Builder
 
@@ -521,16 +579,21 @@ import (
         "strings"
 )
 
+// Note constants for formatting the Mermaid syntax representation.
 const (
         baseDiagramNoteString string = "\tnote \"%s\"\n"
         baseClassNoteString   string = "\tnote for %s \"%s\"\n"
 )
 
+// Note represents an annotation or comment in a class diagram.
+// It can be either a general diagram note or a note associated with a specific class.
 type Note struct {
         Text  string
         Class *Class
 }
 
+// NewNote creates a new Note with the given text and optional associated class.
+// If no class is provided, the note is treated as a general diagram note.
 func NewNote(text string, class *Class) (newNote *Note) <span class="cov8" title="1">{
         newNote = &amp;Note{
                 Text:  text,
@@ -540,6 +603,9 @@ func NewNote(text string, class *Class) (newNote *Note) <span class="cov8" title
         return
 }</span>
 
+// String generates the Mermaid syntax representation of the note.
+// If the note is associated with a class, it uses the class-specific note format.
+// Otherwise, it uses the general diagram note format.
 func (n *Note) String() string <span class="cov8" title="1">{
         var sb strings.Builder
 
@@ -560,10 +626,16 @@ import (
         "strings"
 )
 
+// relationType represents the type of relationship between classes.
 type relationType string
+
+// relationLink represents the visual style of the relationship line.
 type relationLink string
+
+// relationCardinality represents the multiplicity of the relationship.
 type relationCardinality string
 
+// Relationship type constants define different types of class relationships.
 const (
         RelationTypeAssociation     relationType = "&gt;"
         RelationTypeAssociationLeft relationType = "&lt;"
@@ -573,11 +645,13 @@ const (
         RelationTypeAggregation     relationType = "o"
 )
 
+// Relationship link constants define the line style for relationships.
 const (
         RelationLinkSolid  relationLink = "--"
         RelationLinkDashed relationLink = ".."
 )
 
+// Relationship cardinality constants define the multiplicity of relationships.
 const (
         RelationCardinalityOnlyOne   relationCardinality = "\"1\""
         RelationCardinalityZeroOrOne relationCardinality = "\"0..1\""
@@ -588,11 +662,15 @@ const (
         RelationCardinalityOneToN    relationCardinality = "\"1..n\""
 )
 
+// Formatting constants for relation string representation.
 const (
         baseRelationString     string = "\t%s %s%s%s%s%s %s%s\n"
         baseRelationTextString string = " : %s"
 )
 
+// Relation represents a relationship between two classes in a class diagram.
+// It includes information about the related classes, relationship types,
+// cardinalities, link style, and optional label.
 type Relation struct {
         ClassA              *Class
         ClassB              *Class
@@ -604,6 +682,8 @@ type Relation struct {
         Label               string
 }
 
+// NewRelation creates a new Relation between two classes.
+// It initializes the relation with a default solid link.
 func NewRelation(classA *Class, classB *Class) (newRelation *Relation) <span class="cov8" title="1">{
         newRelation = &amp;Relation{
                 ClassA: classA,
@@ -614,6 +694,8 @@ func NewRelation(classA *Class, classB *Class) (newRelation *Relation) <span cla
         return
 }</span>
 
+// String generates the Mermaid syntax representation of the relationship.
+// It includes the related classes, relationship types, cardinalities, link style, and optional label.
 func (r *Relation) String() string <span class="cov8" title="1">{
         var sb strings.Builder
 
