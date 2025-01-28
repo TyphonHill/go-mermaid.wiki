@@ -1275,20 +1275,23 @@ func (s *Subgraph) String(curIndentation string) string <span class="cov8" title
 		
 		<pre class="file" id="file13" style="display: none">package sequence_diagram
 
+// ActorType represents the visual representation of an actor in a sequence diagram.
 type ActorType string
 
+// Predefined actor types for sequence diagrams.
 const (
         ActorParticipant ActorType = "participant"
         ActorActor       ActorType = "actor"
 )
 
+// Actor represents an entity participating in a sequence diagram.
 type Actor struct {
         ID   string
         Name string
         Type ActorType
 }
 
-// Creates a new Actor with the specified properties
+// NewActor creates a new Actor with the specified properties.
 func NewActor(id, name string, actorType ActorType) *Actor <span class="cov8" title="1">{
         return &amp;Actor{
                 ID:   id,
@@ -1300,8 +1303,10 @@ func NewActor(id, name string, actorType ActorType) *Actor <span class="cov8" ti
 		
 		<pre class="file" id="file14" style="display: none">package sequence_diagram
 
+// MessageType represents the different types of messages in a sequence diagram.
 type MessageType string
 
+// Predefined message types for sequence diagrams.
 const (
         // Regular message types
         MessageSolid      MessageType = "--&gt;"   // Solid line
@@ -1320,15 +1325,17 @@ const (
         messageDestroy MessageType = "destroy"
 )
 
+// Message represents a communication between actors in a sequence diagram.
 type Message struct {
         From   *Actor
         To     *Actor
         Type   MessageType
         Text   string
         Nested []*Message
-        Note   *Note // For note support
+        Note   *Note
 }
 
+// NewMessage creates a new Message between two actors.
 func NewMessage(from, to *Actor, msgType MessageType, text string) *Message <span class="cov8" title="1">{
         return &amp;Message{
                 From:   from,
@@ -1339,6 +1346,7 @@ func NewMessage(from, to *Actor, msgType MessageType, text string) *Message <spa
         }
 }</span>
 
+// AddNestedMessage adds a nested message to the current message.
 func (m *Message) AddNestedMessage(from, to *Actor, msgType MessageType, text string) *Message <span class="cov8" title="1">{
         nested := NewMessage(from, to, msgType, text)
         m.Nested = append(m.Nested, nested)
@@ -1346,24 +1354,26 @@ func (m *Message) AddNestedMessage(from, to *Actor, msgType MessageType, text st
 }</span>
 </pre>
 		
-		<pre class="file" id="file15" style="display: none">// note.go
-package sequence_diagram
+		<pre class="file" id="file15" style="display: none">package sequence_diagram
 
+// NotePosition represents the positioning of a note in a sequence diagram.
 type NotePosition string
 
+// Predefined note positioning options.
 const (
         NoteLeft  NotePosition = "left of"
         NoteRight NotePosition = "right of"
         NoteOver  NotePosition = "over"
 )
 
+// Note represents an annotation or comment in a sequence diagram.
 type Note struct {
         Position NotePosition
         Text     string
-        Actors   []*Actor // For single actor notes, only the first actor is used
+        Actors   []*Actor
 }
 
-// NewNote creates a new Note with the specified properties
+// NewNote creates a new Note with the specified properties.
 func NewNote(position NotePosition, text string, actors ...*Actor) *Note <span class="cov8" title="1">{
         return &amp;Note{
                 Position: position,
@@ -1382,6 +1392,7 @@ import (
         "strings"
 )
 
+// Diagram represents a sequence diagram with actors, messages, and rendering options.
 type Diagram struct {
         Title         string
         Actors        []*Actor
@@ -1390,7 +1401,7 @@ type Diagram struct {
         markdownFence bool
 }
 
-// Creates a new sequence diagram with default settings
+// NewDiagram creates a new sequence diagram with default settings.
 func NewDiagram() *Diagram <span class="cov8" title="1">{
         return &amp;Diagram{
                 Actors:     make([]*Actor, 0),
@@ -1399,32 +1410,33 @@ func NewDiagram() *Diagram <span class="cov8" title="1">{
         }
 }</span>
 
-// EnableMarkdownFence enables markdown fencing in the output
+// EnableMarkdownFence enables markdown fencing for the diagram output.
 func (d *Diagram) EnableMarkdownFence() <span class="cov8" title="1">{
         d.markdownFence = true
 }</span>
 
-// DisableMarkdownFence disables markdown fencing in the output
+// DisableMarkdownFence disables markdown fencing for the diagram output.
 func (d *Diagram) DisableMarkdownFence() <span class="cov8" title="1">{
         d.markdownFence = false
 }</span>
 
+// EnableAutoNumber enables automatic numbering of messages in the sequence diagram.
 func (d *Diagram) EnableAutoNumber() <span class="cov8" title="1">{
         d.autonumber = true
 }</span>
 
+// AddActor creates and adds a new actor to the diagram.
 func (d *Diagram) AddActor(id, name string, actorType ActorType) *Actor <span class="cov8" title="1">{
         actor := NewActor(id, name, actorType)
         d.Actors = append(d.Actors, actor)
         return actor
 }</span>
 
-// Creates a new actor and adds a creation message
+// CreateActor adds a new actor to the diagram with a creation message.
 func (d *Diagram) CreateActor(creator *Actor, id, name string, actorType ActorType) *Actor <span class="cov8" title="1">{
         newActor := NewActor(id, name, actorType)
         d.Actors = append(d.Actors, newActor)
 
-        // Add creation message
         d.Messages = append(d.Messages, &amp;Message{
                 From: creator,
                 To:   newActor,
@@ -1434,54 +1446,48 @@ func (d *Diagram) CreateActor(creator *Actor, id, name string, actorType ActorTy
         return newActor
 }</span>
 
-// Adds a destroy message for an actor
+// DestroyActor adds a destroy message for the specified actor.
 func (d *Diagram) DestroyActor(actor *Actor) <span class="cov8" title="1">{
         d.Messages = append(d.Messages, &amp;Message{
-                From: nil, // Destruction doesn't need a from actor
+                From: nil,
                 To:   actor,
                 Type: messageDestroy,
         })
 }</span>
 
+// AddMessage creates and adds a new message to the diagram.
 func (d *Diagram) AddMessage(from, to *Actor, msgType MessageType, text string) *Message <span class="cov8" title="1">{
         msg := NewMessage(from, to, msgType, text)
         d.Messages = append(d.Messages, msg)
         return msg
 }</span>
 
+// String generates a Mermaid-formatted string representation of the sequence diagram.
 func (d *Diagram) String() string <span class="cov8" title="1">{
         var sb strings.Builder
 
-        // Add markdown fence if enabled
         if d.markdownFence </span><span class="cov8" title="1">{
                 sb.WriteString("```mermaid\n")
         }</span>
 
-        // Add title if present
         <span class="cov8" title="1">if d.Title != "" </span><span class="cov8" title="1">{
                 sb.WriteString(fmt.Sprintf("---\ntitle: %s\n---\n\n", d.Title))
         }</span>
 
-        // Start sequence diagram
         <span class="cov8" title="1">sb.WriteString("sequenceDiagram\n")
 
-        // Add autonumber if enabled
         if d.autonumber </span><span class="cov8" title="1">{
                 sb.WriteString("    autonumber\n")
         }</span>
 
-        // First declare all actors that will appear in the diagram
-        // This includes both initial actors and those created during the sequence
         <span class="cov8" title="1">for _, actor := range d.Actors </span><span class="cov8" title="1">{
                 sb.WriteString(fmt.Sprintf("    %s %s as %s\n", actor.Type, actor.ID, actor.Name))
         }</span>
 
-        // Add messages
         <span class="cov8" title="1">for _, msg := range d.Messages </span><span class="cov8" title="1">{
                 d.renderMessage(&amp;sb, msg, "    ")
         }</span>
 
-        // Close markdown fence if enabled
         <span class="cov8" title="1">if d.markdownFence </span><span class="cov8" title="1">{
                 sb.WriteString("```\n")
         }</span>
@@ -1489,28 +1495,21 @@ func (d *Diagram) String() string <span class="cov8" title="1">{
         <span class="cov8" title="1">return sb.String()</span>
 }
 
-// RenderToFile saves the diagram to a file at the specified path
-// If the file extension is .md, markdown fencing is automatically enabled
+// RenderToFile saves the diagram to a file, automatically enabling markdown fencing for .md files.
 func (d *Diagram) RenderToFile(path string) error <span class="cov8" title="1">{
-        // Create directory if it doesn't exist
         dir := filepath.Dir(path)
         if err := os.MkdirAll(dir, 0755); err != nil </span><span class="cov0" title="0">{
                 return fmt.Errorf("failed to create directory: %w", err)
         }</span>
 
-        // If file has .md extension, enable markdown fencing
         <span class="cov8" title="1">originalFenceState := d.markdownFence
         if strings.ToLower(filepath.Ext(path)) == ".md" </span><span class="cov8" title="1">{
                 d.EnableMarkdownFence()
         }</span>
 
-        // Generate diagram content
         <span class="cov8" title="1">content := d.String()
-
-        // Restore original fence state
         d.markdownFence = originalFenceState
 
-        // Write to file
         if err := os.WriteFile(path, []byte(content), 0644); err != nil </span><span class="cov8" title="1">{
                 return fmt.Errorf("failed to write file: %w", err)
         }</span>
@@ -1518,36 +1517,33 @@ func (d *Diagram) RenderToFile(path string) error <span class="cov8" title="1">{
         <span class="cov8" title="1">return nil</span>
 }
 
+// AddNote adds a note to the diagram positioned relative to one or more actors.
 func (d *Diagram) AddNote(position NotePosition, text string, actors ...*Actor) *Note <span class="cov8" title="1">{
         if len(actors) == 0 </span><span class="cov8" title="1">{
                 return nil
         }</span>
         <span class="cov8" title="1">note := NewNote(position, text, actors...)
-        // Convert note to a special message type to maintain ordering
         msg := &amp;Message{
-                From: actors[0],             // Use first actor as reference
-                To:   actors[0],             // Note doesn't really send a message
-                Type: MessageType(position), // Store note position as message type
+                From: actors[0],
+                To:   actors[0],
+                Type: MessageType(position),
                 Text: text,
-                Note: note, // Store note information
+                Note: note,
         }
         d.Messages = append(d.Messages, msg)
         return note</span>
 }
 
+// renderNote generates the Mermaid representation for a note.
 func (d *Diagram) renderNote(sb *strings.Builder, note *Note, indent string) <span class="cov8" title="1">{
         switch len(note.Actors) </span>{
         case 0:<span class="cov8" title="1">
-                // Invalid note, skip it
                 return</span>
         case 1:<span class="cov8" title="1">
-                // Single actor note
                 sb.WriteString(fmt.Sprintf("%sNote %s %s: %s\n",
                         indent, note.Position, note.Actors[0].ID, note.Text))</span>
         default:<span class="cov8" title="1">
-                // Multi-actor note (over)
                 if note.Position != NoteOver </span><span class="cov8" title="1">{
-                        // Only "over" is valid for multiple actors
                         return
                 }</span>
                 <span class="cov8" title="1">actorIDs := make([]string, len(note.Actors))
@@ -1559,8 +1555,8 @@ func (d *Diagram) renderNote(sb *strings.Builder, note *Note, indent string) <sp
         }
 }
 
+// renderMessage generates the Mermaid representation for a message.
 func (d *Diagram) renderMessage(sb *strings.Builder, msg *Message, indent string) <span class="cov8" title="1">{
-        // If this message is actually a note, render it as such
         if msg.Note != nil </span><span class="cov8" title="1">{
                 d.renderNote(sb, msg.Note, indent)
                 return
@@ -1568,24 +1564,20 @@ func (d *Diagram) renderMessage(sb *strings.Builder, msg *Message, indent string
 
         <span class="cov8" title="1">switch msg.Type </span>{
         case messageCreate:<span class="cov8" title="1">
-                // Only render the creation message if there is text
                 if msg.Text != "" </span><span class="cov8" title="1">{
                         sb.WriteString(fmt.Sprintf("%s%s%s%s: %s\n",
                                 indent, msg.From.ID, MessageSolid, msg.To.ID, msg.Text))
                 }</span>
 
         case messageDestroy:<span class="cov8" title="1">
-                // Render destruction message
                 sb.WriteString(fmt.Sprintf("%sdestroy %s\n",
                         indent, msg.To.ID))</span>
 
         default:<span class="cov8" title="1">
-                // Render regular message
                 sb.WriteString(fmt.Sprintf("%s%s%s%s: %s\n",
                         indent, msg.From.ID, msg.Type, msg.To.ID, msg.Text))</span>
         }
 
-        // Render nested messages
         <span class="cov8" title="1">for _, nested := range msg.Nested </span><span class="cov8" title="1">{
                 d.renderMessage(sb, nested, indent+"    ")
         }</span>
