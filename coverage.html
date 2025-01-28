@@ -3,7 +3,7 @@
 <html>
 	<head>
 		<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-		<title>classdiagram: Go Coverage Report</title>
+		<title>class_diagram: Go Coverage Report</title>
 		<style>
 			body {
 				background: black;
@@ -55,23 +55,23 @@
 			<div id="nav">
 				<select id="files">
 				
-				<option value="file0">github.com/TyphonHill/go-mermaid/classdiagram/class.go (100.0%)</option>
+				<option value="file0">github.com/TyphonHill/go-mermaid/class_diagram/class.go (100.0%)</option>
 				
-				<option value="file1">github.com/TyphonHill/go-mermaid/classdiagram/classdiagram.go (100.0%)</option>
+				<option value="file1">github.com/TyphonHill/go-mermaid/class_diagram/class_diagram.go (67.4%)</option>
 				
-				<option value="file2">github.com/TyphonHill/go-mermaid/classdiagram/field.go (100.0%)</option>
+				<option value="file2">github.com/TyphonHill/go-mermaid/class_diagram/field.go (100.0%)</option>
 				
-				<option value="file3">github.com/TyphonHill/go-mermaid/classdiagram/method.go (100.0%)</option>
+				<option value="file3">github.com/TyphonHill/go-mermaid/class_diagram/method.go (100.0%)</option>
 				
-				<option value="file4">github.com/TyphonHill/go-mermaid/classdiagram/namespace.go (100.0%)</option>
+				<option value="file4">github.com/TyphonHill/go-mermaid/class_diagram/namespace.go (100.0%)</option>
 				
-				<option value="file5">github.com/TyphonHill/go-mermaid/classdiagram/note.go (100.0%)</option>
+				<option value="file5">github.com/TyphonHill/go-mermaid/class_diagram/note.go (100.0%)</option>
 				
-				<option value="file6">github.com/TyphonHill/go-mermaid/classdiagram/relation.go (100.0%)</option>
+				<option value="file6">github.com/TyphonHill/go-mermaid/class_diagram/relation.go (100.0%)</option>
 				
 				<option value="file7">github.com/TyphonHill/go-mermaid/flowchart/class.go (100.0%)</option>
 				
-				<option value="file8">github.com/TyphonHill/go-mermaid/flowchart/flowchart.go (100.0%)</option>
+				<option value="file8">github.com/TyphonHill/go-mermaid/flowchart/flowchart.go (69.4%)</option>
 				
 				<option value="file9">github.com/TyphonHill/go-mermaid/flowchart/link.go (100.0%)</option>
 				
@@ -80,6 +80,14 @@
 				<option value="file11">github.com/TyphonHill/go-mermaid/flowchart/nodestyle.go (100.0%)</option>
 				
 				<option value="file12">github.com/TyphonHill/go-mermaid/flowchart/subgraph.go (100.0%)</option>
+				
+				<option value="file13">github.com/TyphonHill/go-mermaid/sequence_diagram/actor.go (100.0%)</option>
+				
+				<option value="file14">github.com/TyphonHill/go-mermaid/sequence_diagram/message.go (100.0%)</option>
+				
+				<option value="file15">github.com/TyphonHill/go-mermaid/sequence_diagram/note.go (100.0%)</option>
+				
+				<option value="file16">github.com/TyphonHill/go-mermaid/sequence_diagram/sequence.go (98.5%)</option>
 				
 				</select>
 			</div>
@@ -93,7 +101,7 @@
 		</div>
 		<div id="content">
 		
-		<pre class="file" id="file0" style="display: none">package classdiagram
+		<pre class="file" id="file0" style="display: none">package class_diagram
 
 import (
         "fmt"
@@ -179,10 +187,12 @@ func (c *Class) String(curIndentation string) string <span class="cov8" title="1
 }
 </pre>
 		
-		<pre class="file" id="file1" style="display: none">package classdiagram
+		<pre class="file" id="file1" style="display: none">package class_diagram
 
 import (
         "fmt"
+        "os"
+        "path/filepath"
         "strings"
 )
 
@@ -204,13 +214,24 @@ const (
 )
 
 type ClassDiagram struct {
-        Title      string
-        Direction  classDiagramDirection
-        namespaces []*Namespace
-        notes      []*Note
-        classes    []*Class
-        relations  []*Relation
+        Title         string
+        Direction     classDiagramDirection
+        namespaces    []*Namespace
+        notes         []*Note
+        classes       []*Class
+        relations     []*Relation
+        markdownFence bool
 }
+
+// EnableMarkdownFence enables markdown fencing in the output
+func (cd *ClassDiagram) EnableMarkdownFence() <span class="cov0" title="0">{
+        cd.markdownFence = true
+}</span>
+
+// DisableMarkdownFence disables markdown fencing in the output
+func (cd *ClassDiagram) DisableMarkdownFence() <span class="cov0" title="0">{
+        cd.markdownFence = false
+}</span>
 
 func NewClassDiagram() (newClassDiagram *ClassDiagram) <span class="cov8" title="1">{
         newClassDiagram = &amp;ClassDiagram{
@@ -223,7 +244,12 @@ func NewClassDiagram() (newClassDiagram *ClassDiagram) <span class="cov8" title=
 func (cd *ClassDiagram) String() string <span class="cov8" title="1">{
         var sb strings.Builder
 
-        if len(cd.Title) &gt; 0 </span><span class="cov8" title="1">{
+        // Add markdown fence if enabled
+        if cd.markdownFence </span><span class="cov0" title="0">{
+                sb.WriteString("```mermaid\n")
+        }</span>
+
+        <span class="cov8" title="1">if len(cd.Title) &gt; 0 </span><span class="cov8" title="1">{
                 sb.WriteString(fmt.Sprintf(string(baseClassDiagramTitleString), cd.Title))
         }</span>
 
@@ -247,7 +273,41 @@ func (cd *ClassDiagram) String() string <span class="cov8" title="1">{
                 sb.WriteString(relation.String())
         }</span>
 
+        // Close markdown fence if enabled
+        <span class="cov8" title="1">if cd.markdownFence </span><span class="cov0" title="0">{
+                sb.WriteString("```\n")
+        }</span>
+
         <span class="cov8" title="1">return sb.String()</span>
+}
+
+// RenderToFile saves the diagram to a file at the specified path
+// If the file extension is .md, markdown fencing is automatically enabled
+func (cd *ClassDiagram) RenderToFile(path string) error <span class="cov0" title="0">{
+        // Create directory if it doesn't exist
+        dir := filepath.Dir(path)
+        if err := os.MkdirAll(dir, 0755); err != nil </span><span class="cov0" title="0">{
+                return fmt.Errorf("failed to create directory: %w", err)
+        }</span>
+
+        // If file has .md extension, enable markdown fencing
+        <span class="cov0" title="0">originalFenceState := cd.markdownFence
+        if strings.ToLower(filepath.Ext(path)) == ".md" </span><span class="cov0" title="0">{
+                cd.EnableMarkdownFence()
+        }</span>
+
+        // Generate diagram content
+        <span class="cov0" title="0">content := cd.String()
+
+        // Restore original fence state
+        cd.markdownFence = originalFenceState
+
+        // Write to file
+        if err := os.WriteFile(path, []byte(content), 0644); err != nil </span><span class="cov0" title="0">{
+                return fmt.Errorf("failed to write file: %w", err)
+        }</span>
+
+        <span class="cov0" title="0">return nil</span>
 }
 
 func (cd *ClassDiagram) AddNamespace(name string) (newNamespace *Namespace) <span class="cov8" title="1">{
@@ -284,7 +344,7 @@ func (cd *ClassDiagram) AddRelation(classA *Class, classB *Class) (newRelation *
 }</span>
 </pre>
 		
-		<pre class="file" id="file2" style="display: none">package classdiagram
+		<pre class="file" id="file2" style="display: none">package class_diagram
 
 import (
         "fmt"
@@ -336,7 +396,7 @@ func (m *Field) String() string <span class="cov8" title="1">{
 }</span>
 </pre>
 		
-		<pre class="file" id="file3" style="display: none">package classdiagram
+		<pre class="file" id="file3" style="display: none">package class_diagram
 
 import (
         "fmt"
@@ -404,7 +464,7 @@ func (m *Method) String() string <span class="cov8" title="1">{
 }
 </pre>
 		
-		<pre class="file" id="file4" style="display: none">package classdiagram
+		<pre class="file" id="file4" style="display: none">package class_diagram
 
 import (
         "fmt"
@@ -454,7 +514,7 @@ func (n *Namespace) String() string <span class="cov8" title="1">{
 }
 </pre>
 		
-		<pre class="file" id="file5" style="display: none">package classdiagram
+		<pre class="file" id="file5" style="display: none">package class_diagram
 
 import (
         "fmt"
@@ -493,7 +553,7 @@ func (n *Note) String() string <span class="cov8" title="1">{
 }
 </pre>
 		
-		<pre class="file" id="file6" style="display: none">package classdiagram
+		<pre class="file" id="file6" style="display: none">package class_diagram
 
 import (
         "fmt"
@@ -612,6 +672,8 @@ func (c *Class) String() string <span class="cov8" title="1">{
 
 import (
         "fmt"
+        "os"
+        "path/filepath"
         "strings"
 )
 
@@ -659,14 +721,25 @@ const (
 // multi-directional arrows, and any linking to and from subgraphs.
 // Reference: https://mermaid.js.org/syntax/flowchart.html
 type Flowchart struct {
-        Title      string
-        Direction  flowchartDirection
-        CurveStyle curveStyle
-        classes    []*Class
-        nodes      []*Node
-        subgraphs  []*Subgraph
-        links      []*Link
+        Title         string
+        Direction     flowchartDirection
+        CurveStyle    curveStyle
+        classes       []*Class
+        nodes         []*Node
+        subgraphs     []*Subgraph
+        links         []*Link
+        markdownFence bool
 }
+
+// EnableMarkdownFence enables markdown fencing in the output
+func (f *Flowchart) EnableMarkdownFence() <span class="cov0" title="0">{
+        f.markdownFence = true
+}</span>
+
+// DisableMarkdownFence disables markdown fencing in the output
+func (f *Flowchart) DisableMarkdownFence() <span class="cov0" title="0">{
+        f.markdownFence = false
+}</span>
 
 // Creates a new Flowchart and sets default values to some attributes
 func NewFlowchart() (newFlowchart *Flowchart) <span class="cov8" title="1">{
@@ -690,7 +763,12 @@ func NewID() (newID uint64) <span class="cov8" title="1">{
 func (f *Flowchart) String() string <span class="cov8" title="1">{
         var sb strings.Builder
 
-        if len(f.Title) &gt; 0 </span><span class="cov8" title="1">{
+        // Add markdown fence if enabled
+        if f.markdownFence </span><span class="cov0" title="0">{
+                sb.WriteString("```mermaid\n")
+        }</span>
+
+        <span class="cov8" title="1">if len(f.Title) &gt; 0 </span><span class="cov8" title="1">{
                 sb.WriteString(fmt.Sprintf(string(baseTitleString), f.Title))
         }</span>
 
@@ -716,7 +794,41 @@ func (f *Flowchart) String() string <span class="cov8" title="1">{
                 sb.WriteString(link.String())
         }</span>
 
+        // Close markdown fence if enabled
+        <span class="cov8" title="1">if f.markdownFence </span><span class="cov0" title="0">{
+                sb.WriteString("```\n")
+        }</span>
+
         <span class="cov8" title="1">return sb.String()</span>
+}
+
+// RenderToFile saves the diagram to a file at the specified path
+// If the file extension is .md, markdown fencing is automatically enabled
+func (f *Flowchart) RenderToFile(path string) error <span class="cov0" title="0">{
+        // Create directory if it doesn't exist
+        dir := filepath.Dir(path)
+        if err := os.MkdirAll(dir, 0755); err != nil </span><span class="cov0" title="0">{
+                return fmt.Errorf("failed to create directory: %w", err)
+        }</span>
+
+        // If file has .md extension, enable markdown fencing
+        <span class="cov0" title="0">originalFenceState := f.markdownFence
+        if strings.ToLower(filepath.Ext(path)) == ".md" </span><span class="cov0" title="0">{
+                f.EnableMarkdownFence()
+        }</span>
+
+        // Generate diagram content
+        <span class="cov0" title="0">content := f.String()
+
+        // Restore original fence state
+        f.markdownFence = originalFenceState
+
+        // Write to file
+        if err := os.WriteFile(path, []byte(content), 0644); err != nil </span><span class="cov0" title="0">{
+                return fmt.Errorf("failed to write file: %w", err)
+        }</span>
+
+        <span class="cov0" title="0">return nil</span>
 }
 
 // Adds a new Subgraph to the Flowchart
@@ -1057,6 +1169,325 @@ func (s *Subgraph) String(curIndentation string) string <span class="cov8" title
         <span class="cov8" title="1">sb.WriteString(fmt.Sprintf(string(curIndentation), baseSubgraphEndString))
 
         return sb.String()</span>
+}
+</pre>
+		
+		<pre class="file" id="file13" style="display: none">package sequence_diagram
+
+type ActorType string
+
+const (
+        ActorParticipant ActorType = "participant"
+        ActorActor       ActorType = "actor"
+)
+
+type Actor struct {
+        ID   string
+        Name string
+        Type ActorType
+}
+
+// Creates a new Actor with the specified properties
+func NewActor(id, name string, actorType ActorType) *Actor <span class="cov8" title="1">{
+        return &amp;Actor{
+                ID:   id,
+                Name: name,
+                Type: actorType,
+        }
+}</span>
+</pre>
+		
+		<pre class="file" id="file14" style="display: none">package sequence_diagram
+
+type MessageType string
+
+const (
+        // Regular message types
+        MessageSolid      MessageType = "--&gt;"   // Solid line
+        MessageSolidArrow MessageType = "--&gt;&gt;"  // Solid line with arrow
+        MessageDashed     MessageType = "--&gt;"   // Dashed line (same as solid in Mermaid)
+        MessageAsync      MessageType = "-&gt;&gt;"   // Async message
+        MessageDotted     MessageType = "--&gt;&gt;&gt;" // Dotted line with arrow
+        MessageResponse   MessageType = "-&gt;&gt;"   // Response message (typically async)
+
+        // Activation/Deactivation arrows
+        MessageActivate   MessageType = "--&gt;+" // Solid arrow with activation
+        MessageDeactivate MessageType = "--&gt;-" // Solid arrow with deactivation
+
+        // Special message types for tracking creation/destruction
+        messageCreate  MessageType = "create"
+        messageDestroy MessageType = "destroy"
+)
+
+type Message struct {
+        From   *Actor
+        To     *Actor
+        Type   MessageType
+        Text   string
+        Nested []*Message
+        Note   *Note // For note support
+}
+
+func NewMessage(from, to *Actor, msgType MessageType, text string) *Message <span class="cov8" title="1">{
+        return &amp;Message{
+                From:   from,
+                To:     to,
+                Type:   msgType,
+                Text:   text,
+                Nested: make([]*Message, 0),
+        }
+}</span>
+
+func (m *Message) AddNestedMessage(from, to *Actor, msgType MessageType, text string) *Message <span class="cov8" title="1">{
+        nested := NewMessage(from, to, msgType, text)
+        m.Nested = append(m.Nested, nested)
+        return nested
+}</span>
+</pre>
+		
+		<pre class="file" id="file15" style="display: none">// note.go
+package sequence_diagram
+
+type NotePosition string
+
+const (
+        NoteLeft  NotePosition = "left of"
+        NoteRight NotePosition = "right of"
+        NoteOver  NotePosition = "over"
+)
+
+type Note struct {
+        Position NotePosition
+        Text     string
+        Actors   []*Actor // For single actor notes, only the first actor is used
+}
+
+// NewNote creates a new Note with the specified properties
+func NewNote(position NotePosition, text string, actors ...*Actor) *Note <span class="cov8" title="1">{
+        return &amp;Note{
+                Position: position,
+                Text:     text,
+                Actors:   actors,
+        }
+}</span>
+</pre>
+		
+		<pre class="file" id="file16" style="display: none">package sequence_diagram
+
+import (
+        "fmt"
+        "os"
+        "path/filepath"
+        "strings"
+)
+
+type Diagram struct {
+        Title         string
+        Actors        []*Actor
+        Messages      []*Message
+        autonumber    bool
+        markdownFence bool
+}
+
+// Creates a new sequence diagram with default settings
+func NewDiagram() *Diagram <span class="cov8" title="1">{
+        return &amp;Diagram{
+                Actors:     make([]*Actor, 0),
+                Messages:   make([]*Message, 0),
+                autonumber: false,
+        }
+}</span>
+
+// EnableMarkdownFence enables markdown fencing in the output
+func (d *Diagram) EnableMarkdownFence() <span class="cov8" title="1">{
+        d.markdownFence = true
+}</span>
+
+// DisableMarkdownFence disables markdown fencing in the output
+func (d *Diagram) DisableMarkdownFence() <span class="cov8" title="1">{
+        d.markdownFence = false
+}</span>
+
+func (d *Diagram) EnableAutoNumber() <span class="cov8" title="1">{
+        d.autonumber = true
+}</span>
+
+func (d *Diagram) AddActor(id, name string, actorType ActorType) *Actor <span class="cov8" title="1">{
+        actor := NewActor(id, name, actorType)
+        d.Actors = append(d.Actors, actor)
+        return actor
+}</span>
+
+// Creates a new actor and adds a creation message
+func (d *Diagram) CreateActor(creator *Actor, id, name string, actorType ActorType) *Actor <span class="cov8" title="1">{
+        newActor := NewActor(id, name, actorType)
+        d.Actors = append(d.Actors, newActor)
+
+        // Add creation message
+        d.Messages = append(d.Messages, &amp;Message{
+                From: creator,
+                To:   newActor,
+                Type: messageCreate,
+        })
+
+        return newActor
+}</span>
+
+// Adds a destroy message for an actor
+func (d *Diagram) DestroyActor(actor *Actor) <span class="cov8" title="1">{
+        d.Messages = append(d.Messages, &amp;Message{
+                From: nil, // Destruction doesn't need a from actor
+                To:   actor,
+                Type: messageDestroy,
+        })
+}</span>
+
+func (d *Diagram) AddMessage(from, to *Actor, msgType MessageType, text string) *Message <span class="cov8" title="1">{
+        msg := NewMessage(from, to, msgType, text)
+        d.Messages = append(d.Messages, msg)
+        return msg
+}</span>
+
+func (d *Diagram) String() string <span class="cov8" title="1">{
+        var sb strings.Builder
+
+        // Add markdown fence if enabled
+        if d.markdownFence </span><span class="cov8" title="1">{
+                sb.WriteString("```mermaid\n")
+        }</span>
+
+        // Add title if present
+        <span class="cov8" title="1">if d.Title != "" </span><span class="cov8" title="1">{
+                sb.WriteString(fmt.Sprintf("---\ntitle: %s\n---\n\n", d.Title))
+        }</span>
+
+        // Start sequence diagram
+        <span class="cov8" title="1">sb.WriteString("sequenceDiagram\n")
+
+        // Add autonumber if enabled
+        if d.autonumber </span><span class="cov8" title="1">{
+                sb.WriteString("    autonumber\n")
+        }</span>
+
+        // First declare all actors that will appear in the diagram
+        // This includes both initial actors and those created during the sequence
+        <span class="cov8" title="1">for _, actor := range d.Actors </span><span class="cov8" title="1">{
+                sb.WriteString(fmt.Sprintf("    %s %s as %s\n", actor.Type, actor.ID, actor.Name))
+        }</span>
+
+        // Add messages
+        <span class="cov8" title="1">for _, msg := range d.Messages </span><span class="cov8" title="1">{
+                d.renderMessage(&amp;sb, msg, "    ")
+        }</span>
+
+        // Close markdown fence if enabled
+        <span class="cov8" title="1">if d.markdownFence </span><span class="cov8" title="1">{
+                sb.WriteString("```\n")
+        }</span>
+
+        <span class="cov8" title="1">return sb.String()</span>
+}
+
+// RenderToFile saves the diagram to a file at the specified path
+// If the file extension is .md, markdown fencing is automatically enabled
+func (d *Diagram) RenderToFile(path string) error <span class="cov8" title="1">{
+        // Create directory if it doesn't exist
+        dir := filepath.Dir(path)
+        if err := os.MkdirAll(dir, 0755); err != nil </span><span class="cov0" title="0">{
+                return fmt.Errorf("failed to create directory: %w", err)
+        }</span>
+
+        // If file has .md extension, enable markdown fencing
+        <span class="cov8" title="1">originalFenceState := d.markdownFence
+        if strings.ToLower(filepath.Ext(path)) == ".md" </span><span class="cov8" title="1">{
+                d.EnableMarkdownFence()
+        }</span>
+
+        // Generate diagram content
+        <span class="cov8" title="1">content := d.String()
+
+        // Restore original fence state
+        d.markdownFence = originalFenceState
+
+        // Write to file
+        if err := os.WriteFile(path, []byte(content), 0644); err != nil </span><span class="cov8" title="1">{
+                return fmt.Errorf("failed to write file: %w", err)
+        }</span>
+
+        <span class="cov8" title="1">return nil</span>
+}
+
+func (d *Diagram) AddNote(position NotePosition, text string, actors ...*Actor) *Note <span class="cov8" title="1">{
+        if len(actors) == 0 </span><span class="cov8" title="1">{
+                return nil
+        }</span>
+        <span class="cov8" title="1">note := NewNote(position, text, actors...)
+        // Convert note to a special message type to maintain ordering
+        msg := &amp;Message{
+                From: actors[0],             // Use first actor as reference
+                To:   actors[0],             // Note doesn't really send a message
+                Type: MessageType(position), // Store note position as message type
+                Text: text,
+                Note: note, // Store note information
+        }
+        d.Messages = append(d.Messages, msg)
+        return note</span>
+}
+
+func (d *Diagram) renderNote(sb *strings.Builder, note *Note, indent string) <span class="cov8" title="1">{
+        switch len(note.Actors) </span>{
+        case 0:<span class="cov8" title="1">
+                // Invalid note, skip it
+                return</span>
+        case 1:<span class="cov8" title="1">
+                // Single actor note
+                sb.WriteString(fmt.Sprintf("%sNote %s %s: %s\n",
+                        indent, note.Position, note.Actors[0].ID, note.Text))</span>
+        default:<span class="cov8" title="1">
+                // Multi-actor note (over)
+                if note.Position != NoteOver </span><span class="cov8" title="1">{
+                        // Only "over" is valid for multiple actors
+                        return
+                }</span>
+                <span class="cov8" title="1">actorIDs := make([]string, len(note.Actors))
+                for i, actor := range note.Actors </span><span class="cov8" title="1">{
+                        actorIDs[i] = actor.ID
+                }</span>
+                <span class="cov8" title="1">sb.WriteString(fmt.Sprintf("%sNote over %s: %s\n",
+                        indent, strings.Join(actorIDs, ","), note.Text))</span>
+        }
+}
+
+func (d *Diagram) renderMessage(sb *strings.Builder, msg *Message, indent string) <span class="cov8" title="1">{
+        // If this message is actually a note, render it as such
+        if msg.Note != nil </span><span class="cov8" title="1">{
+                d.renderNote(sb, msg.Note, indent)
+                return
+        }</span>
+
+        <span class="cov8" title="1">switch msg.Type </span>{
+        case messageCreate:<span class="cov8" title="1">
+                // Only render the creation message if there is text
+                if msg.Text != "" </span><span class="cov8" title="1">{
+                        sb.WriteString(fmt.Sprintf("%s%s%s%s: %s\n",
+                                indent, msg.From.ID, MessageSolid, msg.To.ID, msg.Text))
+                }</span>
+
+        case messageDestroy:<span class="cov8" title="1">
+                // Render destruction message
+                sb.WriteString(fmt.Sprintf("%sdestroy %s\n",
+                        indent, msg.To.ID))</span>
+
+        default:<span class="cov8" title="1">
+                // Render regular message
+                sb.WriteString(fmt.Sprintf("%s%s%s%s: %s\n",
+                        indent, msg.From.ID, msg.Type, msg.To.ID, msg.Text))</span>
+        }
+
+        // Render nested messages
+        <span class="cov8" title="1">for _, nested := range msg.Nested </span><span class="cov8" title="1">{
+                d.renderMessage(sb, nested, indent+"    ")
+        }</span>
 }
 </pre>
 		
