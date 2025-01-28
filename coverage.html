@@ -57,7 +57,7 @@
 				
 				<option value="file0">github.com/TyphonHill/go-mermaid/class_diagram/class.go (100.0%)</option>
 				
-				<option value="file1">github.com/TyphonHill/go-mermaid/class_diagram/class_diagram.go (67.4%)</option>
+				<option value="file1">github.com/TyphonHill/go-mermaid/class_diagram/class_diagram.go (97.8%)</option>
 				
 				<option value="file2">github.com/TyphonHill/go-mermaid/class_diagram/field.go (100.0%)</option>
 				
@@ -71,15 +71,15 @@
 				
 				<option value="file7">github.com/TyphonHill/go-mermaid/flowchart/class.go (100.0%)</option>
 				
-				<option value="file8">github.com/TyphonHill/go-mermaid/flowchart/flowchart.go (69.4%)</option>
+				<option value="file8">github.com/TyphonHill/go-mermaid/flowchart/flowchart.go (79.6%)</option>
 				
 				<option value="file9">github.com/TyphonHill/go-mermaid/flowchart/link.go (100.0%)</option>
 				
 				<option value="file10">github.com/TyphonHill/go-mermaid/flowchart/node.go (100.0%)</option>
 				
-				<option value="file11">github.com/TyphonHill/go-mermaid/flowchart/nodestyle.go (100.0%)</option>
+				<option value="file11">github.com/TyphonHill/go-mermaid/flowchart/node_style.go (100.0%)</option>
 				
-				<option value="file12">github.com/TyphonHill/go-mermaid/flowchart/subgraph.go (100.0%)</option>
+				<option value="file12">github.com/TyphonHill/go-mermaid/flowchart/subgraph.go (95.8%)</option>
 				
 				<option value="file13">github.com/TyphonHill/go-mermaid/sequence_diagram/actor.go (100.0%)</option>
 				
@@ -101,7 +101,7 @@
 		</div>
 		<div id="content">
 		
-		<pre class="file" id="file0" style="display: none">package class_diagram
+		<pre class="file" id="file0" style="display: none">package classdiagram
 
 import (
         "fmt"
@@ -187,7 +187,7 @@ func (c *Class) String(curIndentation string) string <span class="cov8" title="1
 }
 </pre>
 		
-		<pre class="file" id="file1" style="display: none">package class_diagram
+		<pre class="file" id="file1" style="display: none">package classdiagram
 
 import (
         "fmt"
@@ -224,12 +224,12 @@ type ClassDiagram struct {
 }
 
 // EnableMarkdownFence enables markdown fencing in the output
-func (cd *ClassDiagram) EnableMarkdownFence() <span class="cov0" title="0">{
+func (cd *ClassDiagram) EnableMarkdownFence() <span class="cov8" title="1">{
         cd.markdownFence = true
 }</span>
 
 // DisableMarkdownFence disables markdown fencing in the output
-func (cd *ClassDiagram) DisableMarkdownFence() <span class="cov0" title="0">{
+func (cd *ClassDiagram) DisableMarkdownFence() <span class="cov8" title="1">{
         cd.markdownFence = false
 }</span>
 
@@ -245,7 +245,7 @@ func (cd *ClassDiagram) String() string <span class="cov8" title="1">{
         var sb strings.Builder
 
         // Add markdown fence if enabled
-        if cd.markdownFence </span><span class="cov0" title="0">{
+        if cd.markdownFence </span><span class="cov8" title="1">{
                 sb.WriteString("```mermaid\n")
         }</span>
 
@@ -274,7 +274,7 @@ func (cd *ClassDiagram) String() string <span class="cov8" title="1">{
         }</span>
 
         // Close markdown fence if enabled
-        <span class="cov8" title="1">if cd.markdownFence </span><span class="cov0" title="0">{
+        <span class="cov8" title="1">if cd.markdownFence </span><span class="cov8" title="1">{
                 sb.WriteString("```\n")
         }</span>
 
@@ -283,7 +283,7 @@ func (cd *ClassDiagram) String() string <span class="cov8" title="1">{
 
 // RenderToFile saves the diagram to a file at the specified path
 // If the file extension is .md, markdown fencing is automatically enabled
-func (cd *ClassDiagram) RenderToFile(path string) error <span class="cov0" title="0">{
+func (cd *ClassDiagram) RenderToFile(path string) error <span class="cov8" title="1">{
         // Create directory if it doesn't exist
         dir := filepath.Dir(path)
         if err := os.MkdirAll(dir, 0755); err != nil </span><span class="cov0" title="0">{
@@ -291,23 +291,23 @@ func (cd *ClassDiagram) RenderToFile(path string) error <span class="cov0" title
         }</span>
 
         // If file has .md extension, enable markdown fencing
-        <span class="cov0" title="0">originalFenceState := cd.markdownFence
-        if strings.ToLower(filepath.Ext(path)) == ".md" </span><span class="cov0" title="0">{
+        <span class="cov8" title="1">originalFenceState := cd.markdownFence
+        if strings.ToLower(filepath.Ext(path)) == ".md" </span><span class="cov8" title="1">{
                 cd.EnableMarkdownFence()
         }</span>
 
         // Generate diagram content
-        <span class="cov0" title="0">content := cd.String()
+        <span class="cov8" title="1">content := cd.String()
 
         // Restore original fence state
         cd.markdownFence = originalFenceState
 
         // Write to file
-        if err := os.WriteFile(path, []byte(content), 0644); err != nil </span><span class="cov0" title="0">{
+        if err := os.WriteFile(path, []byte(content), 0644); err != nil </span><span class="cov8" title="1">{
                 return fmt.Errorf("failed to write file: %w", err)
         }</span>
 
-        <span class="cov0" title="0">return nil</span>
+        <span class="cov8" title="1">return nil</span>
 }
 
 func (cd *ClassDiagram) AddNamespace(name string) (newNamespace *Namespace) <span class="cov8" title="1">{
@@ -344,7 +344,7 @@ func (cd *ClassDiagram) AddRelation(classA *Class, classB *Class) (newRelation *
 }</span>
 </pre>
 		
-		<pre class="file" id="file2" style="display: none">package class_diagram
+		<pre class="file" id="file2" style="display: none">package classdiagram
 
 import (
         "fmt"
@@ -396,7 +396,7 @@ func (m *Field) String() string <span class="cov8" title="1">{
 }</span>
 </pre>
 		
-		<pre class="file" id="file3" style="display: none">package class_diagram
+		<pre class="file" id="file3" style="display: none">package classdiagram
 
 import (
         "fmt"
@@ -464,7 +464,7 @@ func (m *Method) String() string <span class="cov8" title="1">{
 }
 </pre>
 		
-		<pre class="file" id="file4" style="display: none">package class_diagram
+		<pre class="file" id="file4" style="display: none">package classdiagram
 
 import (
         "fmt"
@@ -514,7 +514,7 @@ func (n *Namespace) String() string <span class="cov8" title="1">{
 }
 </pre>
 		
-		<pre class="file" id="file5" style="display: none">package class_diagram
+		<pre class="file" id="file5" style="display: none">package classdiagram
 
 import (
         "fmt"
@@ -553,7 +553,7 @@ func (n *Note) String() string <span class="cov8" title="1">{
 }
 </pre>
 		
-		<pre class="file" id="file6" style="display: none">package class_diagram
+		<pre class="file" id="file6" style="display: none">package classdiagram
 
 import (
         "fmt"
@@ -646,7 +646,7 @@ type Class struct {
         Style *NodeStyle
 }
 
-// Creates a new Class and sets default values to some attributes
+// NewClass creates a new Class with the given name and a default node style.
 func NewClass(name string) (newClass *Class) <span class="cov8" title="1">{
         newClass = &amp;Class{
                 Name:  name,
@@ -656,7 +656,8 @@ func NewClass(name string) (newClass *Class) <span class="cov8" title="1">{
         return
 }</span>
 
-// Builds a new string based on the current elements
+// String generates a Mermaid string representation of the class definition,
+// including its name and style properties.
 func (c *Class) String() string <span class="cov8" title="1">{
         var sb strings.Builder
 
@@ -679,8 +680,6 @@ import (
 
 type flowchartDirection string
 type curveStyle string
-
-var Counter uint64 = 0
 
 // List of possible Flowchart directions.
 // Reference: https://mermaid.js.org/syntax/flowchart.html#direction
@@ -729,127 +728,72 @@ type Flowchart struct {
         subgraphs     []*Subgraph
         links         []*Link
         markdownFence bool
+        idGenerator   IDGenerator
 }
 
-// EnableMarkdownFence enables markdown fencing in the output
-func (f *Flowchart) EnableMarkdownFence() <span class="cov0" title="0">{
+// IDGenerator is an interface for generating unique IDs
+type IDGenerator interface {
+        NextID() uint64
+}
+
+// DefaultIDGenerator is a simple ID generator
+type DefaultIDGenerator struct {
+        counter uint64
+}
+
+// EnableMarkdownFence enables markdown code fencing for the flowchart output.
+func (f *Flowchart) EnableMarkdownFence() <span class="cov8" title="1">{
         f.markdownFence = true
 }</span>
 
-// DisableMarkdownFence disables markdown fencing in the output
-func (f *Flowchart) DisableMarkdownFence() <span class="cov0" title="0">{
+// DisableMarkdownFence disables markdown code fencing for the flowchart output.
+func (f *Flowchart) DisableMarkdownFence() <span class="cov8" title="1">{
         f.markdownFence = false
 }</span>
 
-// Creates a new Flowchart and sets default values to some attributes
-func NewFlowchart() (newFlowchart *Flowchart) <span class="cov8" title="1">{
-        newFlowchart = &amp;Flowchart{
-                Direction:  FlowchartDirectionTopToBottom,
-                CurveStyle: CurveStyleNone,
-        }
-
-        return
-}</span>
-
-// Returns a new ID to be used when registering new elements that require an ID
-func NewID() (newID uint64) <span class="cov8" title="1">{
-        newID = Counter
-        Counter++
-
-        return
-}</span>
-
-// Builds a new string based on the current Flowchart elements
-func (f *Flowchart) String() string <span class="cov8" title="1">{
-        var sb strings.Builder
-
-        // Add markdown fence if enabled
-        if f.markdownFence </span><span class="cov0" title="0">{
-                sb.WriteString("```mermaid\n")
-        }</span>
-
-        <span class="cov8" title="1">if len(f.Title) &gt; 0 </span><span class="cov8" title="1">{
-                sb.WriteString(fmt.Sprintf(string(baseTitleString), f.Title))
-        }</span>
-
-        <span class="cov8" title="1">if f.CurveStyle != CurveStyleNone </span><span class="cov8" title="1">{
-                sb.WriteString(fmt.Sprintf(string(baseCurveStyleString), string(f.CurveStyle)))
-        }</span>
-
-        <span class="cov8" title="1">sb.WriteString(fmt.Sprintf(string(baseFlowchartDirectionString), string(f.Direction)))
-
-        for _, class := range f.classes </span><span class="cov8" title="1">{
-                sb.WriteString(class.String())
-        }</span>
-
-        <span class="cov8" title="1">for _, node := range f.nodes </span><span class="cov8" title="1">{
-                sb.WriteString(node.String())
-        }</span>
-
-        <span class="cov8" title="1">for _, subgraph := range f.subgraphs </span><span class="cov8" title="1">{
-                sb.WriteString(subgraph.String("%s"))
-        }</span>
-
-        <span class="cov8" title="1">for _, link := range f.links </span><span class="cov8" title="1">{
-                sb.WriteString(link.String())
-        }</span>
-
-        // Close markdown fence if enabled
-        <span class="cov8" title="1">if f.markdownFence </span><span class="cov0" title="0">{
-                sb.WriteString("```\n")
-        }</span>
-
-        <span class="cov8" title="1">return sb.String()</span>
-}
-
-// RenderToFile saves the diagram to a file at the specified path
-// If the file extension is .md, markdown fencing is automatically enabled
-func (f *Flowchart) RenderToFile(path string) error <span class="cov0" title="0">{
-        // Create directory if it doesn't exist
+// RenderToFile saves the flowchart diagram to a file at the specified path.
+// If the file has a .md extension, markdown fencing is automatically enabled.
+func (f *Flowchart) RenderToFile(path string) error <span class="cov8" title="1">{
         dir := filepath.Dir(path)
         if err := os.MkdirAll(dir, 0755); err != nil </span><span class="cov0" title="0">{
                 return fmt.Errorf("failed to create directory: %w", err)
         }</span>
 
-        // If file has .md extension, enable markdown fencing
-        <span class="cov0" title="0">originalFenceState := f.markdownFence
-        if strings.ToLower(filepath.Ext(path)) == ".md" </span><span class="cov0" title="0">{
+        <span class="cov8" title="1">originalFenceState := f.markdownFence
+        if strings.ToLower(filepath.Ext(path)) == ".md" </span><span class="cov8" title="1">{
                 f.EnableMarkdownFence()
         }</span>
 
-        // Generate diagram content
-        <span class="cov0" title="0">content := f.String()
+        <span class="cov8" title="1">content := f.String()
 
-        // Restore original fence state
         f.markdownFence = originalFenceState
 
-        // Write to file
-        if err := os.WriteFile(path, []byte(content), 0644); err != nil </span><span class="cov0" title="0">{
+        if err := os.WriteFile(path, []byte(content), 0644); err != nil </span><span class="cov8" title="1">{
                 return fmt.Errorf("failed to write file: %w", err)
         }</span>
 
-        <span class="cov0" title="0">return nil</span>
+        <span class="cov8" title="1">return nil</span>
 }
 
-// Adds a new Subgraph to the Flowchart
-func (f *Flowchart) AddSubgraph(title string) (newSubgraph *Subgraph) <span class="cov8" title="1">{
-        newSubgraph = NewSubgraph(NewID(), title)
+// AddSubgraph adds a new subgraph to the flowchart and returns the created subgraph.
+func (f *Flowchart) AddSubgraph(title string) (newSubgraph *Subgraph) <span class="cov0" title="0">{
+        newSubgraph = NewSubgraph(f.idGenerator.NextID(), title)
 
         f.subgraphs = append(f.subgraphs, newSubgraph)
 
         return
 }</span>
 
-// Adds a new Node to the Flowchart
+// AddNode adds a new node to the flowchart and returns the created node.
 func (f *Flowchart) AddNode(text string) (newNode *Node) <span class="cov8" title="1">{
-        newNode = NewNode(NewID(), text)
+        newNode = NewNode(f.idGenerator.NextID(), text)
 
         f.nodes = append(f.nodes, newNode)
 
         return
 }</span>
 
-// Adds a new Link to the Flowchart
+// AddLink adds a new link between two nodes in the flowchart and returns the created link.
 func (f *Flowchart) AddLink(from *Node, to *Node) (newLink *Link) <span class="cov8" title="1">{
         newLink = NewLink(from, to)
 
@@ -858,13 +802,77 @@ func (f *Flowchart) AddLink(from *Node, to *Node) (newLink *Link) <span class="c
         return
 }</span>
 
-// Adds a new Class to the Flowchart
-func (f *Flowchart) AddClass(name string) (newClass *Class) <span class="cov8" title="1">{
+// AddClass adds a new class to the flowchart and returns the created class.
+func (f *Flowchart) AddClass(name string) (newClass *Class) <span class="cov0" title="0">{
         newClass = NewClass(name)
 
         f.classes = append(f.classes, newClass)
 
         return
+}</span>
+
+// String generates a Mermaid flowchart string representation of the flowchart.
+func (f *Flowchart) String() string <span class="cov8" title="1">{
+        var sb strings.Builder
+
+        if f.markdownFence </span><span class="cov8" title="1">{
+                sb.WriteString("```mermaid\n")
+        }</span>
+
+        <span class="cov8" title="1">if len(f.Title) &gt; 0 </span><span class="cov8" title="1">{
+                sb.WriteString(fmt.Sprintf(string(baseTitleString), f.Title))
+        }</span>
+
+        <span class="cov8" title="1">if f.CurveStyle != CurveStyleNone </span><span class="cov0" title="0">{
+                sb.WriteString(fmt.Sprintf(string(baseCurveStyleString), string(f.CurveStyle)))
+        }</span>
+
+        <span class="cov8" title="1">sb.WriteString(fmt.Sprintf(string(baseFlowchartDirectionString), string(f.Direction)))
+
+        for _, class := range f.classes </span><span class="cov0" title="0">{
+                sb.WriteString(class.String())
+        }</span>
+
+        <span class="cov8" title="1">for _, node := range f.nodes </span><span class="cov8" title="1">{
+                sb.WriteString(node.String())
+        }</span>
+
+        <span class="cov8" title="1">for _, subgraph := range f.subgraphs </span><span class="cov0" title="0">{
+                sb.WriteString(subgraph.String("%s"))
+        }</span>
+
+        <span class="cov8" title="1">for _, link := range f.links </span><span class="cov8" title="1">{
+                sb.WriteString(link.String())
+        }</span>
+
+        <span class="cov8" title="1">if f.markdownFence </span><span class="cov8" title="1">{
+                sb.WriteString("```\n")
+        }</span>
+
+        <span class="cov8" title="1">return sb.String()</span>
+}
+
+// NewFlowchart creates and initializes a new Flowchart with default settings.
+func NewFlowchart() (newFlowchart *Flowchart) <span class="cov8" title="1">{
+        newFlowchart = &amp;Flowchart{
+                Direction:     FlowchartDirectionTopToBottom,
+                CurveStyle:    CurveStyleNone,
+                classes:       make([]*Class, 0),
+                nodes:         make([]*Node, 0),
+                subgraphs:     make([]*Subgraph, 0),
+                links:         make([]*Link, 0),
+                markdownFence: false,
+                idGenerator:   &amp;DefaultIDGenerator{},
+        }
+
+        return
+}</span>
+
+// NextID returns the next unique ID for the DefaultIDGenerator.
+func (g *DefaultIDGenerator) NextID() uint64 <span class="cov8" title="1">{
+        current := g.counter
+        g.counter++
+        return current
 }</span>
 </pre>
 		
@@ -914,7 +922,7 @@ type Link struct {
         Length int
 }
 
-// Creates a new Link and sets default values to some attributes
+// NewLink creates a new Link and sets default values to some attributes
 func NewLink(from *Node, to *Node) (newLink *Link) <span class="cov8" title="1">{
         newLink = &amp;Link{
                 From:   from,
@@ -928,7 +936,8 @@ func NewLink(from *Node, to *Node) (newLink *Link) <span class="cov8" title="1">
         return
 }</span>
 
-// Builds a new string based on the current elements
+// String generates a Mermaid string representation of the link,
+// including its shape, arrow types, text, and length.
 func (l *Link) String() string <span class="cov8" title="1">{
         var sb strings.Builder
 
@@ -989,7 +998,7 @@ type Node struct {
         Class *Class
 }
 
-// Creates a new Node and sets default values to some attributes
+// NewNode creates a new Node with the given ID and text, setting default shape to round edges.
 func NewNode(id uint64, text string) (newNode *Node) <span class="cov8" title="1">{
         newNode = &amp;Node{
                 ID:    id,
@@ -1000,7 +1009,7 @@ func NewNode(id uint64, text string) (newNode *Node) <span class="cov8" title="1
         return
 }</span>
 
-// Builds a new string based on the current elements
+// String generates a Mermaid string representation of the node, including its shape, class, and style.
 func (n *Node) String() string <span class="cov8" title="1">{
         var sb strings.Builder
 
@@ -1043,7 +1052,7 @@ type NodeStyle struct {
         StrokeDash  string
 }
 
-// Creates a new Node Style and sets default values to some attributes
+// NewNodeStyle creates a new NodeStyle with default stroke width and dash settings.
 func NewNodeStyle() (newNodeStyle *NodeStyle) <span class="cov8" title="1">{
         newNodeStyle = &amp;NodeStyle{
                 StrokeWidth: 1,
@@ -1053,7 +1062,8 @@ func NewNodeStyle() (newNodeStyle *NodeStyle) <span class="cov8" title="1">{
         return
 }</span>
 
-// Builds a new string based on the current elements
+// String generates a formatted string representation of the node style,
+// including color, fill, stroke, width, and dash properties.
 func (n *NodeStyle) String() string <span class="cov8" title="1">{
         var sb strings.Builder
 
@@ -1088,8 +1098,6 @@ import (
         "strings"
 )
 
-type subgraphDirection string
-
 const (
         baseSubgraphString          string = "\tsubgraph %d [%s]\n"
         baseSubgraphDirectionString string = "\t\tdirection %s\n"
@@ -1108,15 +1116,19 @@ const (
         SubgraphDirectionLeftRight   subgraphDirection = "LR"
 )
 
+type subgraphDirection string
+
 type Subgraph struct {
-        ID        uint64
-        Title     string
-        Direction subgraphDirection
-        subgraphs []*Subgraph
-        links     []*Link
+        ID          uint64
+        Title       string
+        Direction   subgraphDirection
+        subgraphs   []*Subgraph
+        links       []*Link
+        idGenerator IDGenerator
 }
 
-// Creates a new Subgraph and sets default values to some attributes
+// NewSubgraph creates a new Subgraph with the given ID and title,
+// setting the default direction to none.
 func NewSubgraph(id uint64, title string) (newSubgraph *Subgraph) <span class="cov8" title="1">{
         newSubgraph = &amp;Subgraph{
                 ID:        id,
@@ -1127,16 +1139,21 @@ func NewSubgraph(id uint64, title string) (newSubgraph *Subgraph) <span class="c
         return
 }</span>
 
-// Adds a new Subgraph to the Subgraph
+// AddSubgraph adds a new Subgraph to the current Subgraph and returns the created subgraph.
 func (s *Subgraph) AddSubgraph(title string) (newSubgraph *Subgraph) <span class="cov8" title="1">{
-        newSubgraph = NewSubgraph(NewID(), title)
+        if s.idGenerator == nil </span><span class="cov0" title="0">{
+                s.idGenerator = &amp;DefaultIDGenerator{}
+        }</span>
+
+        <span class="cov8" title="1">newSubgraph = NewSubgraph(s.idGenerator.NextID(), title)
+        newSubgraph.idGenerator = s.idGenerator
 
         s.subgraphs = append(s.subgraphs, newSubgraph)
 
-        return
-}</span>
+        return</span>
+}
 
-// Adds a new Link to the Subgraph
+// AddLink adds a new Link to the Subgraph and returns the created link.
 func (s *Subgraph) AddLink(from *Node, to *Node) (newLink *Link) <span class="cov8" title="1">{
         newLink = NewLink(from, to)
 
@@ -1145,7 +1162,8 @@ func (s *Subgraph) AddLink(from *Node, to *Node) (newLink *Link) <span class="co
         return
 }</span>
 
-// Builds a new string based on the current elements
+// String generates a Mermaid string representation of the Subgraph,
+// including its subgraphs, direction, and links with the specified indentation.
 func (s *Subgraph) String(curIndentation string) string <span class="cov8" title="1">{
         var sb strings.Builder
 
@@ -1159,7 +1177,8 @@ func (s *Subgraph) String(curIndentation string) string <span class="cov8" title
         <span class="cov8" title="1">sb.WriteString(direction)
 
         for _, subgraph := range s.subgraphs </span><span class="cov8" title="1">{
-                sb.WriteString(subgraph.String(fmt.Sprintf(string(baseSubgraphSubgraphString), string(curIndentation))))
+                nextIndentation := fmt.Sprintf(string(baseSubgraphSubgraphString), string(curIndentation))
+                sb.WriteString(subgraph.String(nextIndentation))
         }</span>
 
         <span class="cov8" title="1">for _, link := range s.links </span><span class="cov8" title="1">{
