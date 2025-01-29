@@ -69,31 +69,37 @@
 				
 				<option value="file6">github.com/TyphonHill/go-mermaid/diagrams/class/relation.go (100.0%)</option>
 				
-				<option value="file7">github.com/TyphonHill/go-mermaid/diagrams/flowchart/class.go (100.0%)</option>
+				<option value="file7">github.com/TyphonHill/go-mermaid/diagrams/entityrelationship/diagram.go (94.7%)</option>
 				
-				<option value="file8">github.com/TyphonHill/go-mermaid/diagrams/flowchart/flowchart.go (92.9%)</option>
+				<option value="file8">github.com/TyphonHill/go-mermaid/diagrams/entityrelationship/entity.go (100.0%)</option>
 				
-				<option value="file9">github.com/TyphonHill/go-mermaid/diagrams/flowchart/link.go (100.0%)</option>
+				<option value="file9">github.com/TyphonHill/go-mermaid/diagrams/entityrelationship/relationship.go (100.0%)</option>
 				
-				<option value="file10">github.com/TyphonHill/go-mermaid/diagrams/flowchart/node.go (100.0%)</option>
+				<option value="file10">github.com/TyphonHill/go-mermaid/diagrams/flowchart/class.go (100.0%)</option>
 				
-				<option value="file11">github.com/TyphonHill/go-mermaid/diagrams/flowchart/node_style.go (100.0%)</option>
+				<option value="file11">github.com/TyphonHill/go-mermaid/diagrams/flowchart/flowchart.go (92.9%)</option>
 				
-				<option value="file12">github.com/TyphonHill/go-mermaid/diagrams/flowchart/subgraph.go (95.8%)</option>
+				<option value="file12">github.com/TyphonHill/go-mermaid/diagrams/flowchart/link.go (100.0%)</option>
 				
-				<option value="file13">github.com/TyphonHill/go-mermaid/diagrams/sequence/actor.go (100.0%)</option>
+				<option value="file13">github.com/TyphonHill/go-mermaid/diagrams/flowchart/node.go (100.0%)</option>
 				
-				<option value="file14">github.com/TyphonHill/go-mermaid/diagrams/sequence/message.go (93.3%)</option>
+				<option value="file14">github.com/TyphonHill/go-mermaid/diagrams/flowchart/node_style.go (100.0%)</option>
 				
-				<option value="file15">github.com/TyphonHill/go-mermaid/diagrams/sequence/note.go (92.9%)</option>
+				<option value="file15">github.com/TyphonHill/go-mermaid/diagrams/flowchart/subgraph.go (95.8%)</option>
 				
-				<option value="file16">github.com/TyphonHill/go-mermaid/diagrams/sequence/sequence.go (97.9%)</option>
+				<option value="file16">github.com/TyphonHill/go-mermaid/diagrams/sequence/actor.go (100.0%)</option>
 				
-				<option value="file17">github.com/TyphonHill/go-mermaid/diagrams/state/diagram.go (97.1%)</option>
+				<option value="file17">github.com/TyphonHill/go-mermaid/diagrams/sequence/message.go (93.3%)</option>
 				
-				<option value="file18">github.com/TyphonHill/go-mermaid/diagrams/state/state.go (87.5%)</option>
+				<option value="file18">github.com/TyphonHill/go-mermaid/diagrams/sequence/note.go (92.9%)</option>
 				
-				<option value="file19">github.com/TyphonHill/go-mermaid/diagrams/state/transition.go (100.0%)</option>
+				<option value="file19">github.com/TyphonHill/go-mermaid/diagrams/sequence/sequence.go (97.9%)</option>
+				
+				<option value="file20">github.com/TyphonHill/go-mermaid/diagrams/state/diagram.go (97.1%)</option>
+				
+				<option value="file21">github.com/TyphonHill/go-mermaid/diagrams/state/state.go (87.5%)</option>
+				
+				<option value="file22">github.com/TyphonHill/go-mermaid/diagrams/state/transition.go (100.0%)</option>
 				
 				</select>
 			</div>
@@ -734,7 +740,286 @@ func (r *Relation) String() string <span class="cov8" title="1">{
 }
 </pre>
 		
-		<pre class="file" id="file7" style="display: none">package flowchart
+		<pre class="file" id="file7" style="display: none">package entityrelationship
+
+import (
+        "fmt"
+        "os"
+        "path/filepath"
+        "strings"
+)
+
+// Diagram represents an entity relationship diagram
+type Diagram struct {
+        Title         string
+        Entities      []*Entity
+        Relationships []*Relationship
+        markdownFence bool
+}
+
+// NewDiagram creates a new ERD diagram
+func NewDiagram() *Diagram <span class="cov8" title="1">{
+        return &amp;Diagram{
+                Entities:      make([]*Entity, 0),
+                Relationships: make([]*Relationship, 0),
+        }
+}</span>
+
+// EnableMarkdownFence enables markdown code fencing and returns the diagram for chaining
+func (d *Diagram) EnableMarkdownFence() *Diagram <span class="cov8" title="1">{
+        d.markdownFence = true
+        return d
+}</span>
+
+// DisableMarkdownFence disables markdown code fencing
+func (d *Diagram) DisableMarkdownFence() <span class="cov8" title="1">{
+        d.markdownFence = false
+}</span>
+
+// SetTitle sets the diagram title and returns the diagram for chaining
+func (d *Diagram) SetTitle(title string) *Diagram <span class="cov8" title="1">{
+        d.Title = title
+        return d
+}</span>
+
+// AddEntity creates and adds a new entity to the diagram
+func (d *Diagram) AddEntity(name string) *Entity <span class="cov8" title="1">{
+        entity := NewEntity(name)
+        d.Entities = append(d.Entities, entity)
+        return entity
+}</span>
+
+// AddRelationship creates a new relationship between two entities
+func (d *Diagram) AddRelationship(from, to *Entity) *Relationship <span class="cov8" title="1">{
+        rel := NewRelationship(from, to)
+        d.Relationships = append(d.Relationships, rel)
+        return rel
+}</span>
+
+// String generates the Mermaid syntax for the diagram
+func (d *Diagram) String() string <span class="cov8" title="1">{
+        var sb strings.Builder
+
+        if d.markdownFence </span><span class="cov8" title="1">{
+                sb.WriteString("```mermaid\n")
+        }</span>
+
+        <span class="cov8" title="1">if d.Title != "" </span><span class="cov8" title="1">{
+                sb.WriteString(fmt.Sprintf("---\ntitle: %s\n---\n\n", d.Title))
+        }</span>
+
+        <span class="cov8" title="1">sb.WriteString("erDiagram\n")
+
+        // Add entities
+        for _, entity := range d.Entities </span><span class="cov8" title="1">{
+                sb.WriteString(entity.String())
+        }</span>
+
+        // Add relationships with a newline between entities and relationships
+        <span class="cov8" title="1">if len(d.Relationships) &gt; 0 </span><span class="cov8" title="1">{
+                sb.WriteString("\n")
+                for _, rel := range d.Relationships </span><span class="cov8" title="1">{
+                        sb.WriteString(rel.String())
+                }</span>
+        }
+
+        <span class="cov8" title="1">if d.markdownFence </span><span class="cov8" title="1">{
+                sb.WriteString("```\n")
+        }</span>
+
+        <span class="cov8" title="1">return sb.String()</span>
+}
+
+// RenderToFile saves the diagram to a file
+func (d *Diagram) RenderToFile(path string) error <span class="cov8" title="1">{
+        dir := filepath.Dir(path)
+        if err := os.MkdirAll(dir, 0755); err != nil </span><span class="cov0" title="0">{
+                return fmt.Errorf("failed to create directory: %w", err)
+        }</span>
+
+        <span class="cov8" title="1">originalFenceState := d.markdownFence
+        if strings.ToLower(filepath.Ext(path)) == ".md" </span><span class="cov8" title="1">{
+                d.EnableMarkdownFence()
+        }</span>
+
+        <span class="cov8" title="1">content := d.String()
+        d.markdownFence = originalFenceState
+
+        if err := os.WriteFile(path, []byte(content), 0644); err != nil </span><span class="cov0" title="0">{
+                return fmt.Errorf("failed to write file: %w", err)
+        }</span>
+
+        <span class="cov8" title="1">return nil</span>
+}
+</pre>
+		
+		<pre class="file" id="file8" style="display: none">package entityrelationship
+
+import (
+        "fmt"
+        "strings"
+)
+
+// DataType represents the type of an attribute
+type DataType string
+
+const (
+        TypeString   DataType = "string"
+        TypeInteger  DataType = "int"
+        TypeFloat    DataType = "float"
+        TypeBoolean  DataType = "boolean"
+        TypeDateTime DataType = "datetime"
+)
+
+// Entity represents a table or entity in the ERD
+type Entity struct {
+        Name       string
+        Alias      string
+        Attributes []*Attribute
+}
+
+// Attribute represents a column or field in an entity
+type Attribute struct {
+        Name     string
+        Type     DataType
+        PK       bool // Primary Key
+        FK       bool // Foreign Key
+        Required bool
+}
+
+// NewEntity creates a new Entity
+func NewEntity(name string) *Entity <span class="cov8" title="1">{
+        return &amp;Entity{
+                Name:       name,
+                Attributes: make([]*Attribute, 0),
+        }
+}</span>
+
+// AddAttribute adds a new attribute to the entity
+func (e *Entity) AddAttribute(name string, dataType DataType) *Attribute <span class="cov8" title="1">{
+        attr := &amp;Attribute{
+                Name: name,
+                Type: dataType,
+        }
+        e.Attributes = append(e.Attributes, attr)
+        return attr
+}</span>
+
+// SetPrimaryKey marks the attribute as a primary key and returns it for chaining
+func (a *Attribute) SetPrimaryKey() *Attribute <span class="cov8" title="1">{
+        a.PK = true
+        return a
+}</span>
+
+// SetForeignKey marks the attribute as a foreign key and returns it for chaining
+func (a *Attribute) SetForeignKey() *Attribute <span class="cov8" title="1">{
+        a.FK = true
+        return a
+}</span>
+
+// SetRequired marks the attribute as required and returns it for chaining
+func (a *Attribute) SetRequired() *Attribute <span class="cov8" title="1">{
+        a.Required = true
+        return a
+}</span>
+
+// SetAlias sets an alternative display name for the entity and returns it for chaining
+func (e *Entity) SetAlias(alias string) *Entity <span class="cov8" title="1">{
+        e.Alias = alias
+        return e
+}</span>
+
+// String generates the Mermaid syntax for the entity
+func (e *Entity) String() string <span class="cov8" title="1">{
+        var sb strings.Builder
+
+        // Start entity definition with optional alias
+        if e.Alias != "" </span><span class="cov8" title="1">{
+                sb.WriteString(fmt.Sprintf("\t%s [%s] {\n", e.Name, e.Alias))
+        }</span> else<span class="cov8" title="1"> {
+                sb.WriteString(fmt.Sprintf("\t%s {\n", e.Name))
+        }</span>
+
+        // Add attributes
+        <span class="cov8" title="1">for _, attr := range e.Attributes </span><span class="cov8" title="1">{
+                keys := ""
+                if attr.PK &amp;&amp; attr.FK </span><span class="cov8" title="1">{
+                        keys = " PK,FK"
+                }</span> else<span class="cov8" title="1"> if attr.PK </span><span class="cov8" title="1">{
+                        keys = " PK"
+                }</span> else<span class="cov8" title="1"> if attr.FK </span><span class="cov8" title="1">{
+                        keys = " FK"
+                }</span>
+                <span class="cov8" title="1">sb.WriteString(fmt.Sprintf("\t\t%s %s%s\n", attr.Type, attr.Name, keys))</span>
+        }
+
+        <span class="cov8" title="1">sb.WriteString("\t}\n")
+        return sb.String()</span>
+}
+</pre>
+		
+		<pre class="file" id="file9" style="display: none">package entityrelationship
+
+import "fmt"
+
+// Cardinality represents the relationship cardinality
+type Cardinality string
+
+const (
+        // Common relationship patterns
+        OneToZeroOrMore Cardinality = "||--o{" // One to many (optional)
+        OneToOneOrMore  Cardinality = "||--|{" // One to many (required)
+        OneToExactlyOne Cardinality = "||--||" // One to one
+        ZeroOrOneToMany Cardinality = "|o--o{" // Optional one to many
+        ManyToMany      Cardinality = "}o--o{" // Many to many
+
+        // Base cardinality symbols (for custom combinations)
+        ZeroOrOne  Cardinality = "|o"
+        ExactlyOne Cardinality = "||"
+        ZeroOrMore Cardinality = "o{"
+        OneOrMore  Cardinality = "|{"
+)
+
+// Relationship represents a relationship between two entities
+type Relationship struct {
+        From        *Entity
+        To          *Entity
+        Label       string
+        Cardinality Cardinality
+}
+
+// NewRelationship creates a new relationship between entities
+func NewRelationship(from, to *Entity) *Relationship <span class="cov8" title="1">{
+        return &amp;Relationship{
+                From:        from,
+                To:          to,
+                Cardinality: ExactlyOne, // default cardinality
+        }
+}</span>
+
+// SetLabel sets the relationship label and returns the relationship for chaining
+func (r *Relationship) SetLabel(label string) *Relationship <span class="cov8" title="1">{
+        r.Label = label
+        return r
+}</span>
+
+// SetCardinality sets the relationship cardinality and returns the relationship for chaining
+func (r *Relationship) SetCardinality(cardinality Cardinality) *Relationship <span class="cov8" title="1">{
+        r.Cardinality = cardinality
+        return r
+}</span>
+
+// String generates the Mermaid syntax for the relationship
+func (r *Relationship) String() string <span class="cov8" title="1">{
+        label := r.Label
+        if label == "" </span><span class="cov8" title="1">{
+                label = "relates"
+        }</span>
+        <span class="cov8" title="1">return fmt.Sprintf("\t%s %s %s : %s\n", r.From.Name, string(r.Cardinality), r.To.Name, label)</span>
+}
+</pre>
+		
+		<pre class="file" id="file10" style="display: none">package flowchart
 
 import (
         "fmt"
@@ -775,7 +1060,7 @@ func (c *Class) String() string <span class="cov8" title="1">{
 }
 </pre>
 		
-		<pre class="file" id="file8" style="display: none">package flowchart
+		<pre class="file" id="file11" style="display: none">package flowchart
 
 import (
         "fmt"
@@ -1001,7 +1286,7 @@ func (g *DefaultIDGenerator) NextID() uint64 <span class="cov8" title="1">{
 }</span>
 </pre>
 		
-		<pre class="file" id="file9" style="display: none">package flowchart
+		<pre class="file" id="file12" style="display: none">package flowchart
 
 import (
         "fmt"
@@ -1111,7 +1396,7 @@ func (l *Link) String() string <span class="cov8" title="1">{
 }
 </pre>
 		
-		<pre class="file" id="file10" style="display: none">package flowchart
+		<pre class="file" id="file13" style="display: none">package flowchart
 
 import (
         "fmt"
@@ -1196,7 +1481,7 @@ func (n *Node) String() string <span class="cov8" title="1">{
 }
 </pre>
 		
-		<pre class="file" id="file11" style="display: none">package flowchart
+		<pre class="file" id="file14" style="display: none">package flowchart
 
 import (
         "fmt"
@@ -1258,7 +1543,7 @@ func (n *NodeStyle) String() string <span class="cov8" title="1">{
 }
 </pre>
 		
-		<pre class="file" id="file12" style="display: none">package flowchart
+		<pre class="file" id="file15" style="display: none">package flowchart
 
 import (
         "fmt"
@@ -1358,7 +1643,7 @@ func (s *Subgraph) String(curIndentation string) string <span class="cov8" title
 }
 </pre>
 		
-		<pre class="file" id="file13" style="display: none">package sequence
+		<pre class="file" id="file16" style="display: none">package sequence
 
 // ActorType represents the visual representation of an actor in a sequence diagram.
 type ActorType string
@@ -1386,7 +1671,7 @@ func NewActor(id, name string, actorType ActorType) *Actor <span class="cov8" ti
 }</span>
 </pre>
 		
-		<pre class="file" id="file14" style="display: none">package sequence
+		<pre class="file" id="file17" style="display: none">package sequence
 
 import (
         "fmt"
@@ -1522,7 +1807,7 @@ func (m *Message) String(curIndentation string) string <span class="cov8" title=
 }
 </pre>
 		
-		<pre class="file" id="file15" style="display: none">package sequence
+		<pre class="file" id="file18" style="display: none">package sequence
 
 import (
         "fmt"
@@ -1596,7 +1881,7 @@ func (n *Note) String(curIndentation string) string <span class="cov8" title="1"
 }
 </pre>
 		
-		<pre class="file" id="file16" style="display: none">package sequence
+		<pre class="file" id="file19" style="display: none">package sequence
 
 import (
         "fmt"
@@ -1751,7 +2036,7 @@ func (d *Diagram) AddNote(position NotePosition, text string, actors ...*Actor) 
 }
 </pre>
 		
-		<pre class="file" id="file17" style="display: none">package state
+		<pre class="file" id="file20" style="display: none">package state
 
 import (
         "fmt"
@@ -1855,7 +2140,7 @@ func (d *Diagram) RenderToFile(path string) error <span class="cov8" title="1">{
 }
 </pre>
 		
-		<pre class="file" id="file18" style="display: none">package state
+		<pre class="file" id="file21" style="display: none">package state
 
 import (
         "fmt"
@@ -1980,7 +2265,7 @@ func (s *State) String(curIndentation string) string <span class="cov8" title="1
 }
 </pre>
 		
-		<pre class="file" id="file19" style="display: none">package state
+		<pre class="file" id="file22" style="display: none">package state
 
 import (
         "fmt"
