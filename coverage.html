@@ -3,7 +3,7 @@
 <html>
 	<head>
 		<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-		<title>class_diagram: Go Coverage Report</title>
+		<title>class: Go Coverage Report</title>
 		<style>
 			body {
 				background: black;
@@ -55,39 +55,45 @@
 			<div id="nav">
 				<select id="files">
 				
-				<option value="file0">github.com/TyphonHill/go-mermaid/class_diagram/class.go (100.0%)</option>
+				<option value="file0">github.com/TyphonHill/go-mermaid/diagrams/class/class.go (100.0%)</option>
 				
-				<option value="file1">github.com/TyphonHill/go-mermaid/class_diagram/class_diagram.go (97.8%)</option>
+				<option value="file1">github.com/TyphonHill/go-mermaid/diagrams/class/diagram.go (97.8%)</option>
 				
-				<option value="file2">github.com/TyphonHill/go-mermaid/class_diagram/field.go (100.0%)</option>
+				<option value="file2">github.com/TyphonHill/go-mermaid/diagrams/class/field.go (100.0%)</option>
 				
-				<option value="file3">github.com/TyphonHill/go-mermaid/class_diagram/method.go (100.0%)</option>
+				<option value="file3">github.com/TyphonHill/go-mermaid/diagrams/class/method.go (100.0%)</option>
 				
-				<option value="file4">github.com/TyphonHill/go-mermaid/class_diagram/namespace.go (100.0%)</option>
+				<option value="file4">github.com/TyphonHill/go-mermaid/diagrams/class/namespace.go (100.0%)</option>
 				
-				<option value="file5">github.com/TyphonHill/go-mermaid/class_diagram/note.go (100.0%)</option>
+				<option value="file5">github.com/TyphonHill/go-mermaid/diagrams/class/note.go (100.0%)</option>
 				
-				<option value="file6">github.com/TyphonHill/go-mermaid/class_diagram/relation.go (100.0%)</option>
+				<option value="file6">github.com/TyphonHill/go-mermaid/diagrams/class/relation.go (100.0%)</option>
 				
-				<option value="file7">github.com/TyphonHill/go-mermaid/flowchart/class.go (100.0%)</option>
+				<option value="file7">github.com/TyphonHill/go-mermaid/diagrams/flowchart/class.go (100.0%)</option>
 				
-				<option value="file8">github.com/TyphonHill/go-mermaid/flowchart/flowchart.go (79.6%)</option>
+				<option value="file8">github.com/TyphonHill/go-mermaid/diagrams/flowchart/flowchart.go (79.6%)</option>
 				
-				<option value="file9">github.com/TyphonHill/go-mermaid/flowchart/link.go (100.0%)</option>
+				<option value="file9">github.com/TyphonHill/go-mermaid/diagrams/flowchart/link.go (100.0%)</option>
 				
-				<option value="file10">github.com/TyphonHill/go-mermaid/flowchart/node.go (100.0%)</option>
+				<option value="file10">github.com/TyphonHill/go-mermaid/diagrams/flowchart/node.go (100.0%)</option>
 				
-				<option value="file11">github.com/TyphonHill/go-mermaid/flowchart/node_style.go (100.0%)</option>
+				<option value="file11">github.com/TyphonHill/go-mermaid/diagrams/flowchart/node_style.go (100.0%)</option>
 				
-				<option value="file12">github.com/TyphonHill/go-mermaid/flowchart/subgraph.go (95.8%)</option>
+				<option value="file12">github.com/TyphonHill/go-mermaid/diagrams/flowchart/subgraph.go (95.8%)</option>
 				
-				<option value="file13">github.com/TyphonHill/go-mermaid/sequence_diagram/actor.go (100.0%)</option>
+				<option value="file13">github.com/TyphonHill/go-mermaid/diagrams/sequence/actor.go (100.0%)</option>
 				
-				<option value="file14">github.com/TyphonHill/go-mermaid/sequence_diagram/message.go (100.0%)</option>
+				<option value="file14">github.com/TyphonHill/go-mermaid/diagrams/sequence/message.go (69.2%)</option>
 				
-				<option value="file15">github.com/TyphonHill/go-mermaid/sequence_diagram/note.go (100.0%)</option>
+				<option value="file15">github.com/TyphonHill/go-mermaid/diagrams/sequence/note.go (92.9%)</option>
 				
-				<option value="file16">github.com/TyphonHill/go-mermaid/sequence_diagram/sequence.go (98.5%)</option>
+				<option value="file16">github.com/TyphonHill/go-mermaid/diagrams/sequence/sequence.go (97.9%)</option>
+				
+				<option value="file17">github.com/TyphonHill/go-mermaid/diagrams/state/diagram.go (97.0%)</option>
+				
+				<option value="file18">github.com/TyphonHill/go-mermaid/diagrams/state/state.go (91.3%)</option>
+				
+				<option value="file19">github.com/TyphonHill/go-mermaid/diagrams/state/transition.go (50.0%)</option>
 				
 				</select>
 			</div>
@@ -101,7 +107,7 @@
 		</div>
 		<div id="content">
 		
-		<pre class="file" id="file0" style="display: none">package classdiagram
+		<pre class="file" id="file0" style="display: none">package class
 
 import (
         "fmt"
@@ -197,7 +203,7 @@ func (c *Class) String(curIndentation string) string <span class="cov8" title="1
 }
 </pre>
 		
-		<pre class="file" id="file1" style="display: none">package classdiagram
+		<pre class="file" id="file1" style="display: none">package class
 
 import (
         "fmt"
@@ -365,7 +371,7 @@ func (cd *ClassDiagram) AddRelation(classA *Class, classB *Class) (newRelation *
 }</span>
 </pre>
 		
-		<pre class="file" id="file2" style="display: none">package classdiagram
+		<pre class="file" id="file2" style="display: none">package class
 
 import (
         "fmt"
@@ -429,7 +435,7 @@ func (m *Field) String() string <span class="cov8" title="1">{
 }</span>
 </pre>
 		
-		<pre class="file" id="file3" style="display: none">package classdiagram
+		<pre class="file" id="file3" style="display: none">package class
 
 import (
         "fmt"
@@ -512,7 +518,7 @@ func (m *Method) String() string <span class="cov8" title="1">{
 }
 </pre>
 		
-		<pre class="file" id="file4" style="display: none">package classdiagram
+		<pre class="file" id="file4" style="display: none">package class
 
 import (
         "fmt"
@@ -572,7 +578,7 @@ func (n *Namespace) String() string <span class="cov8" title="1">{
 }
 </pre>
 		
-		<pre class="file" id="file5" style="display: none">package classdiagram
+		<pre class="file" id="file5" style="display: none">package class
 
 import (
         "fmt"
@@ -619,7 +625,7 @@ func (n *Note) String() string <span class="cov8" title="1">{
 }
 </pre>
 		
-		<pre class="file" id="file6" style="display: none">package classdiagram
+		<pre class="file" id="file6" style="display: none">package class
 
 import (
         "fmt"
@@ -1273,7 +1279,7 @@ func (s *Subgraph) String(curIndentation string) string <span class="cov8" title
 }
 </pre>
 		
-		<pre class="file" id="file13" style="display: none">package sequencediagram
+		<pre class="file" id="file13" style="display: none">package sequence
 
 // ActorType represents the visual representation of an actor in a sequence diagram.
 type ActorType string
@@ -1301,7 +1307,12 @@ func NewActor(id, name string, actorType ActorType) *Actor <span class="cov8" ti
 }</span>
 </pre>
 		
-		<pre class="file" id="file14" style="display: none">package sequencediagram
+		<pre class="file" id="file14" style="display: none">package sequence
+
+import (
+        "fmt"
+        "strings"
+)
 
 // MessageType represents the different types of messages in a sequence diagram.
 type MessageType string
@@ -1317,12 +1328,22 @@ const (
         MessageResponse   MessageType = "-&gt;&gt;"   // Response message (typically async)
 
         // Activation/Deactivation arrows
-        MessageActivate   MessageType = "--&gt;+" // Solid arrow with activation
-        MessageDeactivate MessageType = "--&gt;-" // Solid arrow with deactivation
+        MessageActivate   MessageType = "+" // Activation
+        MessageDeactivate MessageType = "-" // Deactivation
 
         // Special message types for tracking creation/destruction
-        messageCreate  MessageType = "create"
-        messageDestroy MessageType = "destroy"
+        MessageCreate  MessageType = "create"
+        MessageDestroy MessageType = "destroy"
+)
+
+// Base string formats for message elements
+const (
+        baseMessage       string = "%s%s%s%s: %s\n" // indent, from, arrow, to, text
+        baseMessageNoDesc string = "%s%s%s%s\n"     // indent, from, arrow, to
+        baseCreate        string = "create "
+        baseDestroy       string = "destroy %s\n"
+        baseActivate      string = "activate %s\n"
+        baseDeactivate    string = "deactivate %s\n"
 )
 
 // Message represents a communication between actors in a sequence diagram.
@@ -1352,9 +1373,70 @@ func (m *Message) AddNestedMessage(from, to *Actor, msgType MessageType, text st
         m.Nested = append(m.Nested, nested)
         return nested
 }</span>
+
+// String generates a Mermaid-formatted string representation of the message with custom indentation.
+func (m *Message) String(curIndentation string) string <span class="cov8" title="1">{
+        var sb strings.Builder
+
+        // Handle notes first
+        if m.Note != nil </span><span class="cov0" title="0">{
+                return m.Note.String(curIndentation)
+        }</span>
+
+        <span class="cov8" title="1">switch m.Type </span>{
+        case MessageCreate:<span class="cov8" title="1">
+                if m.Text != "" </span><span class="cov8" title="1">{
+                        sb.WriteString(fmt.Sprintf("%s\t%s", curIndentation,
+                                fmt.Sprintf(baseMessage, baseCreate, m.From.ID, MessageSolid, m.To.ID, m.Text)))
+                }</span>
+        case MessageDestroy:<span class="cov8" title="1">
+                sb.WriteString(fmt.Sprintf("%s\t%s", curIndentation,
+                        fmt.Sprintf(baseDestroy, m.To.ID)))</span>
+        case MessageActivate:<span class="cov0" title="0">
+                // Write the message and activation
+                if m.Text != "" </span><span class="cov0" title="0">{
+                        sb.WriteString(fmt.Sprintf("%s\t%s", curIndentation,
+                                fmt.Sprintf(baseMessage, "", m.From.ID, "--&gt;", m.To.ID, m.Text)))
+                }</span>
+                <span class="cov0" title="0">sb.WriteString(fmt.Sprintf("%s\t%s", curIndentation,
+                        fmt.Sprintf(baseActivate, m.To.ID)))</span>
+        case MessageDeactivate:<span class="cov0" title="0">
+                // Only deactivate the sender (From), not the receiver (To)
+                if m.Text != "" </span><span class="cov0" title="0">{
+                        sb.WriteString(fmt.Sprintf("%s\t%s", curIndentation,
+                                fmt.Sprintf(baseMessage, "", m.From.ID, MessageSolid, m.To.ID, m.Text)))
+                }</span>
+                <span class="cov0" title="0">sb.WriteString(fmt.Sprintf("%s\t%s", curIndentation,
+                        fmt.Sprintf(baseDeactivate, m.From.ID)))</span> // Use From instead of To
+        default:<span class="cov8" title="1">
+                arrow := string(m.Type)
+                if m.Text != "" </span><span class="cov8" title="1">{
+                        sb.WriteString(fmt.Sprintf("%s\t%s", curIndentation,
+                                fmt.Sprintf(baseMessage, "", m.From.ID, arrow, m.To.ID, m.Text)))
+                }</span> else<span class="cov0" title="0"> {
+                        sb.WriteString(fmt.Sprintf("%s\t%s", curIndentation,
+                                fmt.Sprintf(baseMessageNoDesc, "", m.From.ID, arrow, m.To.ID)))
+                }</span>
+        }
+
+        // Handle nested messages
+        <span class="cov8" title="1">if len(m.Nested) &gt; 0 </span><span class="cov8" title="1">{
+                nextIndentation := fmt.Sprintf("%s\t", curIndentation)
+                for _, nested := range m.Nested </span><span class="cov8" title="1">{
+                        sb.WriteString(nested.String(nextIndentation))
+                }</span>
+        }
+
+        <span class="cov8" title="1">return sb.String()</span>
+}
 </pre>
 		
-		<pre class="file" id="file15" style="display: none">package sequencediagram
+		<pre class="file" id="file15" style="display: none">package sequence
+
+import (
+        "fmt"
+        "strings"
+)
 
 // NotePosition represents the positioning of a note in a sequence diagram.
 type NotePosition string
@@ -1364,6 +1446,14 @@ const (
         NoteLeft  NotePosition = "left of"
         NoteRight NotePosition = "right of"
         NoteOver  NotePosition = "over"
+)
+
+// Base string formats for note elements
+const (
+        baseNoteLeft      string = "Note left of %s: %s\n"
+        baseNoteRight     string = "Note right of %s: %s\n"
+        baseNoteOver      string = "Note over %s: %s\n"
+        baseNoteOverMulti string = "Note over %s,%s: %s\n"
 )
 
 // Note represents an annotation or comment in a sequence diagram.
@@ -1381,9 +1471,41 @@ func NewNote(position NotePosition, text string, actors ...*Actor) *Note <span c
                 Actors:   actors,
         }
 }</span>
+
+// String generates a Mermaid-formatted string representation of the note with custom indentation.
+func (n *Note) String(curIndentation string) string <span class="cov8" title="1">{
+        if len(n.Actors) == 0 </span><span class="cov8" title="1">{
+                return ""
+        }</span>
+
+        <span class="cov8" title="1">var sb strings.Builder
+
+        switch n.Position </span>{
+        case NoteLeft:<span class="cov8" title="1">
+                if len(n.Actors) == 1 </span><span class="cov8" title="1">{
+                        sb.WriteString(fmt.Sprintf("%s\t%s", curIndentation,
+                                fmt.Sprintf(baseNoteLeft, n.Actors[0].ID, n.Text)))
+                }</span>
+        case NoteRight:<span class="cov8" title="1">
+                if len(n.Actors) == 1 </span><span class="cov8" title="1">{
+                        sb.WriteString(fmt.Sprintf("%s\t%s", curIndentation,
+                                fmt.Sprintf(baseNoteRight, n.Actors[0].ID, n.Text)))
+                }</span>
+        case NoteOver:<span class="cov8" title="1">
+                if len(n.Actors) == 1 </span><span class="cov0" title="0">{
+                        sb.WriteString(fmt.Sprintf("%s\t%s", curIndentation,
+                                fmt.Sprintf(baseNoteOver, n.Actors[0].ID, n.Text)))
+                }</span> else<span class="cov8" title="1"> if len(n.Actors) == 2 </span><span class="cov8" title="1">{
+                        sb.WriteString(fmt.Sprintf("%s\t%s", curIndentation,
+                                fmt.Sprintf(baseNoteOverMulti, n.Actors[0].ID, n.Actors[1].ID, n.Text)))
+                }</span>
+        }
+
+        <span class="cov8" title="1">return sb.String()</span>
+}
 </pre>
 		
-		<pre class="file" id="file16" style="display: none">package sequencediagram
+		<pre class="file" id="file16" style="display: none">package sequence
 
 import (
         "fmt"
@@ -1440,7 +1562,7 @@ func (d *Diagram) CreateActor(creator *Actor, id, name string, actorType ActorTy
         d.Messages = append(d.Messages, &amp;Message{
                 From: creator,
                 To:   newActor,
-                Type: messageCreate,
+                Type: MessageCreate,
         })
 
         return newActor
@@ -1451,7 +1573,7 @@ func (d *Diagram) DestroyActor(actor *Actor) <span class="cov8" title="1">{
         d.Messages = append(d.Messages, &amp;Message{
                 From: nil,
                 To:   actor,
-                Type: messageDestroy,
+                Type: MessageDestroy,
         })
 }</span>
 
@@ -1477,15 +1599,18 @@ func (d *Diagram) String() string <span class="cov8" title="1">{
         <span class="cov8" title="1">sb.WriteString("sequenceDiagram\n")
 
         if d.autonumber </span><span class="cov8" title="1">{
-                sb.WriteString("    autonumber\n")
+                sb.WriteString("autonumber\n")
         }</span>
 
+        // Render actors
         <span class="cov8" title="1">for _, actor := range d.Actors </span><span class="cov8" title="1">{
-                sb.WriteString(fmt.Sprintf("    %s %s as %s\n", actor.Type, actor.ID, actor.Name))
+                sb.WriteString(fmt.Sprintf("\t%s %s as %s\n",
+                        actor.Type, actor.ID, actor.Name))
         }</span>
 
-        <span class="cov8" title="1">for _, msg := range d.Messages </span><span class="cov8" title="1">{
-                d.renderMessage(&amp;sb, msg, "    ")
+        // Render messages (which will include notes)
+        <span class="cov8" title="1">for _, message := range d.Messages </span><span class="cov8" title="1">{
+                sb.WriteString(message.String(""))
         }</span>
 
         <span class="cov8" title="1">if d.markdownFence </span><span class="cov8" title="1">{
@@ -1533,54 +1658,314 @@ func (d *Diagram) AddNote(position NotePosition, text string, actors ...*Actor) 
         d.Messages = append(d.Messages, msg)
         return note</span>
 }
+</pre>
+		
+		<pre class="file" id="file17" style="display: none">package state
 
-// renderNote generates the Mermaid representation for a note.
-func (d *Diagram) renderNote(sb *strings.Builder, note *Note, indent string) <span class="cov8" title="1">{
-        switch len(note.Actors) </span>{
-        case 0:<span class="cov8" title="1">
-                return</span>
-        case 1:<span class="cov8" title="1">
-                sb.WriteString(fmt.Sprintf("%sNote %s %s: %s\n",
-                        indent, note.Position, note.Actors[0].ID, note.Text))</span>
-        default:<span class="cov8" title="1">
-                if note.Position != NoteOver </span><span class="cov8" title="1">{
-                        return
-                }</span>
-                <span class="cov8" title="1">actorIDs := make([]string, len(note.Actors))
-                for i, actor := range note.Actors </span><span class="cov8" title="1">{
-                        actorIDs[i] = actor.ID
-                }</span>
-                <span class="cov8" title="1">sb.WriteString(fmt.Sprintf("%sNote over %s: %s\n",
-                        indent, strings.Join(actorIDs, ","), note.Text))</span>
-        }
+import (
+        "fmt"
+        "os"
+        "path/filepath"
+        "strings"
+)
+
+// Diagram represents a state diagram with states, transitions, and rendering options.
+type Diagram struct {
+        Title         string
+        States        []*State
+        Transitions   []*Transition
+        markdownFence bool
 }
 
-// renderMessage generates the Mermaid representation for a message.
-func (d *Diagram) renderMessage(sb *strings.Builder, msg *Message, indent string) <span class="cov8" title="1">{
-        if msg.Note != nil </span><span class="cov8" title="1">{
-                d.renderNote(sb, msg.Note, indent)
-                return
+// NewDiagram creates a new state diagram with default settings.
+func NewDiagram() *Diagram <span class="cov8" title="1">{
+        return &amp;Diagram{
+                States:      make([]*State, 0),
+                Transitions: make([]*Transition, 0),
+        }
+}</span>
+
+// EnableMarkdownFence enables markdown fencing for the diagram output.
+func (d *Diagram) EnableMarkdownFence() <span class="cov8" title="1">{
+        d.markdownFence = true
+}</span>
+
+// DisableMarkdownFence disables markdown fencing for the diagram output.
+func (d *Diagram) DisableMarkdownFence() <span class="cov8" title="1">{
+        d.markdownFence = false
+}</span>
+
+// AddState creates and adds a new state to the diagram.
+func (d *Diagram) AddState(id, description string, stateType StateType) *State <span class="cov8" title="1">{
+        state := NewState(id, description, stateType)
+        d.States = append(d.States, state)
+        return state
+}</span>
+
+// AddTransition creates and adds a new transition between states.
+func (d *Diagram) AddTransition(from, to *State, description string) *Transition <span class="cov8" title="1">{
+        transition := NewTransition(from, to, description)
+        d.Transitions = append(d.Transitions, transition)
+        return transition
+}</span>
+
+// String generates a Mermaid-formatted string representation of the state diagram.
+func (d *Diagram) String() string <span class="cov8" title="1">{
+        var sb strings.Builder
+
+        if d.markdownFence </span><span class="cov8" title="1">{
+                sb.WriteString("```mermaid\n")
         }</span>
 
-        <span class="cov8" title="1">switch msg.Type </span>{
-        case messageCreate:<span class="cov8" title="1">
-                if msg.Text != "" </span><span class="cov8" title="1">{
-                        sb.WriteString(fmt.Sprintf("%s%s%s%s: %s\n",
-                                indent, msg.From.ID, MessageSolid, msg.To.ID, msg.Text))
-                }</span>
+        <span class="cov8" title="1">if d.Title != "" </span><span class="cov8" title="1">{
+                sb.WriteString(fmt.Sprintf("---\ntitle: %s\n---\n\n", d.Title))
+        }</span>
 
-        case messageDestroy:<span class="cov8" title="1">
-                sb.WriteString(fmt.Sprintf("%sdestroy %s\n",
-                        indent, msg.To.ID))</span>
+        <span class="cov8" title="1">sb.WriteString("stateDiagram-v2\n")
 
+        // Render states
+        for _, state := range d.States </span><span class="cov8" title="1">{
+                sb.WriteString(state.String(""))
+        }</span>
+
+        // Render transitions
+        <span class="cov8" title="1">for _, transition := range d.Transitions </span><span class="cov8" title="1">{
+                sb.WriteString(transition.String(""))
+        }</span>
+
+        <span class="cov8" title="1">if d.markdownFence </span><span class="cov8" title="1">{
+                sb.WriteString("```\n")
+        }</span>
+
+        <span class="cov8" title="1">return sb.String()</span>
+}
+
+// RenderToFile saves the diagram to a file, automatically enabling markdown fencing for .md files.
+func (d *Diagram) RenderToFile(path string) error <span class="cov8" title="1">{
+        dir := filepath.Dir(path)
+        if err := os.MkdirAll(dir, 0755); err != nil </span><span class="cov0" title="0">{
+                return fmt.Errorf("failed to create directory: %w", err)
+        }</span>
+
+        <span class="cov8" title="1">originalFenceState := d.markdownFence
+        if strings.ToLower(filepath.Ext(path)) == ".md" </span><span class="cov8" title="1">{
+                d.EnableMarkdownFence()
+        }</span>
+
+        <span class="cov8" title="1">content := d.String()
+        d.markdownFence = originalFenceState
+
+        if err := os.WriteFile(path, []byte(content), 0644); err != nil </span><span class="cov8" title="1">{
+                return fmt.Errorf("failed to write file: %w", err)
+        }</span>
+
+        <span class="cov8" title="1">return nil</span>
+}
+</pre>
+		
+		<pre class="file" id="file18" style="display: none">package state
+
+import (
+        "fmt"
+        "strings"
+)
+
+// StateType represents the different types of states in a state diagram.
+type StateType string
+
+// Predefined state types for state diagrams.
+const (
+        StateNormal    StateType = "normal"
+        StateStart     StateType = "start"
+        StateEnd       StateType = "end"
+        StateChoice    StateType = "choice"
+        StateFork      StateType = "fork"
+        StateJoin      StateType = "join"
+        StateComposite StateType = "composite"
+)
+
+// Base string formats for state diagram elements
+const (
+        baseStartState     string = "\t[*] --&gt; %s\n"
+        baseEndState       string = "\t%s --&gt; [*]\n"
+        baseChoiceState    string = "\tstate %s &lt;&lt;choice&gt;&gt;\n"
+        baseForkState      string = "\tstate %s &lt;&lt;fork&gt;&gt;\n"
+        baseJoinState      string = "\tstate %s &lt;&lt;join&gt;&gt;\n"
+        baseNormalState    string = "\tstate %q as %s\n"
+        baseCompositeStart string = "\tstate %s {\n"
+        baseCompositeEnd   string = "\t}\n"
+        baseNote           string = "\tnote %s of %s: %s\n"
+)
+
+// NotePosition represents the positioning of a note in a state diagram.
+type NotePosition string
+
+// Predefined note positions
+const (
+        NoteLeft  NotePosition = "left"
+        NoteRight NotePosition = "right"
+)
+
+// Note represents an annotation attached to a state
+type Note struct {
+        Text     string
+        Position NotePosition
+}
+
+// State represents a state in a state diagram.
+type State struct {
+        ID          string
+        Description string
+        Type        StateType
+        Nested      []*State
+        Note        *Note
+}
+
+// NewState creates a new State with the specified properties.
+func NewState(id, description string, stateType StateType) *State <span class="cov8" title="1">{
+        return &amp;State{
+                ID:          id,
+                Description: description,
+                Type:        stateType,
+                Nested:      make([]*State, 0),
+        }
+}</span>
+
+// AddNestedState adds a nested state to the current state.
+func (s *State) AddNestedState(id, description string, stateType StateType) *State <span class="cov8" title="1">{
+        nested := NewState(id, description, stateType)
+        s.Nested = append(s.Nested, nested)
+        return nested
+}</span>
+
+// AddNote adds a note to the state
+func (s *State) AddNote(text string, position NotePosition) <span class="cov0" title="0">{
+        s.Note = &amp;Note{
+                Text:     text,
+                Position: position,
+        }
+}</span>
+
+// String generates a Mermaid-formatted string representation of the state with custom indentation.
+func (s *State) String(curIndentation string) string <span class="cov8" title="1">{
+        var sb strings.Builder
+
+        switch s.Type </span>{
+        case StateStart:<span class="cov8" title="1">
+                sb.WriteString(fmt.Sprintf("%s%s", curIndentation, fmt.Sprintf(baseStartState, s.ID)))</span>
+        case StateEnd:<span class="cov8" title="1">
+                sb.WriteString(fmt.Sprintf("%s%s", curIndentation, fmt.Sprintf(baseEndState, s.ID)))</span>
+        case StateChoice:<span class="cov8" title="1">
+                sb.WriteString(fmt.Sprintf("%s%s", curIndentation, fmt.Sprintf(baseChoiceState, s.ID)))</span>
+        case StateFork:<span class="cov8" title="1">
+                sb.WriteString(fmt.Sprintf("%s%s", curIndentation, fmt.Sprintf(baseForkState, s.ID)))</span>
+        case StateJoin:<span class="cov8" title="1">
+                sb.WriteString(fmt.Sprintf("%s%s", curIndentation, fmt.Sprintf(baseJoinState, s.ID)))</span>
         default:<span class="cov8" title="1">
-                sb.WriteString(fmt.Sprintf("%s%s%s%s: %s\n",
-                        indent, msg.From.ID, msg.Type, msg.To.ID, msg.Text))</span>
+                if s.Description != "" </span><span class="cov8" title="1">{
+                        sb.WriteString(fmt.Sprintf("%s%s", curIndentation, fmt.Sprintf(baseNormalState, s.Description, s.ID)))
+                }</span>
         }
 
-        <span class="cov8" title="1">for _, nested := range msg.Nested </span><span class="cov8" title="1">{
-                d.renderMessage(sb, nested, indent+"    ")
+        // Render nested states if any
+        <span class="cov8" title="1">if len(s.Nested) &gt; 0 </span><span class="cov8" title="1">{
+                sb.WriteString(fmt.Sprintf("%s%s", curIndentation, fmt.Sprintf(baseCompositeStart, s.ID)))
+                nextIndentation := fmt.Sprintf("%s    ", curIndentation)
+                for _, nested := range s.Nested </span><span class="cov8" title="1">{
+                        sb.WriteString(nested.String(nextIndentation))
+                }</span>
+                <span class="cov8" title="1">sb.WriteString(fmt.Sprintf("%s%s", curIndentation, baseCompositeEnd))</span>
+        }
+
+        // Render note if present
+        <span class="cov8" title="1">if s.Note != nil </span><span class="cov0" title="0">{
+                sb.WriteString(fmt.Sprintf("%s%s", curIndentation,
+                        fmt.Sprintf(baseNote, s.Note.Position, s.ID, s.Note.Text)))
         }</span>
+
+        <span class="cov8" title="1">return sb.String()</span>
+}
+</pre>
+		
+		<pre class="file" id="file19" style="display: none">package state
+
+import (
+        "fmt"
+        "strings"
+)
+
+// TransitionType represents the different types of transitions in a state diagram.
+type TransitionType string
+
+// Predefined transition types for state diagrams.
+const (
+        TransitionSolid  TransitionType = "solid"
+        TransitionDashed TransitionType = "dashed"
+)
+
+// Base string formats for transition diagram elements
+const (
+        baseTransition         string = "%s --&gt; %s"
+        baseTransitionWithDesc string = ": %s"
+        baseNewline            string = "\n"
+)
+
+// Transition represents a transition between states in a state diagram.
+type Transition struct {
+        From        *State
+        To          *State
+        Description string
+        Type        TransitionType
+}
+
+// NewTransition creates a new Transition between two states.
+func NewTransition(from, to *State, description string) *Transition <span class="cov8" title="1">{
+        return &amp;Transition{
+                From:        from,
+                To:          to,
+                Description: description,
+                Type:        TransitionSolid,
+        }
+}</span>
+
+// SetType sets the transition type (solid or dashed).
+func (t *Transition) SetType(transitionType TransitionType) <span class="cov8" title="1">{
+        t.Type = transitionType
+}</span>
+
+// String generates a Mermaid-formatted string representation of the transition with custom indentation.
+func (t *Transition) String(curIndentation string) string <span class="cov8" title="1">{
+        var sb strings.Builder
+
+        // Handle transitions involving start/end states ([*])
+        if t.From == nil </span><span class="cov0" title="0">{
+                // This is a start state transition: [*] --&gt; someState
+                transitionStr := fmt.Sprintf(baseTransition, "[*]", t.To.ID)
+                if t.Description != "" </span><span class="cov0" title="0">{
+                        transitionStr += fmt.Sprintf(baseTransitionWithDesc, t.Description)
+                }</span>
+                <span class="cov0" title="0">sb.WriteString(fmt.Sprintf("%s\t%s%s", curIndentation, transitionStr, baseNewline))
+                return sb.String()</span>
+        }
+
+        <span class="cov8" title="1">if t.To == nil </span><span class="cov0" title="0">{
+                // This is an end state transition: someState --&gt; [*]
+                transitionStr := fmt.Sprintf(baseTransition, t.From.ID, "[*]")
+                if t.Description != "" </span><span class="cov0" title="0">{
+                        transitionStr += fmt.Sprintf(baseTransitionWithDesc, t.Description)
+                }</span>
+                <span class="cov0" title="0">sb.WriteString(fmt.Sprintf("%s\t%s%s", curIndentation, transitionStr, baseNewline))
+                return sb.String()</span>
+        }
+
+        // Handle normal transitions
+        <span class="cov8" title="1">transitionStr := fmt.Sprintf(baseTransition, t.From.ID, t.To.ID)
+        if t.Description != "" </span><span class="cov8" title="1">{
+                transitionStr += fmt.Sprintf(baseTransitionWithDesc, t.Description)
+        }</span>
+        <span class="cov8" title="1">sb.WriteString(fmt.Sprintf("%s\t%s%s", curIndentation, transitionStr, baseNewline))
+
+        return sb.String()</span>
 }
 </pre>
 		
