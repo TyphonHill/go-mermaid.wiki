@@ -57,7 +57,7 @@
 				
 				<option value="file0">github.com/TyphonHill/go-mermaid/diagrams/class/class.go (100.0%)</option>
 				
-				<option value="file1">github.com/TyphonHill/go-mermaid/diagrams/class/diagram.go (97.8%)</option>
+				<option value="file1">github.com/TyphonHill/go-mermaid/diagrams/class/diagram.go (98.1%)</option>
 				
 				<option value="file2">github.com/TyphonHill/go-mermaid/diagrams/class/field.go (100.0%)</option>
 				
@@ -71,7 +71,7 @@
 				
 				<option value="file7">github.com/TyphonHill/go-mermaid/diagrams/flowchart/class.go (100.0%)</option>
 				
-				<option value="file8">github.com/TyphonHill/go-mermaid/diagrams/flowchart/flowchart.go (79.6%)</option>
+				<option value="file8">github.com/TyphonHill/go-mermaid/diagrams/flowchart/flowchart.go (92.9%)</option>
 				
 				<option value="file9">github.com/TyphonHill/go-mermaid/diagrams/flowchart/link.go (100.0%)</option>
 				
@@ -83,17 +83,17 @@
 				
 				<option value="file13">github.com/TyphonHill/go-mermaid/diagrams/sequence/actor.go (100.0%)</option>
 				
-				<option value="file14">github.com/TyphonHill/go-mermaid/diagrams/sequence/message.go (69.2%)</option>
+				<option value="file14">github.com/TyphonHill/go-mermaid/diagrams/sequence/message.go (93.3%)</option>
 				
 				<option value="file15">github.com/TyphonHill/go-mermaid/diagrams/sequence/note.go (92.9%)</option>
 				
 				<option value="file16">github.com/TyphonHill/go-mermaid/diagrams/sequence/sequence.go (97.9%)</option>
 				
-				<option value="file17">github.com/TyphonHill/go-mermaid/diagrams/state/diagram.go (97.0%)</option>
+				<option value="file17">github.com/TyphonHill/go-mermaid/diagrams/state/diagram.go (97.1%)</option>
 				
-				<option value="file18">github.com/TyphonHill/go-mermaid/diagrams/state/state.go (91.3%)</option>
+				<option value="file18">github.com/TyphonHill/go-mermaid/diagrams/state/state.go (87.5%)</option>
 				
-				<option value="file19">github.com/TyphonHill/go-mermaid/diagrams/state/transition.go (50.0%)</option>
+				<option value="file19">github.com/TyphonHill/go-mermaid/diagrams/state/transition.go (100.0%)</option>
 				
 				</select>
 			</div>
@@ -152,24 +152,30 @@ func NewClass(name string) (newClass *Class) <span class="cov8" title="1">{
         return
 }</span>
 
-// AddMethod creates and adds a new method to the class.
-// It returns the newly created Method, allowing for further configuration.
-func (c *Class) AddMethod(name string) (newMethod *Method) <span class="cov8" title="1">{
-        newMethod = NewMethod(name)
-
-        c.methods = append(c.methods, newMethod)
-
-        return
+// SetLabel sets the class label and returns the class for chaining
+func (c *Class) SetLabel(label string) *Class <span class="cov8" title="1">{
+        c.Label = label
+        return c
 }</span>
 
-// AddField creates and adds a new field to the class.
-// It returns the newly created Field, allowing for further configuration.
-func (c *Class) AddField(fieldName string, fieldType string) (newField *Field) <span class="cov8" title="1">{
-        newField = NewField(fieldName, fieldType)
+// SetAnnotation sets the class annotation and returns the class for chaining
+func (c *Class) SetAnnotation(annotation classAnnotation) *Class <span class="cov8" title="1">{
+        c.Annotation = annotation
+        return c
+}</span>
 
-        c.fields = append(c.fields, newField)
+// AddMethod creates and adds a new method to the class
+func (c *Class) AddMethod(name string) *Method <span class="cov8" title="1">{
+        method := NewMethod(name)
+        c.methods = append(c.methods, method)
+        return method
+}</span>
 
-        return
+// AddField creates and adds a new field to the class
+func (c *Class) AddField(fieldName string, fieldType string) *Field <span class="cov8" title="1">{
+        field := NewField(fieldName, fieldType)
+        c.fields = append(c.fields, field)
+        return field
 }</span>
 
 // String generates the Mermaid syntax representation of the class.
@@ -241,16 +247,28 @@ type ClassDiagram struct {
         markdownFence bool
 }
 
-// EnableMarkdownFence enables markdown code fencing for the diagram output,
-// which adds ```mermaid markers when converting the diagram to a string.
-func (cd *ClassDiagram) EnableMarkdownFence() <span class="cov8" title="1">{
-        cd.markdownFence = true
+// SetDirection sets the diagram direction and returns the diagram for chaining
+func (cd *ClassDiagram) SetDirection(direction classDiagramDirection) *ClassDiagram <span class="cov8" title="1">{
+        cd.Direction = direction
+        return cd
 }</span>
 
-// DisableMarkdownFence disables markdown code fencing for the diagram output,
-// removing the ```mermaid markers when converting the diagram to a string.
-func (cd *ClassDiagram) DisableMarkdownFence() <span class="cov8" title="1">{
+// SetTitle sets the diagram title and returns the diagram for chaining
+func (cd *ClassDiagram) SetTitle(title string) *ClassDiagram <span class="cov8" title="1">{
+        cd.Title = title
+        return cd
+}</span>
+
+// EnableMarkdownFence enables markdown code fencing and returns the diagram for chaining
+func (cd *ClassDiagram) EnableMarkdownFence() *ClassDiagram <span class="cov8" title="1">{
+        cd.markdownFence = true
+        return cd
+}</span>
+
+// DisableMarkdownFence disables markdown code fencing and returns the diagram for chaining
+func (cd *ClassDiagram) DisableMarkdownFence() *ClassDiagram <span class="cov8" title="1">{
         cd.markdownFence = false
+        return cd
 }</span>
 
 // NewClassDiagram creates and returns a new ClassDiagram with default settings.
@@ -830,13 +848,32 @@ type DefaultIDGenerator struct {
 }
 
 // EnableMarkdownFence enables markdown code fencing for the flowchart output.
-func (f *Flowchart) EnableMarkdownFence() <span class="cov8" title="1">{
+func (f *Flowchart) EnableMarkdownFence() *Flowchart <span class="cov8" title="1">{
         f.markdownFence = true
+        return f
 }</span>
 
 // DisableMarkdownFence disables markdown code fencing for the flowchart output.
 func (f *Flowchart) DisableMarkdownFence() <span class="cov8" title="1">{
         f.markdownFence = false
+}</span>
+
+// SetTitle sets the flowchart title and returns the flowchart for chaining
+func (f *Flowchart) SetTitle(title string) *Flowchart <span class="cov8" title="1">{
+        f.Title = title
+        return f
+}</span>
+
+// SetDirection sets the flowchart direction and returns the flowchart for chaining
+func (f *Flowchart) SetDirection(direction flowchartDirection) *Flowchart <span class="cov8" title="1">{
+        f.Direction = direction
+        return f
+}</span>
+
+// SetCurveStyle sets the flowchart curve style and returns the flowchart for chaining
+func (f *Flowchart) SetCurveStyle(style curveStyle) *Flowchart <span class="cov8" title="1">{
+        f.CurveStyle = style
+        return f
 }</span>
 
 // RenderToFile saves the flowchart diagram to a file at the specified path.
@@ -864,7 +901,7 @@ func (f *Flowchart) RenderToFile(path string) error <span class="cov8" title="1"
 }
 
 // AddSubgraph adds a new subgraph to the flowchart and returns the created subgraph.
-func (f *Flowchart) AddSubgraph(title string) (newSubgraph *Subgraph) <span class="cov0" title="0">{
+func (f *Flowchart) AddSubgraph(title string) (newSubgraph *Subgraph) <span class="cov8" title="1">{
         newSubgraph = NewSubgraph(f.idGenerator.NextID(), title)
 
         f.subgraphs = append(f.subgraphs, newSubgraph)
@@ -891,7 +928,7 @@ func (f *Flowchart) AddLink(from *Node, to *Node) (newLink *Link) <span class="c
 }</span>
 
 // AddClass adds a new class to the flowchart and returns the created class.
-func (f *Flowchart) AddClass(name string) (newClass *Class) <span class="cov0" title="0">{
+func (f *Flowchart) AddClass(name string) (newClass *Class) <span class="cov8" title="1">{
         newClass = NewClass(name)
 
         f.classes = append(f.classes, newClass)
@@ -998,8 +1035,7 @@ const (
         baseLinkTextString string = "|%s|"
 )
 
-// Nodes can be connected with links/edges. It is possible to have different types of links or attach a text string to a link.
-// Reference: https://mermaid.js.org/syntax/flowchart.html#links-between-nodes
+// Link represents a connection between nodes in a flowchart
 type Link struct {
         Shape  linkShape
         Head   linkArrowType
@@ -1022,6 +1058,36 @@ func NewLink(from *Node, to *Node) (newLink *Link) <span class="cov8" title="1">
         }
 
         return
+}</span>
+
+// SetText sets the link text and returns the link for chaining
+func (l *Link) SetText(text string) *Link <span class="cov8" title="1">{
+        l.Text = text
+        return l
+}</span>
+
+// SetShape sets the link shape and returns the link for chaining
+func (l *Link) SetShape(shape linkShape) *Link <span class="cov8" title="1">{
+        l.Shape = shape
+        return l
+}</span>
+
+// SetLength sets the link length and returns the link for chaining
+func (l *Link) SetLength(length int) *Link <span class="cov8" title="1">{
+        l.Length = length
+        return l
+}</span>
+
+// SetHead sets the head arrow type and returns the link for chaining
+func (l *Link) SetHead(arrowType linkArrowType) *Link <span class="cov8" title="1">{
+        l.Head = arrowType
+        return l
+}</span>
+
+// SetTail sets the tail arrow type and returns the link for chaining
+func (l *Link) SetTail(arrowType linkArrowType) *Link <span class="cov8" title="1">{
+        l.Tail = arrowType
+        return l
 }</span>
 
 // String generates a Mermaid string representation of the link,
@@ -1078,6 +1144,7 @@ const (
         baseNodeStyleString string = "\tstyle %d %s\n"
 )
 
+// Node represents a node in a flowchart
 type Node struct {
         ID    uint64
         Shape nodeShape
@@ -1095,6 +1162,18 @@ func NewNode(id uint64, text string) (newNode *Node) <span class="cov8" title="1
         }
 
         return
+}</span>
+
+// SetClass sets the node class and returns the node for chaining
+func (n *Node) SetClass(class *Class) *Node <span class="cov8" title="1">{
+        n.Class = class
+        return n
+}</span>
+
+// SetText sets the node text and returns the node for chaining
+func (n *Node) SetText(text string) *Node <span class="cov8" title="1">{
+        n.Text = text
+        return n
 }</span>
 
 // String generates a Mermaid string representation of the node, including its shape, class, and style.
@@ -1346,7 +1425,7 @@ const (
         baseDeactivate    string = "deactivate %s\n"
 )
 
-// Message represents a communication between actors in a sequence diagram.
+// Message represents a message between actors in a sequence diagram.
 type Message struct {
         From   *Actor
         To     *Actor
@@ -1367,11 +1446,23 @@ func NewMessage(from, to *Actor, msgType MessageType, text string) *Message <spa
         }
 }</span>
 
-// AddNestedMessage adds a nested message to the current message.
+// AddNestedMessage creates and adds a new nested message.
 func (m *Message) AddNestedMessage(from, to *Actor, msgType MessageType, text string) *Message <span class="cov8" title="1">{
         nested := NewMessage(from, to, msgType, text)
         m.Nested = append(m.Nested, nested)
         return nested
+}</span>
+
+// SetType sets the message type and returns the message for chaining.
+func (m *Message) SetType(msgType MessageType) *Message <span class="cov8" title="1">{
+        m.Type = msgType
+        return m
+}</span>
+
+// SetText sets the message text and returns the message for chaining.
+func (m *Message) SetText(text string) *Message <span class="cov8" title="1">{
+        m.Text = text
+        return m
 }</span>
 
 // String generates a Mermaid-formatted string representation of the message with custom indentation.
@@ -1392,22 +1483,22 @@ func (m *Message) String(curIndentation string) string <span class="cov8" title=
         case MessageDestroy:<span class="cov8" title="1">
                 sb.WriteString(fmt.Sprintf("%s\t%s", curIndentation,
                         fmt.Sprintf(baseDestroy, m.To.ID)))</span>
-        case MessageActivate:<span class="cov0" title="0">
+        case MessageActivate:<span class="cov8" title="1">
                 // Write the message and activation
-                if m.Text != "" </span><span class="cov0" title="0">{
+                if m.Text != "" </span><span class="cov8" title="1">{
                         sb.WriteString(fmt.Sprintf("%s\t%s", curIndentation,
                                 fmt.Sprintf(baseMessage, "", m.From.ID, "--&gt;", m.To.ID, m.Text)))
                 }</span>
-                <span class="cov0" title="0">sb.WriteString(fmt.Sprintf("%s\t%s", curIndentation,
+                <span class="cov8" title="1">sb.WriteString(fmt.Sprintf("%s\t%s", curIndentation,
                         fmt.Sprintf(baseActivate, m.To.ID)))</span>
-        case MessageDeactivate:<span class="cov0" title="0">
+        case MessageDeactivate:<span class="cov8" title="1">
                 // Only deactivate the sender (From), not the receiver (To)
-                if m.Text != "" </span><span class="cov0" title="0">{
+                if m.Text != "" </span><span class="cov8" title="1">{
                         sb.WriteString(fmt.Sprintf("%s\t%s", curIndentation,
                                 fmt.Sprintf(baseMessage, "", m.From.ID, MessageSolid, m.To.ID, m.Text)))
                 }</span>
-                <span class="cov0" title="0">sb.WriteString(fmt.Sprintf("%s\t%s", curIndentation,
-                        fmt.Sprintf(baseDeactivate, m.From.ID)))</span> // Use From instead of To
+                <span class="cov8" title="1">sb.WriteString(fmt.Sprintf("%s\t%s", curIndentation,
+                        fmt.Sprintf(baseDeactivate, m.To.ID)))</span> // Use To instead of From
         default:<span class="cov8" title="1">
                 arrow := string(m.Type)
                 if m.Text != "" </span><span class="cov8" title="1">{
@@ -1686,8 +1777,9 @@ func NewDiagram() *Diagram <span class="cov8" title="1">{
 }</span>
 
 // EnableMarkdownFence enables markdown fencing for the diagram output.
-func (d *Diagram) EnableMarkdownFence() <span class="cov8" title="1">{
+func (d *Diagram) EnableMarkdownFence() *Diagram <span class="cov8" title="1">{
         d.markdownFence = true
+        return d
 }</span>
 
 // DisableMarkdownFence disables markdown fencing for the diagram output.
@@ -1839,11 +1931,12 @@ func (s *State) AddNestedState(id, description string, stateType StateType) *Sta
 }</span>
 
 // AddNote adds a note to the state
-func (s *State) AddNote(text string, position NotePosition) <span class="cov0" title="0">{
+func (s *State) AddNote(text string, position NotePosition) *State <span class="cov0" title="0">{
         s.Note = &amp;Note{
                 Text:     text,
                 Position: position,
         }
+        return s
 }</span>
 
 // String generates a Mermaid-formatted string representation of the state with custom indentation.
@@ -1891,7 +1984,6 @@ func (s *State) String(curIndentation string) string <span class="cov8" title="1
 
 import (
         "fmt"
-        "strings"
 )
 
 // TransitionType represents the different types of transitions in a state diagram.
@@ -1928,44 +2020,33 @@ func NewTransition(from, to *State, description string) *Transition <span class=
         }
 }</span>
 
-// SetType sets the transition type (solid or dashed).
-func (t *Transition) SetType(transitionType TransitionType) <span class="cov8" title="1">{
+// SetType sets the transition type and returns the transition for chaining
+func (t *Transition) SetType(transitionType TransitionType) *Transition <span class="cov8" title="1">{
         t.Type = transitionType
+        return t
 }</span>
 
 // String generates a Mermaid-formatted string representation of the transition with custom indentation.
-func (t *Transition) String(curIndentation string) string <span class="cov8" title="1">{
-        var sb strings.Builder
+func (t *Transition) String(indentation string) string <span class="cov8" title="1">{
+        var fromID, toID string
 
-        // Handle transitions involving start/end states ([*])
-        if t.From == nil </span><span class="cov0" title="0">{
-                // This is a start state transition: [*] --&gt; someState
-                transitionStr := fmt.Sprintf(baseTransition, "[*]", t.To.ID)
-                if t.Description != "" </span><span class="cov0" title="0">{
-                        transitionStr += fmt.Sprintf(baseTransitionWithDesc, t.Description)
-                }</span>
-                <span class="cov0" title="0">sb.WriteString(fmt.Sprintf("%s\t%s%s", curIndentation, transitionStr, baseNewline))
-                return sb.String()</span>
-        }
-
-        <span class="cov8" title="1">if t.To == nil </span><span class="cov0" title="0">{
-                // This is an end state transition: someState --&gt; [*]
-                transitionStr := fmt.Sprintf(baseTransition, t.From.ID, "[*]")
-                if t.Description != "" </span><span class="cov0" title="0">{
-                        transitionStr += fmt.Sprintf(baseTransitionWithDesc, t.Description)
-                }</span>
-                <span class="cov0" title="0">sb.WriteString(fmt.Sprintf("%s\t%s%s", curIndentation, transitionStr, baseNewline))
-                return sb.String()</span>
-        }
-
-        // Handle normal transitions
-        <span class="cov8" title="1">transitionStr := fmt.Sprintf(baseTransition, t.From.ID, t.To.ID)
-        if t.Description != "" </span><span class="cov8" title="1">{
-                transitionStr += fmt.Sprintf(baseTransitionWithDesc, t.Description)
+        // Handle nil states
+        if t.From == nil </span><span class="cov8" title="1">{
+                fromID = "[*]"
+        }</span> else<span class="cov8" title="1"> {
+                fromID = t.From.ID
         }</span>
-        <span class="cov8" title="1">sb.WriteString(fmt.Sprintf("%s\t%s%s", curIndentation, transitionStr, baseNewline))
 
-        return sb.String()</span>
+        <span class="cov8" title="1">if t.To == nil </span><span class="cov8" title="1">{
+                toID = "[*]"
+        }</span> else<span class="cov8" title="1"> {
+                toID = t.To.ID
+        }</span>
+
+        <span class="cov8" title="1">if t.Description == "" </span><span class="cov8" title="1">{
+                return fmt.Sprintf("%s\t%s --&gt; %s\n", indentation, fromID, toID)
+        }</span>
+        <span class="cov8" title="1">return fmt.Sprintf("%s\t%s --&gt; %s: %s\n", indentation, fromID, toID, t.Description)</span>
 }
 </pre>
 		
