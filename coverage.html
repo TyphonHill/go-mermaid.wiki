@@ -101,15 +101,21 @@
 				
 				<option value="file22">github.com/TyphonHill/go-mermaid/diagrams/state/transition.go (100.0%)</option>
 				
-				<option value="file23">github.com/TyphonHill/go-mermaid/diagrams/userjourney/diagram.go (100.0%)</option>
+				<option value="file23">github.com/TyphonHill/go-mermaid/diagrams/timeline/diagram.go (91.7%)</option>
 				
-				<option value="file24">github.com/TyphonHill/go-mermaid/diagrams/userjourney/section.go (93.3%)</option>
+				<option value="file24">github.com/TyphonHill/go-mermaid/diagrams/timeline/event.go (100.0%)</option>
 				
-				<option value="file25">github.com/TyphonHill/go-mermaid/diagrams/utils/base_diagram.go (100.0%)</option>
+				<option value="file25">github.com/TyphonHill/go-mermaid/diagrams/timeline/section.go (100.0%)</option>
 				
-				<option value="file26">github.com/TyphonHill/go-mermaid/diagrams/utils/file.go (90.0%)</option>
+				<option value="file26">github.com/TyphonHill/go-mermaid/diagrams/userjourney/diagram.go (100.0%)</option>
 				
-				<option value="file27">github.com/TyphonHill/go-mermaid/diagrams/utils/markdown.go (100.0%)</option>
+				<option value="file27">github.com/TyphonHill/go-mermaid/diagrams/userjourney/section.go (93.3%)</option>
+				
+				<option value="file28">github.com/TyphonHill/go-mermaid/diagrams/utils/base_diagram.go (100.0%)</option>
+				
+				<option value="file29">github.com/TyphonHill/go-mermaid/diagrams/utils/file.go (90.0%)</option>
+				
+				<option value="file30">github.com/TyphonHill/go-mermaid/diagrams/utils/markdown.go (100.0%)</option>
 				
 				</select>
 			</div>
@@ -2146,7 +2152,133 @@ func (t *Transition) String(indentation string) string <span class="cov8" title=
 }
 </pre>
 		
-		<pre class="file" id="file23" style="display: none">package userjourney
+		<pre class="file" id="file23" style="display: none">package timeline
+
+import (
+        "fmt"
+        "strings"
+
+        "github.com/TyphonHill/go-mermaid/diagrams/utils"
+)
+
+// Diagram represents a Mermaid timeline diagram
+type Diagram struct {
+        utils.BaseDiagram
+        Sections []*Section
+}
+
+// NewDiagram creates a new timeline diagram
+func NewDiagram() *Diagram <span class="cov8" title="1">{
+        return &amp;Diagram{
+                Sections: make([]*Section, 0),
+        }
+}</span>
+
+// AddSection creates and adds a new section to the timeline
+func (d *Diagram) AddSection(title string) *Section <span class="cov8" title="1">{
+        section := NewSection(title)
+        d.Sections = append(d.Sections, section)
+        return section
+}</span>
+
+// String generates the Mermaid syntax for the timeline diagram
+func (d *Diagram) String() string <span class="cov8" title="1">{
+        var sb strings.Builder
+
+        sb.WriteString("timeline\n")
+
+        if d.Title != "" </span><span class="cov8" title="1">{
+                sb.WriteString(fmt.Sprintf("\ttitle %s\n", d.Title))
+        }</span>
+
+        <span class="cov8" title="1">for _, section := range d.Sections </span><span class="cov8" title="1">{
+                sb.WriteString(section.String())
+        }</span>
+
+        <span class="cov8" title="1">return d.WrapWithFence(sb.String())</span>
+}
+
+// RenderToFile saves the diagram to a file at the specified path
+func (d *Diagram) RenderToFile(path string) error <span class="cov0" title="0">{
+        return utils.RenderToFile(path, d.String(), d.IsMarkdownFenceEnabled())
+}</span>
+</pre>
+		
+		<pre class="file" id="file24" style="display: none">package timeline
+
+import "fmt"
+
+// Event represents a single event in the timeline
+type Event struct {
+        TimePeriod string
+        Text       string
+}
+
+// NewEvent creates a new timeline event
+func NewEvent(timePeriod string, text string) *Event <span class="cov8" title="1">{
+        return &amp;Event{
+                TimePeriod: timePeriod,
+                Text:       text,
+        }
+}</span>
+
+// String generates the Mermaid syntax for the event
+func (e *Event) String() string <span class="cov8" title="1">{
+        if e.TimePeriod != "" </span><span class="cov8" title="1">{
+                return fmt.Sprintf("\t\t%s : %s\n", e.TimePeriod, e.Text)
+        }</span>
+        <span class="cov8" title="1">return fmt.Sprintf("\t\t: %s\n", e.Text)</span>
+}
+</pre>
+		
+		<pre class="file" id="file25" style="display: none">package timeline
+
+import (
+        "fmt"
+        "strings"
+)
+
+// Section represents a section in the timeline diagram
+type Section struct {
+        Title  string
+        Events []*Event
+}
+
+// NewSection creates a new timeline section
+func NewSection(title string) *Section <span class="cov8" title="1">{
+        return &amp;Section{
+                Title:  title,
+                Events: make([]*Event, 0),
+        }
+}</span>
+
+// AddEvent adds a new event to the section
+func (s *Section) AddEvent(timePeriod string, text string) *Event <span class="cov8" title="1">{
+        event := NewEvent(timePeriod, text)
+        s.Events = append(s.Events, event)
+        return event
+}</span>
+
+// AddSubEvent adds a new sub-event (without time period) to the section
+func (s *Section) AddSubEvent(text string) *Event <span class="cov8" title="1">{
+        return s.AddEvent("", text)
+}</span>
+
+// String generates the Mermaid syntax for the section
+func (s *Section) String() string <span class="cov8" title="1">{
+        var sb strings.Builder
+
+        sb.WriteString(fmt.Sprintf("\tsection %s\n", s.Title))
+
+        for _, event := range s.Events </span><span class="cov8" title="1">{
+                sb.WriteString(event.String())
+        }</span>
+
+        <span class="cov8" title="1">return sb.String()</span>
+}
+</pre>
+		
+		<pre class="file" id="file26" style="display: none">package userjourney
 
 import (
         "fmt"
@@ -2204,7 +2336,7 @@ func (d *Diagram) RenderToFile(path string) error <span class="cov8" title="1">{
 }</span>
 </pre>
 		
-		<pre class="file" id="file24" style="display: none">package userjourney
+		<pre class="file" id="file27" style="display: none">package userjourney
 
 import (
         "fmt"
@@ -2270,7 +2402,7 @@ func (s *Section) String() string <span class="cov8" title="1">{
 }
 </pre>
 		
-		<pre class="file" id="file25" style="display: none">package utils
+		<pre class="file" id="file28" style="display: none">package utils
 
 // BaseDiagram provides common functionality for all diagram types
 type BaseDiagram struct {
@@ -2295,7 +2427,7 @@ func (d *BaseDiagram) GetTitle() string <span class="cov8" title="1">{
 }</span>
 </pre>
 		
-		<pre class="file" id="file26" style="display: none">package utils
+		<pre class="file" id="file29" style="display: none">package utils
 
 import (
         "fmt"
@@ -2329,7 +2461,7 @@ func RenderToFile(path string, content string, markdownFence bool) error <span c
 }
 </pre>
 		
-		<pre class="file" id="file27" style="display: none">package utils
+		<pre class="file" id="file30" style="display: none">package utils
 
 import "strings"
 
