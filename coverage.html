@@ -1339,6 +1339,12 @@ func (n *Node) SetStyle(style *NodeStyle) *Node <span class="cov8" title="1">{
         return n
 }</span>
 
+// SetShape sets the node shape and returns the node for chaining
+func (n *Node) SetShape(shape nodeShape) *Node <span class="cov8" title="1">{
+        n.Shape = shape
+        return n
+}</span>
+
 // String generates a Mermaid string representation of the node, including its shape, class, and style.
 func (n *Node) String() string <span class="cov8" title="1">{
         var sb strings.Builder
