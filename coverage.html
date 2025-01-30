@@ -101,6 +101,10 @@
 				
 				<option value="file22">github.com/TyphonHill/go-mermaid/diagrams/state/transition.go (100.0%)</option>
 				
+				<option value="file23">github.com/TyphonHill/go-mermaid/diagrams/userjourney/diagram.go (93.5%)</option>
+				
+				<option value="file24">github.com/TyphonHill/go-mermaid/diagrams/userjourney/section.go (93.3%)</option>
+				
 				</select>
 			</div>
 			<div id="legend">
@@ -2332,6 +2336,167 @@ func (t *Transition) String(indentation string) string <span class="cov8" title=
                 return fmt.Sprintf("%s\t%s --&gt; %s\n", indentation, fromID, toID)
         }</span>
         <span class="cov8" title="1">return fmt.Sprintf("%s\t%s --&gt; %s: %s\n", indentation, fromID, toID, t.Description)</span>
+}
+</pre>
+		
+		<pre class="file" id="file23" style="display: none">package userjourney
+
+import (
+        "fmt"
+        "os"
+        "path/filepath"
+        "strings"
+)
+
+// Diagram represents a Mermaid User Journey diagram
+type Diagram struct {
+        Title         string
+        Sections      []*Section
+        markdownFence bool
+}
+
+// NewDiagram creates a new User Journey diagram
+func NewDiagram() *Diagram <span class="cov8" title="1">{
+        return &amp;Diagram{
+                Sections: make([]*Section, 0),
+        }
+}</span>
+
+// SetTitle sets the diagram title and returns the diagram for chaining
+func (d *Diagram) SetTitle(title string) *Diagram <span class="cov8" title="1">{
+        d.Title = title
+        return d
+}</span>
+
+// EnableMarkdownFence enables markdown fence in output
+func (d *Diagram) EnableMarkdownFence() *Diagram <span class="cov8" title="1">{
+        d.markdownFence = true
+        return d
+}</span>
+
+// DisableMarkdownFence disables markdown fence in output
+func (d *Diagram) DisableMarkdownFence() <span class="cov8" title="1">{
+        d.markdownFence = false
+}</span>
+
+// AddSection adds a new section to the diagram
+func (d *Diagram) AddSection(title string) *Section <span class="cov8" title="1">{
+        section := NewSection(title)
+        d.Sections = append(d.Sections, section)
+        return section
+}</span>
+
+// String generates the Mermaid syntax for the diagram
+func (d *Diagram) String() string <span class="cov8" title="1">{
+        var sb strings.Builder
+
+        if d.markdownFence </span><span class="cov8" title="1">{
+                sb.WriteString("```mermaid\n")
+        }</span>
+
+        <span class="cov8" title="1">sb.WriteString("journey\n")
+
+        if d.Title != "" </span><span class="cov8" title="1">{
+                sb.WriteString(fmt.Sprintf("\ttitle %s\n", d.Title))
+        }</span>
+
+        <span class="cov8" title="1">for _, section := range d.Sections </span><span class="cov8" title="1">{
+                sb.WriteString(section.String())
+        }</span>
+
+        <span class="cov8" title="1">if d.markdownFence </span><span class="cov8" title="1">{
+                sb.WriteString("```\n")
+        }</span>
+
+        <span class="cov8" title="1">return sb.String()</span>
+}
+
+// RenderToFile renders the diagram to a file
+func (d *Diagram) RenderToFile(path string) error <span class="cov8" title="1">{
+        dir := filepath.Dir(path)
+        if err := os.MkdirAll(dir, 0755); err != nil </span><span class="cov0" title="0">{
+                return fmt.Errorf("failed to create directory: %w", err)
+        }</span>
+
+        <span class="cov8" title="1">originalFenceState := d.markdownFence
+        if strings.ToLower(filepath.Ext(path)) == ".md" </span><span class="cov8" title="1">{
+                d.EnableMarkdownFence()
+        }</span>
+
+        <span class="cov8" title="1">content := d.String()
+        d.markdownFence = originalFenceState
+
+        if err := os.WriteFile(path, []byte(content), 0644); err != nil </span><span class="cov0" title="0">{
+                return fmt.Errorf("failed to write file: %w", err)
+        }</span>
+
+        <span class="cov8" title="1">return nil</span>
+}
+</pre>
+		
+		<pre class="file" id="file24" style="display: none">package userjourney
+
+import (
+        "fmt"
+        "strings"
+)
+
+// Section represents a section in the user journey
+type Section struct {
+        Title string
+        Tasks []*Task
+}
+
+// Task represents a task in a section
+type Task struct {
+        Title        string
+        Score        int      // Score must be between 1-5
+        Participants []string // Optional list of participants
+}
+
+// NewSection creates a new section
+func NewSection(title string) *Section <span class="cov8" title="1">{
+        return &amp;Section{
+                Title: title,
+                Tasks: make([]*Task, 0),
+        }
+}</span>
+
+// AddTask adds a new task to the section
+func (s *Section) AddTask(title string, score int, participants ...string) *Task <span class="cov8" title="1">{
+        if score &lt; 1 </span><span class="cov8" title="1">{
+                score = 1
+        }</span>
+        <span class="cov8" title="1">if score &gt; 5 </span><span class="cov8" title="1">{
+                score = 5
+        }</span>
+
+        <span class="cov8" title="1">task := &amp;Task{
+                Title:        title,
+                Score:        score,
+                Participants: participants,
+        }
+        s.Tasks = append(s.Tasks, task)
+        return task</span>
+}
+
+// String generates the Mermaid syntax for the section
+func (s *Section) String() string <span class="cov8" title="1">{
+        var sb strings.Builder
+
+        sb.WriteString(fmt.Sprintf("\tsection %s\n", s.Title))
+        for _, task := range s.Tasks </span><span class="cov8" title="1">{
+                if len(task.Participants) &gt; 0 </span><span class="cov0" title="0">{
+                        sb.WriteString(fmt.Sprintf("\t\t%s: %d: %s\n",
+                                task.Title,
+                                task.Score,
+                                strings.Join(task.Participants, ",")))
+                }</span> else<span class="cov8" title="1"> {
+                        sb.WriteString(fmt.Sprintf("\t\t%s: %d\n", task.Title, task.Score))
+                }</span>
+        }
+
+        <span class="cov8" title="1">return sb.String()</span>
 }
 </pre>
 		
