@@ -55,7 +55,7 @@
 			<div id="nav">
 				<select id="files">
 				
-				<option value="file0">github.com/TyphonHill/go-mermaid/diagrams/block/block.go (87.8%)</option>
+				<option value="file0">github.com/TyphonHill/go-mermaid/diagrams/block/block.go (88.0%)</option>
 				
 				<option value="file1">github.com/TyphonHill/go-mermaid/diagrams/block/diagram.go (85.7%)</option>
 				
@@ -179,6 +179,8 @@ type Block struct {
         // New fields for block arrows
         isArrow   bool
         direction []BlockArrowDirection
+        // New field for block columns
+        columns int
 }
 
 // NewBlock creates a new block
@@ -213,9 +215,7 @@ func (b *Block) SetShape(shape blockShape) *Block <span class="cov8" title="1">{
 
 // AddBlock creates and adds a nested block
 func (b *Block) AddBlock(text string) *Block <span class="cov8" title="1">{
-        // Get the diagram reference to generate ID
-        diagram := b.diagram
-        block := NewBlock(diagram.idGenerator.NextID(), text)
+        block := NewBlock(idGenerator.NextID(), text)
         b.Children = append(b.Children, block)
         return block
 }</span>
@@ -224,6 +224,24 @@ func (b *Block) AddBlock(text string) *Block <span class="cov8" title="1">{
 func (b *Block) SetArrow(directions ...BlockArrowDirection) *Block <span class="cov8" title="1">{
         b.isArrow = true
         b.direction = directions
+        return b
+}</span>
+
+// SetColumns sets the number of columns for this block's children
+func (b *Block) SetColumns(count int) *Block <span class="cov8" title="1">{
+        b.columns = count
+        return b
+}</span>
+
+// AddColumn increases the number of columns for this block's children by one
+func (b *Block) AddColumn() *Block <span class="cov8" title="1">{
+        b.columns += 1
+        return b
+}</span>
+
+// RemoveColumn decreases the number of columns for this block's children by one
+func (b *Block) RemoveColumn() *Block <span class="cov8" title="1">{
+        b.columns -= 1
         return b
 }</span>
 
@@ -238,8 +256,16 @@ func (b *Block) String() string <span class="cov8" title="1">{
 
         <span class="cov8" title="1">if len(b.Children) &gt; 0 </span><span class="cov8" title="1">{
                 // Parent block with children
-                sb.WriteString(fmt.Sprintf("\tblock:%s\n", b.ID))
-                for _, child := range b.Children </span><span class="cov8" title="1">{
+                if b.Width &gt; 0 </span><span class="cov8" title="1">{
+                        sb.WriteString(fmt.Sprintf("\tblock:%s:%d\n", b.ID, b.Width))
+                }</span> else<span class="cov0" title="0"> {
+                        sb.WriteString(fmt.Sprintf("\tblock:%s\n", b.ID))
+                }</span>
+                // Add columns if defined for this block
+                <span class="cov8" title="1">if b.columns &gt; 0 </span><span class="cov8" title="1">{
+                        sb.WriteString(fmt.Sprintf("\t\tcolumns %d\n", b.columns))
+                }</span>
+                <span class="cov8" title="1">for _, child := range b.Children </span><span class="cov8" title="1">{
                         if child.Text != "" </span><span class="cov8" title="1">{
                                 if child.isArrow </span><span class="cov0" title="0">{
                                         sb.WriteString(fmt.Sprintf("\t\t%s%s\n", child.ID, BlockArrowShape(child.Text, child.direction...)))
@@ -276,7 +302,6 @@ func (b *Block) String() string <span class="cov8" title="1">{
                 }
         }
 
-        // Add style if present
         <span class="cov8" title="1">if b.Style != "" </span><span class="cov8" title="1">{
                 sb.WriteString(fmt.Sprintf("\tstyle %s %s\n", b.ID, b.Style))
         }</span>
@@ -294,22 +319,23 @@ import (
         "github.com/TyphonHill/go-mermaid/diagrams/utils"
 )
 
+// Global ID generator for the package
+var idGenerator = utils.NewIDGenerator()
+
 // Diagram represents a Mermaid block diagram
 type Diagram struct {
         utils.BaseDiagram
-        Blocks      []*Block
-        Links       []*Link
-        Columns     int
-        idGenerator utils.IDGenerator
+        Blocks  []*Block
+        Links   []*Link
+        Columns int
 }
 
 // NewDiagram creates a new block diagram
 func NewDiagram() *Diagram <span class="cov8" title="1">{
         return &amp;Diagram{
-                Blocks:      make([]*Block, 0),
-                Links:       make([]*Link, 0),
-                Columns:     0,
-                idGenerator: utils.NewIDGenerator(),
+                Blocks:  make([]*Block, 0),
+                Links:   make([]*Link, 0),
+                Columns: 0,
         }
 }</span>
 
@@ -333,7 +359,7 @@ func (d *Diagram) RemoveColumn() *Diagram <span class="cov8" title="1">{
 
 // AddBlock creates and adds a new block to the diagram
 func (d *Diagram) AddBlock(text string) *Block <span class="cov8" title="1">{
-        block := NewBlock(d.idGenerator.NextID(), text)
+        block := NewBlock(idGenerator.NextID(), text)
         block.diagram = d
         d.Blocks = append(d.Blocks, block)
         return block
@@ -2795,6 +2821,12 @@ func (g *DefaultIDGenerator) NextID() string <span class="cov8" title="1">{
         id := g.nextID
         g.nextID++
         return fmt.Sprintf("%d", id)
+}</span>
+
+// Reset resets the ID generator to its initial state
+func (g *DefaultIDGenerator) Reset() *DefaultIDGenerator <span class="cov8" title="1">{
+        g.nextID = 0
+        return g
 }</span>
 </pre>
 		
