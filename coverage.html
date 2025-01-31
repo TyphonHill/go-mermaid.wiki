@@ -57,7 +57,7 @@
 				
 				<option value="file0">github.com/TyphonHill/go-mermaid/diagrams/block/block.go (88.0%)</option>
 				
-				<option value="file1">github.com/TyphonHill/go-mermaid/diagrams/block/diagram.go (85.7%)</option>
+				<option value="file1">github.com/TyphonHill/go-mermaid/diagrams/block/diagram.go (88.5%)</option>
 				
 				<option value="file2">github.com/TyphonHill/go-mermaid/diagrams/block/link.go (100.0%)</option>
 				
@@ -65,13 +65,13 @@
 				
 				<option value="file4">github.com/TyphonHill/go-mermaid/diagrams/class/class.go (100.0%)</option>
 				
-				<option value="file5">github.com/TyphonHill/go-mermaid/diagrams/class/diagram.go (100.0%)</option>
+				<option value="file5">github.com/TyphonHill/go-mermaid/diagrams/class/diagram.go (96.9%)</option>
 				
-				<option value="file6">github.com/TyphonHill/go-mermaid/diagrams/class/field.go (100.0%)</option>
+				<option value="file6">github.com/TyphonHill/go-mermaid/diagrams/class/field.go (66.7%)</option>
 				
-				<option value="file7">github.com/TyphonHill/go-mermaid/diagrams/class/method.go (100.0%)</option>
+				<option value="file7">github.com/TyphonHill/go-mermaid/diagrams/class/method.go (62.5%)</option>
 				
-				<option value="file8">github.com/TyphonHill/go-mermaid/diagrams/class/namespace.go (100.0%)</option>
+				<option value="file8">github.com/TyphonHill/go-mermaid/diagrams/class/namespace.go (75.0%)</option>
 				
 				<option value="file9">github.com/TyphonHill/go-mermaid/diagrams/class/note.go (100.0%)</option>
 				
@@ -146,10 +146,25 @@ import (
         "strings"
 )
 
+// Mermaid block syntax templates
+const (
+        tplSpace        = "\tspace\n"
+        tplBlockStart   = "\tblock:%s:%d\n"
+        tplBlockSimple  = "\tblock:%s\n"
+        tplColumns      = "\t\tcolumns %d\n"
+        tplChildBlock   = "\t\t%s%s\n"
+        tplChildSimple  = "\t\t%s\n"
+        tplBlockEnd     = "\tend\n"
+        tplBlockWidth   = "\t%s%s:%d\n"
+        tplBlockNoWidth = "\t%s%s\n"
+        tplBlockID      = "\t%s\n"
+        tplStyle        = "\tstyle %s %s\n"
+)
+
+// BlockShape defines the visual appearance of a block
 type blockShape string
 
-// List of possible Block shapes.
-// Reference: https://mermaid.js.org/syntax/flowchart.html#node-shapes
+// Available block shapes for use in diagrams
 const (
         BlockShapeDefault       blockShape = `["%s"]`
         BlockShapeRoundEdges    blockShape = `("%s")`
@@ -166,61 +181,58 @@ const (
         BlockShapeDoubleCircle  blockShape = `((("%s")))`
 )
 
-// Block represents a block in the diagram
+// Block represents a node in a block diagram
 type Block struct {
-        ID       string
-        Text     string
-        Style    string
-        Shape    blockShape
-        Children []*Block
-        IsSpace  bool
-        Width    int // Number of columns the block spans
-        diagram  *Diagram
-        // New fields for block arrows
+        ID        string
+        Text      string
+        Style     string
+        Shape     blockShape
+        Children  []*Block
+        IsSpace   bool
+        Width     int
+        diagram   *Diagram
         isArrow   bool
         direction []BlockArrowDirection
-        // New field for block columns
-        columns int
+        columns   int
 }
 
-// NewBlock creates a new block
+// NewBlock creates a block with the given ID and text
 func NewBlock(id, text string) *Block <span class="cov8" title="1">{
         return &amp;Block{
                 ID:       id,
                 Text:     text,
-                Style:    "",
                 Shape:    BlockShapeDefault,
                 Children: make([]*Block, 0),
-                Width:    1, // Default to 1 column
+                Width:    1,
         }
 }</span>
 
-// SetWidth sets the number of columns the block spans
+// SetWidth sets the number of columns this block spans
 func (b *Block) SetWidth(width int) *Block <span class="cov8" title="1">{
         b.Width = width
         return b
 }</span>
 
-// SetStyle sets the block's CSS style properties
+// SetStyle sets CSS style properties for this block
 func (b *Block) SetStyle(style string) *Block <span class="cov8" title="1">{
         b.Style = style
         return b
 }</span>
 
-// SetShape sets the block's shape
+// SetShape sets the visual shape of this block
 func (b *Block) SetShape(shape blockShape) *Block <span class="cov8" title="1">{
         b.Shape = shape
         return b
 }</span>
 
-// AddBlock creates and adds a nested block
+// AddBlock creates a nested block with the given text
 func (b *Block) AddBlock(text string) *Block <span class="cov8" title="1">{
         block := NewBlock(idGenerator.NextID(), text)
         b.Children = append(b.Children, block)
         return block
 }</span>
 
-// SetArrow sets the block as an arrow with the given directions
+// SetArrow configures this block as an arrow with the given directions
 func (b *Block) SetArrow(directions ...BlockArrowDirection) *Block <span class="cov8" title="1">{
         b.isArrow = true
         b.direction = directions
@@ -245,72 +257,72 @@ func (b *Block) RemoveColumn() *Block <span class="cov8" title="1">{
         return b
 }</span>
 
-// String generates the Mermaid syntax for the block
+// String returns the Mermaid syntax representation of this block
 func (b *Block) String() string <span class="cov8" title="1">{
         var sb strings.Builder
 
         if b.IsSpace </span><span class="cov0" title="0">{
-                sb.WriteString("\tspace\n")
+                sb.WriteString(tplSpace)
                 return sb.String()
         }</span>
 
         <span class="cov8" title="1">if len(b.Children) &gt; 0 </span><span class="cov8" title="1">{
                 // Parent block with children
                 if b.Width &gt; 0 </span><span class="cov8" title="1">{
-                        sb.WriteString(fmt.Sprintf("\tblock:%s:%d\n", b.ID, b.Width))
+                        sb.WriteString(fmt.Sprintf(tplBlockStart, b.ID, b.Width))
                 }</span> else<span class="cov0" title="0"> {
-                        sb.WriteString(fmt.Sprintf("\tblock:%s\n", b.ID))
+                        sb.WriteString(fmt.Sprintf(tplBlockSimple, b.ID))
                 }</span>
-                // Add columns if defined for this block
                 <span class="cov8" title="1">if b.columns &gt; 0 </span><span class="cov8" title="1">{
-                        sb.WriteString(fmt.Sprintf("\t\tcolumns %d\n", b.columns))
+                        sb.WriteString(fmt.Sprintf(tplColumns, b.columns))
                 }</span>
                 <span class="cov8" title="1">for _, child := range b.Children </span><span class="cov8" title="1">{
                         if child.Text != "" </span><span class="cov8" title="1">{
                                 if child.isArrow </span><span class="cov0" title="0">{
-                                        sb.WriteString(fmt.Sprintf("\t\t%s%s\n", child.ID, BlockArrowShape(child.Text, child.direction...)))
+                                        sb.WriteString(fmt.Sprintf(tplChildBlock, child.ID, BlockArrowShape(child.Text, child.direction...)))
                                 }</span> else<span class="cov8" title="1"> {
-                                        sb.WriteString(fmt.Sprintf("\t\t%s%s\n", child.ID, fmt.Sprintf(string(child.Shape), child.Text)))
+                                        sb.WriteString(fmt.Sprintf(tplChildBlock, child.ID, fmt.Sprintf(string(child.Shape), child.Text)))
                                 }</span>
                         } else<span class="cov0" title="0"> {
-                                sb.WriteString(fmt.Sprintf("\t\t%s\n", child.ID))
+                                sb.WriteString(fmt.Sprintf(tplChildSimple, child.ID))
                         }</span>
                 }
-                <span class="cov8" title="1">sb.WriteString("\tend\n")</span>
+                <span class="cov8" title="1">sb.WriteString(tplBlockEnd)</span>
         } else<span class="cov8" title="1"> {
                 // Single block
                 if b.Text != "" </span><span class="cov8" title="1">{
                         if b.isArrow </span><span class="cov8" title="1">{
                                 if b.Width &gt; 1 </span><span class="cov8" title="1">{
-                                        sb.WriteString(fmt.Sprintf("\t%s%s:%d\n", b.ID, BlockArrowShape(b.Text, b.direction...), b.Width))
+                                        sb.WriteString(fmt.Sprintf(tplBlockWidth, b.ID, BlockArrowShape(b.Text, b.direction...), b.Width))
                                 }</span> else<span class="cov8" title="1"> {
-                                        sb.WriteString(fmt.Sprintf("\t%s%s\n", b.ID, BlockArrowShape(b.Text, b.direction...)))
+                                        sb.WriteString(fmt.Sprintf(tplBlockNoWidth, b.ID, BlockArrowShape(b.Text, b.direction...)))
                                 }</span>
                         } else<span class="cov8" title="1"> {
                                 if b.Width &gt; 1 </span><span class="cov8" title="1">{
-                                        sb.WriteString(fmt.Sprintf("\t%s%s:%d\n", b.ID, fmt.Sprintf(string(b.Shape), b.Text), b.Width))
+                                        sb.WriteString(fmt.Sprintf(tplBlockWidth, b.ID, fmt.Sprintf(string(b.Shape), b.Text), b.Width))
                                 }</span> else<span class="cov8" title="1"> {
-                                        sb.WriteString(fmt.Sprintf("\t%s%s\n", b.ID, fmt.Sprintf(string(b.Shape), b.Text)))
+                                        sb.WriteString(fmt.Sprintf(tplBlockNoWidth, b.ID, fmt.Sprintf(string(b.Shape), b.Text)))
                                 }</span>
                         }
                 } else<span class="cov8" title="1"> {
                         if b.Width &gt; 1 </span><span class="cov0" title="0">{
-                                sb.WriteString(fmt.Sprintf("\t%s:%d\n", b.ID, b.Width))
+                                sb.WriteString(fmt.Sprintf(tplBlockWidth, b.ID, "", b.Width))
                         }</span> else<span class="cov8" title="1"> {
-                                sb.WriteString(fmt.Sprintf("\t%s\n", b.ID))
+                                sb.WriteString(fmt.Sprintf(tplBlockID, b.ID))
                         }</span>
                 }
         }
 
         <span class="cov8" title="1">if b.Style != "" </span><span class="cov8" title="1">{
-                sb.WriteString(fmt.Sprintf("\tstyle %s %s\n", b.ID, b.Style))
+                sb.WriteString(fmt.Sprintf(tplStyle, b.ID, b.Style))
         }</span>
 
         <span class="cov8" title="1">return sb.String()</span>
 }
 </pre>
 		
-		<pre class="file" id="file1" style="display: none">package block
+		<pre class="file" id="file1" style="display: none">// Package block provides functionality for creating Mermaid block diagrams
+package block
 
 import (
         "fmt"
@@ -321,6 +333,12 @@ import (
 
 // Global ID generator for the package
 var idGenerator = utils.NewIDGenerator()
+
+// Mermaid diagram syntax templates
+const (
+        tplDiagramStart = "block-beta\n"
+        tplDiagramCols  = "\tcolumns %d\n"
+)
 
 // Diagram represents a Mermaid block diagram
 type Diagram struct {
@@ -345,13 +363,13 @@ func (d *Diagram) SetColumns(count int) *Diagram <span class="cov8" title="1">{
         return d
 }</span>
 
-// AddColumn increases the number of columns in the diagram by one
+// AddColumn increases the number of columns by one
 func (d *Diagram) AddColumn() *Diagram <span class="cov8" title="1">{
         d.Columns += 1
         return d
 }</span>
 
-// RemoveColumn decreases the number of columns in the diagram by one
+// RemoveColumn decreases the number of columns by one
 func (d *Diagram) RemoveColumn() *Diagram <span class="cov8" title="1">{
         d.Columns -= 1
         return d
@@ -370,7 +388,7 @@ func (d *Diagram) AddSpace() <span class="cov0" title="0">{
         d.Blocks = append(d.Blocks, &amp;Block{IsSpace: true})
 }</span>
 
-// AddSpaceWithWidth adds a space block with specified column width
+// AddSpaceWithWidth adds a space block with specified width
 func (d *Diagram) AddSpaceWithWidth(width int) <span class="cov0" title="0">{
         d.Blocks = append(d.Blocks, &amp;Block{IsSpace: true, Width: width})
 }</span>
@@ -382,26 +400,20 @@ func (d *Diagram) AddLink(from, to *Block) *Link <span class="cov8" title="1">{
         return link
 }</span>
 
-// String generates the Mermaid syntax for the block diagram
+// String returns the Mermaid syntax representation of this diagram
 func (d *Diagram) String() string <span class="cov8" title="1">{
         var sb strings.Builder
 
-        sb.WriteString("block-beta\n")
+        sb.WriteString(tplDiagramStart)
 
-        // Add columns if defined
         if d.Columns &gt; 0 </span><span class="cov8" title="1">{
-                sb.WriteString(fmt.Sprintf("\tcolumns %d\n", d.Columns))
+                sb.WriteString(fmt.Sprintf(tplDiagramCols, d.Columns))
         }</span>
 
-        // Add blocks
         <span class="cov8" title="1">for _, block := range d.Blocks </span><span class="cov8" title="1">{
                 sb.WriteString(block.String())
-                if !block.IsSpace &amp;&amp; block.Style != "" </span><span class="cov0" title="0">{
-                        sb.WriteString(fmt.Sprintf("\tstyle %s %s\n", block.ID, block.Style))
-                }</span>
-        }
+        }</span>
 
-        // Add links
         <span class="cov8" title="1">for _, link := range d.Links </span><span class="cov8" title="1">{
                 sb.WriteString(link.String())
         }</span>
@@ -419,14 +431,20 @@ func (d *Diagram) RenderToFile(path string) error <span class="cov0" title="0">{
 
 import "fmt"
 
-// Link represents a connection between blocks
+// Mermaid link syntax templates
+const (
+        tplLinkWithText = "\t%s -- \"%s\" --&gt; %s\n"
+        tplLink         = "\t%s --&gt; %s\n"
+)
+
+// Link represents a connection between two blocks
 type Link struct {
         From *Block
         To   *Block
         Text string
 }
 
-// NewLink creates a new link between blocks
+// NewLink creates a link between two blocks
 func NewLink(from, to *Block) *Link <span class="cov8" title="1">{
         return &amp;Link{
                 From: from,
@@ -434,18 +452,18 @@ func NewLink(from, to *Block) *Link <span class="cov8" title="1">{
         }
 }</span>
 
-// SetText sets the link's text
+// SetText sets the text label for this link
 func (l *Link) SetText(text string) *Link <span class="cov8" title="1">{
         l.Text = text
         return l
 }</span>
 
-// String generates the Mermaid syntax for the link
+// String returns the Mermaid syntax representation of this link
 func (l *Link) String() string <span class="cov8" title="1">{
         if l.Text != "" </span><span class="cov8" title="1">{
-                return fmt.Sprintf("\t%s -- \"%s\" --&gt; %s\n", l.From.ID, l.Text, l.To.ID)
+                return fmt.Sprintf(tplLinkWithText, l.From.ID, l.Text, l.To.ID)
         }</span>
-        <span class="cov8" title="1">return fmt.Sprintf("\t%s --&gt; %s\n", l.From.ID, l.To.ID)</span>
+        <span class="cov8" title="1">return fmt.Sprintf(tplLink, l.From.ID, l.To.ID)</span>
 }
 </pre>
 		
@@ -456,9 +474,10 @@ import (
         "strings"
 )
 
-// BlockArrowDirection represents the direction of a block arrow
+// BlockArrowDirection specifies the direction of a block arrow
 type BlockArrowDirection string
 
+// Available arrow directions for block arrows
 const (
         BlockArrowDirectionRight BlockArrowDirection = "right"
         BlockArrowDirectionLeft  BlockArrowDirection = "left"
@@ -479,7 +498,8 @@ func BlockArrowShape(text string, directions ...BlockArrowDirection) string <spa
 }
 </pre>
 		
-		<pre class="file" id="file4" style="display: none">package class
+		<pre class="file" id="file4" style="display: none">// Package class provides functionality for creating Mermaid class diagrams
+package class
 
 import (
         "fmt"
@@ -488,6 +508,7 @@ import (
 
 type classAnnotation string
 
+// Available class annotations
 const (
         ClassAnnotationNone        classAnnotation = ""
         ClassAnnotationInterface   classAnnotation = "&lt;&lt;Interface&gt;&gt;"
@@ -496,6 +517,7 @@ const (
         ClassAnnotationEnumeration classAnnotation = "&lt;&lt;Enumeration&gt;&gt;"
 )
 
+// Mermaid class syntax templates
 const (
         baseClassStartString      string = "\tclass %s%s{\n"
         baseClassEndString        string = "\t}\n"
@@ -504,8 +526,7 @@ const (
         baseClassMemberString     string = "\t%s\n"
 )
 
-// Class represents a class in the Mermaid class diagram,
-// containing information about its name, label, annotation, methods, and fields.
+// Class represents a class in a Mermaid class diagram
 type Class struct {
         Name       string
         Label      string
@@ -514,45 +535,41 @@ type Class struct {
         fields     []*Field
 }
 
-// NewClass creates a new Class with the given name.
-// It initializes the class with default values and returns a pointer to the new Class.
+// NewClass creates a new Class with the given name
 func NewClass(name string) (newClass *Class) <span class="cov8" title="1">{
         newClass = &amp;Class{
                 Name: name,
         }
-
         return
 }</span>
 
-// SetLabel sets the class label and returns the class for chaining
+// SetLabel sets the class label
 func (c *Class) SetLabel(label string) *Class <span class="cov8" title="1">{
         c.Label = label
         return c
 }</span>
 
-// SetAnnotation sets the class annotation and returns the class for chaining
+// SetAnnotation sets the class annotation
 func (c *Class) SetAnnotation(annotation classAnnotation) *Class <span class="cov8" title="1">{
         c.Annotation = annotation
         return c
 }</span>
 
-// AddMethod creates and adds a new method to the class
+// AddMethod creates and adds a new method
 func (c *Class) AddMethod(name string) *Method <span class="cov8" title="1">{
         method := NewMethod(name)
         c.methods = append(c.methods, method)
         return method
 }</span>
 
-// AddField creates and adds a new field to the class
+// AddField creates and adds a new field
 func (c *Class) AddField(fieldName string, fieldType string) *Field <span class="cov8" title="1">{
         field := NewField(fieldName, fieldType)
         c.fields = append(c.fields, field)
         return field
 }</span>
 
-// String generates the Mermaid syntax representation of the class.
-// The curIndentation parameter allows for nested formatting of the class diagram.
-// It includes the class name, label, annotation, fields, and methods.
+// String returns the Mermaid syntax representation of this class
 func (c *Class) String(curIndentation string) string <span class="cov8" title="1">{
         var sb strings.Builder
 
@@ -581,7 +598,8 @@ func (c *Class) String(curIndentation string) string <span class="cov8" title="1
 }
 </pre>
 		
-		<pre class="file" id="file5" style="display: none">package class
+		<pre class="file" id="file5" style="display: none">// Package class provides functionality for creating Mermaid class diagrams
+package class
 
 import (
         "fmt"
@@ -651,7 +669,7 @@ func (cd *ClassDiagram) String() string <span class="cov8" title="1">{
         }</span>
 
         <span class="cov8" title="1">for _, namespace := range cd.namespaces </span><span class="cov8" title="1">{
-                sb.WriteString(namespace.String())
+                sb.WriteString(namespace.String(""))
         }</span>
 
         <span class="cov8" title="1">for _, class := range cd.classes </span><span class="cov8" title="1">{
@@ -666,7 +684,7 @@ func (cd *ClassDiagram) String() string <span class="cov8" title="1">{
 }
 
 // RenderToFile saves the diagram to a file at the specified path.
-func (cd *ClassDiagram) RenderToFile(path string) error <span class="cov8" title="1">{
+func (cd *ClassDiagram) RenderToFile(path string) error <span class="cov0" title="0">{
         return utils.RenderToFile(path, cd.String(), cd.IsMarkdownFenceEnabled())
 }</span>
 
@@ -692,13 +710,12 @@ func (cd *ClassDiagram) AddNote(text string, class *Class) <span class="cov8" ti
 // If namespace is nil, the class is added directly to the diagram.
 // Returns the newly created Class.
 func (cd *ClassDiagram) AddClass(name string, namespace *Namespace) (newClass *Class) <span class="cov8" title="1">{
+        newClass = NewClass(name)
         if namespace == nil </span><span class="cov8" title="1">{
-                newClass = NewClass(name)
                 cd.classes = append(cd.classes, newClass)
         }</span> else<span class="cov8" title="1"> {
-                newClass = namespace.AddClass(name)
+                namespace.AddClass(newClass)
         }</span>
-
         <span class="cov8" title="1">return</span>
 }
 
@@ -745,8 +762,7 @@ const (
         baseFieldParamString string = "%s:%s,"
 )
 
-// Field represents a field (attribute) in a class diagram.
-// It contains information about the field's name, type, visibility, and classifier.
+// Field represents a class field with visibility and type information
 type Field struct {
         Name       string
         Type       string
@@ -754,24 +770,26 @@ type Field struct {
         Classifier fieldClassifier
 }
 
-// NewField creates a new Field with the given name and type.
-// It initializes the field with default public visibility.
-func NewField(fieldName string, fieldType string) (newField *Field) <span class="cov8" title="1">{
-        newField = &amp;Field{
-                Name:       fieldName,
+// NewField creates a field with the given name and type
+func NewField(name string, fieldType string) *Field <span class="cov8" title="1">{
+        return &amp;Field{
+                Name:       name,
                 Type:       fieldType,
                 Visibility: FieldVisibilityPublic,
         }
-
-        return
 }</span>
 
-// String generates the Mermaid syntax representation of the field.
-// It includes the field's visibility, type, name, and classifier.
-func (m *Field) String() string <span class="cov8" title="1">{
+// SetVisibility sets the field's visibility
+func (f *Field) SetVisibility(visibility fieldVisibility) *Field <span class="cov0" title="0">{
+        f.Visibility = visibility
+        return f
+}</span>
+
+// String returns the Mermaid syntax representation of this field
+func (f *Field) String() string <span class="cov8" title="1">{
         var sb strings.Builder
 
-        sb.WriteString(fmt.Sprintf(string(baseFieldBaseString), m.Visibility, m.Type, m.Name, m.Classifier))
+        sb.WriteString(fmt.Sprintf(string(baseFieldBaseString), f.Visibility, f.Type, f.Name, f.Classifier))
 
         return sb.String()
 }</span>
@@ -784,13 +802,13 @@ import (
         "strings"
 )
 
-// methodVisibility represents the access modifier for a method in a class diagram.
+// methodVisibility represents the access modifier for a method
 type methodVisibility string
 
-// methodClassifier represents additional modifiers for a method, such as abstract or static.
+// methodClassifier represents additional modifiers for a method
 type methodClassifier string
 
-// Method visibility constants define the access levels for class methods.
+// Method visibility constants
 const (
         MethodVisibilityPublic    methodVisibility = "+"
         MethodVisibilityPrivate   methodVisibility = "-"
@@ -798,27 +816,25 @@ const (
         MethodVisibilityInternal  methodVisibility = "~"
 )
 
-// Method classifier constants define additional method characteristics.
+// Method classifier constants
 const (
         MethodClassifierAbstract methodClassifier = "*"
         MethodClassifierStatic   methodClassifier = "$"
 )
 
-// Formatting constants for method string representation.
+// Mermaid method syntax templates
 const (
         baseMethodBaseString  string = "\t%s%s(%s)%s %s"
         baseMethodParamString string = "%s:%s,"
 )
 
-// Parameter represents a single parameter in a method signature.
+// Parameter represents a method parameter
 type Parameter struct {
         Name string
         Type string
 }
 
-// Method represents a method in a class diagram.
-// It contains information about the method's name, parameters, return type,
-// visibility, and classifier.
+// Method represents a class method
 type Method struct {
         Name       string
         Parameters []Parameter
@@ -827,24 +843,39 @@ type Method struct {
         Classifier methodClassifier
 }
 
-// NewMethod creates a new Method with the given name.
-// It initializes the method with default public visibility.
+// NewMethod creates a method with the given name
 func NewMethod(name string) (newMethod *Method) <span class="cov8" title="1">{
         newMethod = &amp;Method{
                 Name:       name,
                 Visibility: MethodVisibilityPublic,
         }
-
         return
 }</span>
 
-// AddParameter adds a new parameter to the method's parameter list.
+// SetVisibility sets the method's visibility
+func (m *Method) SetVisibility(visibility methodVisibility) *Method <span class="cov0" title="0">{
+        m.Visibility = visibility
+        return m
+}</span>
+
+// SetReturnType sets the method's return type
+func (m *Method) SetReturnType(returnType string) *Method <span class="cov0" title="0">{
+        m.ReturnType = returnType
+        return m
+}</span>
+
+// SetClassifier sets the method's classifier
+func (m *Method) SetClassifier(classifier methodClassifier) *Method <span class="cov0" title="0">{
+        m.Classifier = classifier
+        return m
+}</span>
+
+// AddParameter adds a parameter to this method
 func (m *Method) AddParameter(paramName string, paramType string) <span class="cov8" title="1">{
         m.Parameters = append(m.Parameters, Parameter{Name: paramName, Type: paramType})
 }</span>
 
-// String generates the Mermaid syntax representation of the method.
-// It includes the method's visibility, name, parameters, classifier, and return type.
+// String returns the Mermaid syntax representation of this method
 func (m *Method) String() string <span class="cov8" title="1">{
         var sb strings.Builder
 
@@ -873,44 +904,43 @@ const (
         baseNamespaceEndString   string = "\t}\n"
 )
 
-// Namespace represents a grouping of related classes in a class diagram.
-// It contains a name and a collection of classes within that namespace.
+// Namespace represents a container for grouping related classes
 type Namespace struct {
-        Name    string
-        classes []*Class
+        Name     string
+        Classes  []*Class
+        Children []*Namespace
 }
 
-// NewNamespace creates a new Namespace with the given name.
-// It initializes an empty collection of classes.
-func NewNamespace(name string) (newNamespace *Namespace) <span class="cov8" title="1">{
-        newNamespace = &amp;Namespace{
-                Name: name,
+// NewNamespace creates a namespace with the given name
+func NewNamespace(name string) *Namespace <span class="cov8" title="1">{
+        return &amp;Namespace{
+                Name:     name,
+                Classes:  make([]*Class, 0),
+                Children: make([]*Namespace, 0),
         }
-
-        return
 }</span>
 
-// AddClass creates and adds a new class to the namespace.
-// It returns the newly created Class, allowing for further configuration.
-func (n *Namespace) AddClass(name string) (newClass *Class) <span class="cov8" title="1">{
-        newClass = NewClass(name)
-
-        n.classes = append(n.classes, newClass)
-
-        return
+// AddClass adds a class to this namespace
+func (n *Namespace) AddClass(class *Class) <span class="cov8" title="1">{
+        n.Classes = append(n.Classes, class)
 }</span>
 
-// String generates the Mermaid syntax representation of the namespace.
-// It includes the namespace name and all classes within the namespace.
-// If no classes exist, an empty string is returned.
-func (n *Namespace) String() string <span class="cov8" title="1">{
+// AddNamespace creates and adds a nested namespace
+func (n *Namespace) AddNamespace(name string) *Namespace <span class="cov0" title="0">{
+        namespace := NewNamespace(name)
+        n.Children = append(n.Children, namespace)
+        return namespace
+}</span>
+
+// String returns the Mermaid syntax representation of this namespace
+func (n *Namespace) String(curIndentation string) string <span class="cov8" title="1">{
         var sb strings.Builder
 
-        if len(n.classes) &gt; 0 </span><span class="cov8" title="1">{
+        if len(n.Classes) &gt; 0 </span><span class="cov8" title="1">{
                 sb.WriteString(fmt.Sprintf(string(baseNamespaceStartString), n.Name))
 
-                for _, class := range n.classes </span><span class="cov8" title="1">{
-                        sb.WriteString(class.String("\t%s"))
+                for _, class := range n.Classes </span><span class="cov8" title="1">{
+                        sb.WriteString(class.String(curIndentation + "\t%s"))
                 }</span>
 
                 <span class="cov8" title="1">sb.WriteString(baseNamespaceEndString)</span>
@@ -1058,7 +1088,8 @@ func (r *Relation) String() string <span class="cov8" title="1">{
 }
 </pre>
 		
-		<pre class="file" id="file11" style="display: none">package entityrelationship
+		<pre class="file" id="file11" style="display: none">// Package entityrelationship provides functionality for creating Mermaid ER diagrams
+package entityrelationship
 
 import (
         "fmt"
@@ -1157,8 +1188,8 @@ type Entity struct {
 type Attribute struct {
         Name     string
         Type     DataType
-        PK       bool // Primary Key
-        FK       bool // Foreign Key
+        PK       bool
+        FK       bool
         Required bool
 }
 
@@ -1208,14 +1239,12 @@ func (e *Entity) SetAlias(alias string) *Entity <span class="cov8" title="1">{
 func (e *Entity) String() string <span class="cov8" title="1">{
         var sb strings.Builder
 
-        // Start entity definition with optional alias
         if e.Alias != "" </span><span class="cov8" title="1">{
                 sb.WriteString(fmt.Sprintf("\t%s [%s] {\n", e.Name, e.Alias))
         }</span> else<span class="cov8" title="1"> {
                 sb.WriteString(fmt.Sprintf("\t%s {\n", e.Name))
         }</span>
 
-        // Add attributes
         <span class="cov8" title="1">for _, attr := range e.Attributes </span><span class="cov8" title="1">{
                 keys := ""
                 if attr.PK &amp;&amp; attr.FK </span><span class="cov8" title="1">{
@@ -1240,15 +1269,15 @@ import "fmt"
 // Cardinality represents the relationship cardinality
 type Cardinality string
 
+// Common relationship patterns
 const (
-        // Common relationship patterns
         OneToZeroOrMore Cardinality = "||--o{" // One to many (optional)
         OneToOneOrMore  Cardinality = "||--|{" // One to many (required)
         OneToExactlyOne Cardinality = "||--||" // One to one
         ZeroOrOneToMany Cardinality = "|o--o{" // Optional one to many
         ManyToMany      Cardinality = "}o--o{" // Many to many
 
-        // Base cardinality symbols (for custom combinations)
+        // Base cardinality symbols
         ZeroOrOne  Cardinality = "|o"
         ExactlyOne Cardinality = "||"
         ZeroOrMore Cardinality = "o{"
@@ -1272,13 +1301,13 @@ func NewRelationship(from, to *Entity) *Relationship <span class="cov8" title="1
         }
 }</span>
 
-// SetLabel sets the relationship label and returns the relationship for chaining
+// SetLabel sets the relationship label
 func (r *Relationship) SetLabel(label string) *Relationship <span class="cov8" title="1">{
         r.Label = label
         return r
 }</span>
 
-// SetCardinality sets the relationship cardinality and returns the relationship for chaining
+// SetCardinality sets the relationship cardinality
 func (r *Relationship) SetCardinality(cardinality Cardinality) *Relationship <span class="cov8" title="1">{
         r.Cardinality = cardinality
         return r
@@ -1335,7 +1364,8 @@ func (c *Class) String() string <span class="cov8" title="1">{
 }
 </pre>
 		
-		<pre class="file" id="file15" style="display: none">package flowchart
+		<pre class="file" id="file15" style="display: none">// Package flowchart provides functionality for creating Mermaid flowcharts
+package flowchart
 
 import (
         "fmt"
@@ -1895,7 +1925,8 @@ func NewActor(id, name string, actorType ActorType) *Actor <span class="cov8" ti
 }</span>
 </pre>
 		
-		<pre class="file" id="file21" style="display: none">package sequence
+		<pre class="file" id="file21" style="display: none">// Package sequence provides functionality for creating Mermaid sequence diagrams
+package sequence
 
 import (
         "fmt"
@@ -1977,13 +2008,11 @@ func (d *Diagram) String() string <span class="cov8" title="1">{
                 sb.WriteString("autonumber\n")
         }</span>
 
-        // Render actors
         <span class="cov8" title="1">for _, actor := range d.Actors </span><span class="cov8" title="1">{
                 sb.WriteString(fmt.Sprintf("\t%s %s as %s\n",
                         actor.Type, actor.ID, actor.Name))
         }</span>
 
-        // Render messages (which will include notes)
         <span class="cov8" title="1">for _, message := range d.Messages </span><span class="cov8" title="1">{
                 sb.WriteString(message.String(""))
         }</span>
@@ -2097,7 +2126,6 @@ func (m *Message) SetText(text string) *Message <span class="cov8" title="1">{
 func (m *Message) String(curIndentation string) string <span class="cov8" title="1">{
         var sb strings.Builder
 
-        // Handle notes first
         if m.Note != nil </span><span class="cov0" title="0">{
                 return m.Note.String(curIndentation)
         }</span>
@@ -2112,7 +2140,6 @@ func (m *Message) String(curIndentation string) string <span class="cov8" title=
                 sb.WriteString(fmt.Sprintf("%s\t%s", curIndentation,
                         fmt.Sprintf(baseDestroy, m.To.ID)))</span>
         case MessageActivate:<span class="cov8" title="1">
-                // Write the message and activation
                 if m.Text != "" </span><span class="cov8" title="1">{
                         sb.WriteString(fmt.Sprintf("%s\t%s", curIndentation,
                                 fmt.Sprintf(baseMessage, "", m.From.ID, "--&gt;", m.To.ID, m.Text)))
@@ -2120,7 +2147,6 @@ func (m *Message) String(curIndentation string) string <span class="cov8" title=
                 <span class="cov8" title="1">sb.WriteString(fmt.Sprintf("%s\t%s", curIndentation,
                         fmt.Sprintf(baseActivate, m.To.ID)))</span>
         case MessageDeactivate:<span class="cov8" title="1">
-                // Only deactivate the sender (From), not the receiver (To)
                 if m.Text != "" </span><span class="cov8" title="1">{
                         sb.WriteString(fmt.Sprintf("%s\t%s", curIndentation,
                                 fmt.Sprintf(baseMessage, "", m.From.ID, MessageSolid, m.To.ID, m.Text)))
@@ -2138,7 +2164,6 @@ func (m *Message) String(curIndentation string) string <span class="cov8" title=
                 }</span>
         }
 
-        // Handle nested messages
         <span class="cov8" title="1">if len(m.Nested) &gt; 0 </span><span class="cov8" title="1">{
                 nextIndentation := fmt.Sprintf("%s\t", curIndentation)
                 for _, nested := range m.Nested </span><span class="cov8" title="1">{
@@ -2224,7 +2249,8 @@ func (n *Note) String(curIndentation string) string <span class="cov8" title="1"
 }
 </pre>
 		
-		<pre class="file" id="file24" style="display: none">package state
+		<pre class="file" id="file24" style="display: none">// Package state provides functionality for creating Mermaid state diagrams
+package state
 
 import (
         "fmt"
@@ -2272,12 +2298,10 @@ func (d *Diagram) String() string <span class="cov8" title="1">{
 
         <span class="cov8" title="1">sb.WriteString("stateDiagram-v2\n")
 
-        // Render states
         for _, state := range d.States </span><span class="cov8" title="1">{
                 sb.WriteString(state.String(""))
         }</span>
 
-        // Render transitions
         <span class="cov8" title="1">for _, transition := range d.Transitions </span><span class="cov8" title="1">{
                 sb.WriteString(transition.String(""))
         }</span>
@@ -2396,7 +2420,6 @@ func (s *State) String(curIndentation string) string <span class="cov8" title="1
                 }</span>
         }
 
-        // Render nested states if any
         <span class="cov8" title="1">if len(s.Nested) &gt; 0 </span><span class="cov8" title="1">{
                 sb.WriteString(fmt.Sprintf("%s%s", curIndentation, fmt.Sprintf(baseCompositeStart, s.ID)))
                 nextIndentation := fmt.Sprintf("%s    ", curIndentation)
@@ -2406,7 +2429,6 @@ func (s *State) String(curIndentation string) string <span class="cov8" title="1
                 <span class="cov8" title="1">sb.WriteString(fmt.Sprintf("%s%s", curIndentation, baseCompositeEnd))</span>
         }
 
-        // Render note if present
         <span class="cov8" title="1">if s.Note != nil </span><span class="cov0" title="0">{
                 sb.WriteString(fmt.Sprintf("%s%s", curIndentation,
                         fmt.Sprintf(baseNote, s.Note.Position, s.ID, s.Note.Text)))
@@ -2433,9 +2455,9 @@ const (
 
 // Base string formats for transition diagram elements
 const (
-        baseTransition         string = "%s --&gt; %s"
-        baseTransitionWithDesc string = ": %s"
-        baseNewline            string = "\n"
+        baseTransition         string = "%s\t%s --&gt; %s\n"
+        baseTransitionWithDesc string = "%s\t%s --&gt; %s: %s\n"
+        terminalState          string = "[*]"
 )
 
 // Transition represents a transition between states in a state diagram.
@@ -2466,27 +2488,27 @@ func (t *Transition) SetType(transitionType TransitionType) *Transition <span cl
 func (t *Transition) String(indentation string) string <span class="cov8" title="1">{
         var fromID, toID string
 
-        // Handle nil states
         if t.From == nil </span><span class="cov8" title="1">{
-                fromID = "[*]"
+                fromID = terminalState
         }</span> else<span class="cov8" title="1"> {
                 fromID = t.From.ID
         }</span>
 
         <span class="cov8" title="1">if t.To == nil </span><span class="cov8" title="1">{
-                toID = "[*]"
+                toID = terminalState
         }</span> else<span class="cov8" title="1"> {
                 toID = t.To.ID
         }</span>
 
         <span class="cov8" title="1">if t.Description == "" </span><span class="cov8" title="1">{
-                return fmt.Sprintf("%s\t%s --&gt; %s\n", indentation, fromID, toID)
+                return fmt.Sprintf(baseTransition, indentation, fromID, toID)
         }</span>
-        <span class="cov8" title="1">return fmt.Sprintf("%s\t%s --&gt; %s: %s\n", indentation, fromID, toID, t.Description)</span>
+        <span class="cov8" title="1">return fmt.Sprintf(baseTransitionWithDesc, indentation, fromID, toID, t.Description)</span>
 }
 </pre>
 		
-		<pre class="file" id="file27" style="display: none">package timeline
+		<pre class="file" id="file27" style="display: none">// Package timeline provides functionality for creating Mermaid timeline diagrams
+package timeline
 
 import (
         "fmt"
@@ -2542,6 +2564,12 @@ func (d *Diagram) RenderToFile(path string) error <span class="cov0" title="0">{
 
 import "fmt"
 
+// Base string formats for timeline events
+const (
+        baseEventWithTime    string = "\t\t%s : %s\n"
+        baseEventWithoutTime string = "\t\t: %s\n"
+)
+
 // Event represents a single event in the timeline
 type Event struct {
         TimePeriod string
@@ -2559,9 +2587,9 @@ func NewEvent(timePeriod string, text string) *Event <span class="cov8" title="1
 // String generates the Mermaid syntax for the event
 func (e *Event) String() string <span class="cov8" title="1">{
         if e.TimePeriod != "" </span><span class="cov8" title="1">{
-                return fmt.Sprintf("\t\t%s : %s\n", e.TimePeriod, e.Text)
+                return fmt.Sprintf(baseEventWithTime, e.TimePeriod, e.Text)
         }</span>
-        <span class="cov8" title="1">return fmt.Sprintf("\t\t: %s\n", e.Text)</span>
+        <span class="cov8" title="1">return fmt.Sprintf(baseEventWithoutTime, e.Text)</span>
 }
 </pre>
 		
@@ -2570,6 +2598,11 @@ func (e *Event) String() string <span class="cov8" title="1">{
 import (
         "fmt"
         "strings"
+)
+
+// Base string formats for timeline sections
+const (
+        baseSectionTitle string = "\tsection %s\n"
 )
 
 // Section represents a section in the timeline diagram
@@ -2603,7 +2636,7 @@ func (s *Section) String() string <span class="cov8" title="1">{
         var sb strings.Builder
 
         if s.Title != "" </span><span class="cov8" title="1">{
-                sb.WriteString(fmt.Sprintf("\tsection %s\n", s.Title))
+                sb.WriteString(fmt.Sprintf(baseSectionTitle, s.Title))
         }</span>
 
         <span class="cov8" title="1">for _, event := range s.Events </span><span class="cov8" title="1">{
@@ -2614,13 +2647,20 @@ func (s *Section) String() string <span class="cov8" title="1">{
 }
 </pre>
 		
-		<pre class="file" id="file30" style="display: none">package userjourney
+		<pre class="file" id="file30" style="display: none">// Package userjourney provides functionality for creating Mermaid user journey diagrams
+package userjourney
 
 import (
         "fmt"
         "strings"
 
         "github.com/TyphonHill/go-mermaid/diagrams/utils"
+)
+
+// Base string formats for user journey diagrams
+const (
+        baseDiagramType  string = "journey\n"
+        baseDiagramTitle string = "\ttitle %s\n"
 )
 
 // Diagram represents a Mermaid User Journey diagram
@@ -2653,10 +2693,10 @@ func (d *Diagram) AddSection(title string) *Section <span class="cov8" title="1"
 func (d *Diagram) String() string <span class="cov8" title="1">{
         var sb strings.Builder
 
-        sb.WriteString("journey\n")
+        sb.WriteString(baseDiagramType)
 
         if d.Title != "" </span><span class="cov8" title="1">{
-                sb.WriteString(fmt.Sprintf("\ttitle %s\n", d.Title))
+                sb.WriteString(fmt.Sprintf(baseDiagramTitle, d.Title))
         }</span>
 
         <span class="cov8" title="1">for _, section := range d.Sections </span><span class="cov8" title="1">{
@@ -2677,6 +2717,13 @@ func (d *Diagram) RenderToFile(path string) error <span class="cov8" title="1">{
 import (
         "fmt"
         "strings"
+)
+
+// Base string formats for user journey sections and tasks
+const (
+        baseSectionTitle   string = "\tsection %s\n"
+        baseTaskWithPartic string = "\t\t%s: %d: %s\n"
+        baseTaskNoPartic   string = "\t\t%s: %d\n"
 )
 
 // Section represents a section in the user journey
@@ -2722,15 +2769,15 @@ func (s *Section) AddTask(title string, score int, participants ...string) *Task
 func (s *Section) String() string <span class="cov8" title="1">{
         var sb strings.Builder
 
-        sb.WriteString(fmt.Sprintf("\tsection %s\n", s.Title))
+        sb.WriteString(fmt.Sprintf(baseSectionTitle, s.Title))
         for _, task := range s.Tasks </span><span class="cov8" title="1">{
                 if len(task.Participants) &gt; 0 </span><span class="cov0" title="0">{
-                        sb.WriteString(fmt.Sprintf("\t\t%s: %d: %s\n",
+                        sb.WriteString(fmt.Sprintf(baseTaskWithPartic,
                                 task.Title,
                                 task.Score,
                                 strings.Join(task.Participants, ",")))
                 }</span> else<span class="cov8" title="1"> {
-                        sb.WriteString(fmt.Sprintf("\t\t%s: %d\n", task.Title, task.Score))
+                        sb.WriteString(fmt.Sprintf(baseTaskNoPartic, task.Title, task.Score))
                 }</span>
         }
 
