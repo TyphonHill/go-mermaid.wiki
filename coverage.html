@@ -85,7 +85,7 @@
 				
 				<option value="file14">github.com/TyphonHill/go-mermaid/diagrams/flowchart/class.go (100.0%)</option>
 				
-				<option value="file15">github.com/TyphonHill/go-mermaid/diagrams/flowchart/diagram.go (100.0%)</option>
+				<option value="file15">github.com/TyphonHill/go-mermaid/diagrams/flowchart/diagram.go (90.9%)</option>
 				
 				<option value="file16">github.com/TyphonHill/go-mermaid/diagrams/flowchart/link.go (100.0%)</option>
 				
@@ -1487,13 +1487,13 @@ func (f *Flowchart) String() string <span class="cov8" title="1">{
                 sb.WriteString(fmt.Sprintf(string(baseTitleString), f.Title))
         }</span>
 
-        <span class="cov8" title="1">if f.CurveStyle != CurveStyleNone </span><span class="cov8" title="1">{
+        <span class="cov8" title="1">if f.CurveStyle != CurveStyleNone </span><span class="cov0" title="0">{
                 sb.WriteString(fmt.Sprintf(string(baseCurveStyleString), string(f.CurveStyle)))
         }</span>
 
         <span class="cov8" title="1">sb.WriteString(fmt.Sprintf(string(baseFlowchartDirectionString), string(f.Direction)))
 
-        for _, class := range f.classes </span><span class="cov8" title="1">{
+        for _, class := range f.classes </span><span class="cov0" title="0">{
                 sb.WriteString(class.String())
         }</span>
 
@@ -1501,7 +1501,7 @@ func (f *Flowchart) String() string <span class="cov8" title="1">{
                 sb.WriteString(node.String())
         }</span>
 
-        <span class="cov8" title="1">for _, subgraph := range f.subgraphs </span><span class="cov8" title="1">{
+        <span class="cov8" title="1">for _, subgraph := range f.subgraphs </span><span class="cov0" title="0">{
                 sb.WriteString(subgraph.String("%s"))
         }</span>
 
@@ -1646,25 +1646,58 @@ import (
 type nodeShape string
 
 // List of possible Node shapes.
-// Reference: https://mermaid.js.org/syntax/flowchart.html#node-shapes
+// Reference: https://mermaid.js.org/syntax/flowchart.html#complete-list-of-new-shapes
 const (
-        NodeShapeRoundEdges       nodeShape = `("%s")`
-        NodeShapeStadium          nodeShape = `(["%s"])`
-        NodeShapeSubRoutine       nodeShape = `[["%s"]]`
-        NodeShapeCylindrical      nodeShape = `[("%s")]`
-        NodeShapeCircle           nodeShape = `(("%s"))`
-        NodeShapeAsymmetric       nodeShape = `&gt;"%s"]`
-        NodeShapeRhombus          nodeShape = `{"%s"}`
-        NodeShapeHexagon          nodeShape = `{{"%s"}}`
-        NodeShapeParallelogram    nodeShape = `[/"%s"/]`
-        NodeShapeParallelogramAlt nodeShape = `[\"%s"\]`
-        NodeShapeTrapezoid        nodeShape = `[/"%s"\]`
-        NodeShapeTrapezoidAlt     nodeShape = `[\"%s"/]`
-        NodeShapeDoubleCircle     nodeShape = `((("%s")))`
+        // Basic shapes
+        NodeShapeProcess          nodeShape = `rect`       // Process (Rectangle)
+        NodeShapeEvent            nodeShape = `rounded`    // Event (Rounded rectangle)
+        NodeShapeTerminal         nodeShape = `stadium`    // Terminal (Stadium-shaped)
+        NodeShapeSubprocess       nodeShape = `fr-rect`    // Subprocess (Framed rectangle)
+        NodeShapeDatabase         nodeShape = `cyl`        // Database (Cylinder)
+        NodeShapeStart            nodeShape = `circle`     // Start (Circle)
+        NodeShapeOdd              nodeShape = `odd`        // Odd shape (Asymmetric)
+        NodeShapeDecision         nodeShape = `diam`       // Decision (Diamond)
+        NodeShapePrepare          nodeShape = `hex`        // Prepare (Hexagon)
+        NodeShapeInputOutput      nodeShape = `lean-r`     // Input/Output (Parallelogram)
+        NodeShapeOutputInput      nodeShape = `lean-l`     // Output/Input (Alt Parallelogram)
+        NodeShapeManualOperation  nodeShape = `trap-b`     // Manual Operation (Trapezoid)
+        NodeShapeManual           nodeShape = `trap-t`     // Manual (Alt Trapezoid)
+        NodeShapeStopDouble       nodeShape = `dbl-circ`   // Stop (Double Circle)
+        NodeShapeText             nodeShape = `text`       // Text block
+        NodeShapeCard             nodeShape = `notch-rect` // Card
+        NodeShapeLinedProcess     nodeShape = `lin-rect`   // Lined Process (Rectangle with shadow)
+        NodeShapeStartSmall       nodeShape = `sm-circ`    // Start (Small circle)
+        NodeShapeStopFramed       nodeShape = `fr-circ`    // Stop (Circle with frame)
+        NodeShapeForkJoin         nodeShape = `fork`       // Fork/Join
+        NodeShapeCollate          nodeShape = `hourglass`  // Collate (Hourglass)
+        NodeShapeComment          nodeShape = `brace`      // Comment (Left brace)
+        NodeShapeCommentRight     nodeShape = `brace-r`    // Comment Right (Right brace)
+        NodeShapeCommentBothSides nodeShape = `braces`     // Comment (Both braces)
+        NodeShapeComLink          nodeShape = `bolt`       // Com Link (Lightning bolt)
+        NodeShapeDocument         nodeShape = `doc`        // Document
+        NodeShapeDelay            nodeShape = `delay`      // Delay
+        NodeShapeStorage          nodeShape = `h-cyl`      // Storage (Horizontal cylinder)
+        NodeShapeDiskStorage      nodeShape = `lin-cyl`    // Disk Storage (Lined cylinder)
+        NodeShapeDisplay          nodeShape = `curv-trap`  // Display (Curved trapezoid)
+        NodeShapeDividedProcess   nodeShape = `div-rect`   // Divided Process
+        NodeShapeExtract          nodeShape = `tri`        // Extract (Triangle)
+        NodeShapeInternalStorage  nodeShape = `win-pane`   // Internal Storage
+        NodeShapeJunction         nodeShape = `f-circ`     // Junction (Filled circle)
+        NodeShapeLinedDocument    nodeShape = `lin-doc`    // Lined Document
+        NodeShapeLoopLimit        nodeShape = `notch-pent` // Loop Limit
+        NodeShapeManualFile       nodeShape = `flip-tri`   // Manual File
+        NodeShapeManualInput      nodeShape = `sl-rect`    // Manual Input (Sloped rectangle)
+        NodeShapeMultiDocument    nodeShape = `docs`       // Multi-Document
+        NodeShapeMultiProcess     nodeShape = `st-rect`    // Multi-Process
+        NodeShapePaperTape        nodeShape = `flag`       // Paper Tape
+        NodeShapeStoredData       nodeShape = `bow-rect`   // Stored Data
+        NodeShapeSummary          nodeShape = `cross-circ` // Summary (Circle with cross)
+        NodeShapeTaggedDocument   nodeShape = `tag-doc`    // Tagged Document
+        NodeShapeTaggedProcess    nodeShape = `tag-rect`   // Tagged Process
 )
 
 const (
-        baseNodeShapeString string = "\t%s%s"
+        baseNodeShapeString string = "%s@{ shape: %s, label: \"%s\"}"
         baseNodeClassString string = ":::%s"
         baseNodeStyleString string = "\tstyle %s %s\n"
 )
@@ -1683,7 +1716,7 @@ func NewNode(id string, text string) (newNode *Node) <span class="cov8" title="1
         newNode = &amp;Node{
                 ID:    id,
                 Text:  text,
-                Shape: NodeShapeRoundEdges,
+                Shape: NodeShapeProcess,
         }
 
         return
@@ -1717,7 +1750,7 @@ func (n *Node) SetShape(shape nodeShape) *Node <span class="cov8" title="1">{
 func (n *Node) String() string <span class="cov8" title="1">{
         var sb strings.Builder
 
-        sb.WriteString(fmt.Sprintf(string(baseNodeShapeString), n.ID, fmt.Sprintf(string(n.Shape), n.Text)))
+        sb.WriteString(fmt.Sprintf(string(baseNodeShapeString), n.ID, string(n.Shape), n.Text))
 
         if n.Class != nil </span><span class="cov8" title="1">{
                 sb.WriteString(fmt.Sprintf(string(baseNodeClassString), n.Class.Name))
@@ -2562,34 +2595,55 @@ func (d *Diagram) RenderToFile(path string) error <span class="cov0" title="0">{
 		
 		<pre class="file" id="file28" style="display: none">package timeline
 
-import "fmt"
+import (
+        "fmt"
+        "strings"
+)
 
 // Base string formats for timeline events
 const (
-        baseEventWithTime    string = "\t\t%s : %s\n"
-        baseEventWithoutTime string = "\t\t: %s\n"
+        eventTitle string = "\t\t%s "
+        eventTExt  string = "\t\t: %s\n"
 )
 
 // Event represents a single event in the timeline
 type Event struct {
-        TimePeriod string
-        Text       string
+        Title     string
+        Text      string
+        SubEvents []*Event
 }
 
 // NewEvent creates a new timeline event
-func NewEvent(timePeriod string, text string) *Event <span class="cov8" title="1">{
+func NewEvent(title string, text string) *Event <span class="cov8" title="1">{
         return &amp;Event{
-                TimePeriod: timePeriod,
-                Text:       text,
+                Title: title,
+                Text:  text,
         }
+}</span>
+
+func (e *Event) AddSubEvent(text string) *Event <span class="cov8" title="1">{
+        subEvent := NewEvent("", text)
+        e.SubEvents = append(e.SubEvents, subEvent)
+        return e
 }</span>
 
 // String generates the Mermaid syntax for the event
 func (e *Event) String() string <span class="cov8" title="1">{
-        if e.TimePeriod != "" </span><span class="cov8" title="1">{
-                return fmt.Sprintf(baseEventWithTime, e.TimePeriod, e.Text)
+        var sb strings.Builder
+
+        if e.Title != "" </span><span class="cov8" title="1">{
+                sb.WriteString(fmt.Sprintf(eventTitle, e.Title))
         }</span>
-        <span class="cov8" title="1">return fmt.Sprintf(baseEventWithoutTime, e.Text)</span>
+
+        <span class="cov8" title="1">if e.Text != "" </span><span class="cov8" title="1">{
+                sb.WriteString(fmt.Sprintf(eventTExt, e.Text))
+        }</span>
+
+        <span class="cov8" title="1">for _, subEvent := range e.SubEvents </span><span class="cov8" title="1">{
+                sb.WriteString(subEvent.String())
+        }</span>
+
+        <span class="cov8" title="1">return sb.String()</span>
 }
 </pre>
 		
@@ -2620,15 +2674,10 @@ func NewSection(title string) *Section <span class="cov8" title="1">{
 }</span>
 
 // AddEvent adds a new event to the section
-func (s *Section) AddEvent(timePeriod string, text string) *Event <span class="cov8" title="1">{
-        event := NewEvent(timePeriod, text)
+func (s *Section) AddEvent(title string, text string) *Event <span class="cov8" title="1">{
+        event := NewEvent(title, text)
         s.Events = append(s.Events, event)
         return event
-}</span>
-
-// AddSubEvent adds a new sub-event (without time period) to the section
-func (s *Section) AddSubEvent(text string) *Event <span class="cov8" title="1">{
-        return s.AddEvent("", text)
 }</span>
 
 // String generates the Mermaid syntax for the section
