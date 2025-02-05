@@ -85,7 +85,7 @@
 				
 				<option value="file14">github.com/TyphonHill/go-mermaid/diagrams/flowchart/class.go (100.0%)</option>
 				
-				<option value="file15">github.com/TyphonHill/go-mermaid/diagrams/flowchart/diagram.go (90.9%)</option>
+				<option value="file15">github.com/TyphonHill/go-mermaid/diagrams/flowchart/diagram.go (87.9%)</option>
 				
 				<option value="file16">github.com/TyphonHill/go-mermaid/diagrams/flowchart/link.go (100.0%)</option>
 				
@@ -97,13 +97,13 @@
 				
 				<option value="file20">github.com/TyphonHill/go-mermaid/diagrams/sequence/actor.go (100.0%)</option>
 				
-				<option value="file21">github.com/TyphonHill/go-mermaid/diagrams/sequence/diagram.go (100.0%)</option>
+				<option value="file21">github.com/TyphonHill/go-mermaid/diagrams/sequence/diagram.go (96.8%)</option>
 				
 				<option value="file22">github.com/TyphonHill/go-mermaid/diagrams/sequence/message.go (93.3%)</option>
 				
 				<option value="file23">github.com/TyphonHill/go-mermaid/diagrams/sequence/note.go (92.9%)</option>
 				
-				<option value="file24">github.com/TyphonHill/go-mermaid/diagrams/state/diagram.go (100.0%)</option>
+				<option value="file24">github.com/TyphonHill/go-mermaid/diagrams/state/diagram.go (94.1%)</option>
 				
 				<option value="file25">github.com/TyphonHill/go-mermaid/diagrams/state/state.go (87.5%)</option>
 				
@@ -115,13 +115,13 @@
 				
 				<option value="file29">github.com/TyphonHill/go-mermaid/diagrams/timeline/section.go (100.0%)</option>
 				
-				<option value="file30">github.com/TyphonHill/go-mermaid/diagrams/userjourney/diagram.go (100.0%)</option>
+				<option value="file30">github.com/TyphonHill/go-mermaid/diagrams/userjourney/diagram.go (92.9%)</option>
 				
 				<option value="file31">github.com/TyphonHill/go-mermaid/diagrams/userjourney/section.go (93.3%)</option>
 				
 				<option value="file32">github.com/TyphonHill/go-mermaid/diagrams/utils/base_diagram.go (100.0%)</option>
 				
-				<option value="file33">github.com/TyphonHill/go-mermaid/diagrams/utils/file.go (90.0%)</option>
+				<option value="file33">github.com/TyphonHill/go-mermaid/diagrams/utils/file.go (71.4%)</option>
 				
 				<option value="file34">github.com/TyphonHill/go-mermaid/diagrams/utils/id_generator.go (100.0%)</option>
 				
@@ -423,7 +423,7 @@ func (d *Diagram) String() string <span class="cov8" title="1">{
 
 // RenderToFile saves the diagram to a file at the specified path
 func (d *Diagram) RenderToFile(path string) error <span class="cov0" title="0">{
-        return utils.RenderToFile(path, d.String(), d.IsMarkdownFenceEnabled())
+        return utils.RenderToFile(path, d.String())
 }</span>
 </pre>
 		
@@ -685,7 +685,7 @@ func (cd *ClassDiagram) String() string <span class="cov8" title="1">{
 
 // RenderToFile saves the diagram to a file at the specified path.
 func (cd *ClassDiagram) RenderToFile(path string) error <span class="cov0" title="0">{
-        return utils.RenderToFile(path, cd.String(), cd.IsMarkdownFenceEnabled())
+        return utils.RenderToFile(path, cd.String())
 }</span>
 
 // AddNamespace creates and adds a new namespace to the class diagram.
@@ -1155,7 +1155,7 @@ func (d *Diagram) String() string <span class="cov8" title="1">{
 
 // RenderToFile saves the diagram to a file at the specified path.
 func (d *Diagram) RenderToFile(path string) error <span class="cov8" title="1">{
-        return utils.RenderToFile(path, d.String(), d.IsMarkdownFenceEnabled())
+        return utils.RenderToFile(path, d.String())
 }</span>
 </pre>
 		
@@ -1439,8 +1439,8 @@ func (f *Flowchart) SetCurveStyle(style curveStyle) *Flowchart <span class="cov8
 }</span>
 
 // RenderToFile saves the flowchart diagram to a file at the specified path.
-func (f *Flowchart) RenderToFile(path string) error <span class="cov8" title="1">{
-        return utils.RenderToFile(path, f.String(), f.IsMarkdownFenceEnabled())
+func (f *Flowchart) RenderToFile(path string) error <span class="cov0" title="0">{
+        return utils.RenderToFile(path, f.String())
 }</span>
 
 // AddSubgraph adds a new subgraph to the flowchart and returns the created subgraph.
@@ -2054,8 +2054,8 @@ func (d *Diagram) String() string <span class="cov8" title="1">{
 }
 
 // RenderToFile saves the diagram to a file at the specified path.
-func (d *Diagram) RenderToFile(path string) error <span class="cov8" title="1">{
-        return utils.RenderToFile(path, d.String(), d.IsMarkdownFenceEnabled())
+func (d *Diagram) RenderToFile(path string) error <span class="cov0" title="0">{
+        return utils.RenderToFile(path, d.String())
 }</span>
 
 // AddNote adds a note to the diagram positioned relative to one or more actors.
@@ -2343,8 +2343,8 @@ func (d *Diagram) String() string <span class="cov8" title="1">{
 }
 
 // RenderToFile saves the diagram to a file at the specified path.
-func (d *Diagram) RenderToFile(path string) error <span class="cov8" title="1">{
-        return utils.RenderToFile(path, d.String(), d.IsMarkdownFenceEnabled())
+func (d *Diagram) RenderToFile(path string) error <span class="cov0" title="0">{
+        return utils.RenderToFile(path, d.String())
 }</span>
 </pre>
 		
@@ -2589,7 +2589,7 @@ func (d *Diagram) String() string <span class="cov8" title="1">{
 
 // RenderToFile saves the diagram to a file at the specified path
 func (d *Diagram) RenderToFile(path string) error <span class="cov0" title="0">{
-        return utils.RenderToFile(path, d.String(), d.IsMarkdownFenceEnabled())
+        return utils.RenderToFile(path, d.String())
 }</span>
 </pre>
 		
@@ -2756,8 +2756,8 @@ func (d *Diagram) String() string <span class="cov8" title="1">{
 }
 
 // RenderToFile renders the diagram to a file
-func (d *Diagram) RenderToFile(path string) error <span class="cov8" title="1">{
-        return utils.RenderToFile(path, d.String(), d.IsMarkdownFenceEnabled())
+func (d *Diagram) RenderToFile(path string) error <span class="cov0" title="0">{
+        return utils.RenderToFile(path, d.String())
 }</span>
 </pre>
 		
@@ -2865,11 +2865,10 @@ import (
         "fmt"
         "os"
         "path/filepath"
-        "strings"
 )
 
-// RenderToFile writes content to a file, handling directory creation and markdown fencing
-func RenderToFile(path string, content string, markdownFence bool) error <span class="cov8" title="1">{
+// RenderToFile writes content to a file, handling directory creation
+func RenderToFile(path string, content string) error <span class="cov8" title="1">{
         // Create directory if needed
         dir := filepath.Dir(path)
         if dir != "" </span><span class="cov8" title="1">{
@@ -2878,14 +2877,7 @@ func RenderToFile(path string, content string, markdownFence bool) error <span c
                 }</span>
         }
 
-        // Add markdown fence if needed
-        <span class="cov8" title="1">if markdownFence || strings.HasSuffix(path, ".md") </span><span class="cov8" title="1">{
-                if !strings.Contains(content, "```mermaid") </span><span class="cov8" title="1">{
-                        content = "```mermaid\n" + content + "```\n"
-                }</span>
-        }
-
-        <span class="cov8" title="1">if err := os.WriteFile(path, []byte(content), 0644); err != nil </span><span class="cov8" title="1">{
+        <span class="cov8" title="1">if err := os.WriteFile(path, []byte(content), 0644); err != nil </span><span class="cov0" title="0">{
                 return fmt.Errorf("failed to write file: %w", err)
         }</span>
 
