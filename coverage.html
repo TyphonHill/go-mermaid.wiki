@@ -2960,7 +2960,7 @@ func (m *MarkdownFencer) WrapWithFence(content string) string <span class="cov8"
         <span class="cov8" title="1">var sb strings.Builder
         sb.WriteString("```mermaid\n")
         sb.WriteString(content)
-        sb.WriteString("```\n")
+        sb.WriteString("\n```\n")
         return sb.String()</span>
 }
 </pre>
