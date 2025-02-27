@@ -65,7 +65,7 @@
 				
 				<option value="file4">github.com/TyphonHill/go-mermaid/diagrams/class/class.go (100.0%)</option>
 				
-				<option value="file5">github.com/TyphonHill/go-mermaid/diagrams/class/diagram.go (96.9%)</option>
+				<option value="file5">github.com/TyphonHill/go-mermaid/diagrams/class/diagram.go (96.7%)</option>
 				
 				<option value="file6">github.com/TyphonHill/go-mermaid/diagrams/class/field.go (66.7%)</option>
 				
@@ -85,7 +85,7 @@
 				
 				<option value="file14">github.com/TyphonHill/go-mermaid/diagrams/flowchart/class.go (100.0%)</option>
 				
-				<option value="file15">github.com/TyphonHill/go-mermaid/diagrams/flowchart/diagram.go (87.9%)</option>
+				<option value="file15">github.com/TyphonHill/go-mermaid/diagrams/flowchart/diagram.go (87.1%)</option>
 				
 				<option value="file16">github.com/TyphonHill/go-mermaid/diagrams/flowchart/link.go (100.0%)</option>
 				
@@ -97,35 +97,37 @@
 				
 				<option value="file20">github.com/TyphonHill/go-mermaid/diagrams/sequence/actor.go (100.0%)</option>
 				
-				<option value="file21">github.com/TyphonHill/go-mermaid/diagrams/sequence/diagram.go (96.8%)</option>
+				<option value="file21">github.com/TyphonHill/go-mermaid/diagrams/sequence/diagram.go (96.6%)</option>
 				
 				<option value="file22">github.com/TyphonHill/go-mermaid/diagrams/sequence/message.go (93.3%)</option>
 				
 				<option value="file23">github.com/TyphonHill/go-mermaid/diagrams/sequence/note.go (92.9%)</option>
 				
-				<option value="file24">github.com/TyphonHill/go-mermaid/diagrams/state/diagram.go (94.1%)</option>
+				<option value="file24">github.com/TyphonHill/go-mermaid/diagrams/state/diagram.go (93.3%)</option>
 				
 				<option value="file25">github.com/TyphonHill/go-mermaid/diagrams/state/state.go (87.5%)</option>
 				
 				<option value="file26">github.com/TyphonHill/go-mermaid/diagrams/state/transition.go (100.0%)</option>
 				
-				<option value="file27">github.com/TyphonHill/go-mermaid/diagrams/timeline/diagram.go (75.0%)</option>
+				<option value="file27">github.com/TyphonHill/go-mermaid/diagrams/timeline/diagram.go (69.2%)</option>
 				
 				<option value="file28">github.com/TyphonHill/go-mermaid/diagrams/timeline/event.go (100.0%)</option>
 				
 				<option value="file29">github.com/TyphonHill/go-mermaid/diagrams/timeline/section.go (100.0%)</option>
 				
-				<option value="file30">github.com/TyphonHill/go-mermaid/diagrams/userjourney/diagram.go (92.9%)</option>
+				<option value="file30">github.com/TyphonHill/go-mermaid/diagrams/userjourney/diagram.go (90.0%)</option>
 				
 				<option value="file31">github.com/TyphonHill/go-mermaid/diagrams/userjourney/section.go (93.3%)</option>
 				
-				<option value="file32">github.com/TyphonHill/go-mermaid/diagrams/utils/base_diagram.go (100.0%)</option>
+				<option value="file32">github.com/TyphonHill/go-mermaid/diagrams/utils/basediagram/base_diagram.go (100.0%)</option>
 				
-				<option value="file33">github.com/TyphonHill/go-mermaid/diagrams/utils/file.go (71.4%)</option>
+				<option value="file33">github.com/TyphonHill/go-mermaid/diagrams/utils/basediagram/configuration_properties.go (46.7%)</option>
 				
-				<option value="file34">github.com/TyphonHill/go-mermaid/diagrams/utils/id_generator.go (100.0%)</option>
+				<option value="file34">github.com/TyphonHill/go-mermaid/diagrams/utils/basediagram/markdown.go (100.0%)</option>
 				
-				<option value="file35">github.com/TyphonHill/go-mermaid/diagrams/utils/markdown.go (100.0%)</option>
+				<option value="file35">github.com/TyphonHill/go-mermaid/diagrams/utils/file.go (71.4%)</option>
+				
+				<option value="file36">github.com/TyphonHill/go-mermaid/diagrams/utils/id_generator.go (100.0%)</option>
 				
 				</select>
 			</div>
@@ -144,21 +146,23 @@
 import (
         "fmt"
         "strings"
+
+        "github.com/TyphonHill/go-mermaid/diagrams/utils/basediagram"
 )
 
 // Mermaid block syntax templates
 const (
-        tplSpace        = "\tspace\n"
-        tplBlockStart   = "\tblock:%s:%d\n"
-        tplBlockSimple  = "\tblock:%s\n"
-        tplColumns      = "\t\tcolumns %d\n"
-        tplChildBlock   = "\t\t%s%s\n"
-        tplChildSimple  = "\t\t%s\n"
-        tplBlockEnd     = "\tend\n"
-        tplBlockWidth   = "\t%s%s:%d\n"
-        tplBlockNoWidth = "\t%s%s\n"
-        tplBlockID      = "\t%s\n"
-        tplStyle        = "\tstyle %s %s\n"
+        tplSpace        = basediagram.Indentation + "space\n"
+        tplBlockStart   = basediagram.Indentation + "block:%s:%d\n"
+        tplBlockSimple  = basediagram.Indentation + "block:%s\n"
+        tplColumns      = basediagram.Indentation + "columns %d\n"
+        tplChildBlock   = basediagram.Indentation + "%s%s\n"
+        tplChildSimple  = basediagram.Indentation + "%s\n"
+        tplBlockEnd     = basediagram.Indentation + "end\n"
+        tplBlockWidth   = basediagram.Indentation + "%s%s:%d\n"
+        tplBlockNoWidth = basediagram.Indentation + "%s%s\n"
+        tplBlockID      = basediagram.Indentation + "%s\n"
+        tplStyle        = basediagram.Indentation + "style %s %s\n"
 )
 
 // BlockShape defines the visual appearance of a block
@@ -329,6 +333,7 @@ import (
         "strings"
 
         "github.com/TyphonHill/go-mermaid/diagrams/utils"
+        "github.com/TyphonHill/go-mermaid/diagrams/utils/basediagram"
 )
 
 // Global ID generator for the package
@@ -337,12 +342,12 @@ var idGenerator = utils.NewIDGenerator()
 // Mermaid diagram syntax templates
 const (
         tplDiagramStart = "block-beta\n"
-        tplDiagramCols  = "\tcolumns %d\n"
+        tplDiagramCols  = basediagram.Indentation + "columns %d\n"
 )
 
 // Diagram represents a Mermaid block diagram
 type Diagram struct {
-        utils.BaseDiagram
+        basediagram.BaseDiagram
         Blocks  []*Block
         Links   []*Link
         Columns int
@@ -351,9 +356,10 @@ type Diagram struct {
 // NewDiagram creates a new block diagram
 func NewDiagram() *Diagram <span class="cov8" title="1">{
         return &amp;Diagram{
-                Blocks:  make([]*Block, 0),
-                Links:   make([]*Link, 0),
-                Columns: 0,
+                BaseDiagram: basediagram.NewBaseDiagram(),
+                Blocks:      make([]*Block, 0),
+                Links:       make([]*Link, 0),
+                Columns:     0,
         }
 }</span>
 
@@ -418,7 +424,7 @@ func (d *Diagram) String() string <span class="cov8" title="1">{
                 sb.WriteString(link.String())
         }</span>
 
-        <span class="cov8" title="1">return d.WrapWithFence(sb.String())</span>
+        <span class="cov8" title="1">return d.BaseDiagram.String(sb.String())</span>
 }
 
 // RenderToFile saves the diagram to a file at the specified path
@@ -429,12 +435,16 @@ func (d *Diagram) RenderToFile(path string) error <span class="cov0" title="0">{
 		
 		<pre class="file" id="file2" style="display: none">package block
 
-import "fmt"
+import (
+        "fmt"
+
+        "github.com/TyphonHill/go-mermaid/diagrams/utils/basediagram"
+)
 
 // Mermaid link syntax templates
 const (
-        tplLinkWithText = "\t%s -- \"%s\" --&gt; %s\n"
-        tplLink         = "\t%s --&gt; %s\n"
+        tplLinkWithText = basediagram.Indentation + "%s -- \"%s\" --&gt; %s\n"
+        tplLink         = basediagram.Indentation + "%s --&gt; %s\n"
 )
 
 // Link represents a connection between two blocks
@@ -504,6 +514,8 @@ package class
 import (
         "fmt"
         "strings"
+
+        "github.com/TyphonHill/go-mermaid/diagrams/utils/basediagram"
 )
 
 type classAnnotation string
@@ -519,11 +531,11 @@ const (
 
 // Mermaid class syntax templates
 const (
-        baseClassStartString      string = "\tclass %s%s{\n"
-        baseClassEndString        string = "\t}\n"
+        baseClassStartString      string = basediagram.Indentation + "class %s%s{\n"
+        baseClassEndString        string = basediagram.Indentation + "}\n"
         baseClassLabelString      string = "[\"%s\"]"
-        baseClassAnnotationString string = "\t\t%s\n"
-        baseClassMemberString     string = "\t%s\n"
+        baseClassAnnotationString string = basediagram.Indentation + "%s\n"
+        baseClassMemberString     string = basediagram.Indentation + "%s\n"
 )
 
 // Class represents a class in a Mermaid class diagram
@@ -606,6 +618,7 @@ import (
         "strings"
 
         "github.com/TyphonHill/go-mermaid/diagrams/utils"
+        "github.com/TyphonHill/go-mermaid/diagrams/utils/basediagram"
 )
 
 type classDiagramDirection string
@@ -620,15 +633,14 @@ const (
 )
 
 const (
-        baseClassDiagramTitleString     string = "---\ntitle: %s\n---\n\n"
         baseClassDiagramString          string = "classDiagram\n"
-        baseClassDiagramDirectionString string = "\tdirection %s\n"
+        baseClassDiagramDirectionString string = basediagram.Indentation + "direction %s\n"
 )
 
 // ClassDiagram represents a Mermaid class diagram with various diagram components
 // such as classes, namespaces, relations, and notes.
 type ClassDiagram struct {
-        utils.BaseDiagram
+        basediagram.BaseDiagram
         Direction  classDiagramDirection
         namespaces []*Namespace
         notes      []*Note
@@ -646,21 +658,17 @@ func (cd *ClassDiagram) SetDirection(direction classDiagramDirection) *ClassDiag
 // The default direction is set to top-to-bottom.
 func NewClassDiagram() (newClassDiagram *ClassDiagram) <span class="cov8" title="1">{
         newClassDiagram = &amp;ClassDiagram{
-                Direction: ClassDiagramDirectionTopToBottom,
+                BaseDiagram: basediagram.NewBaseDiagram(),
+                Direction:   ClassDiagramDirectionTopToBottom,
         }
         return
 }</span>
 
 // String generates the Mermaid syntax representation of the class diagram.
-// It includes title, direction, notes, namespaces, classes, and relations.
 func (cd *ClassDiagram) String() string <span class="cov8" title="1">{
         var sb strings.Builder
 
-        if len(cd.Title) &gt; 0 </span><span class="cov8" title="1">{
-                sb.WriteString(fmt.Sprintf(string(baseClassDiagramTitleString), cd.Title))
-        }</span>
-
-        <span class="cov8" title="1">sb.WriteString(baseClassDiagramString)
+        sb.WriteString(baseClassDiagramString)
 
         sb.WriteString(fmt.Sprintf(string(baseClassDiagramDirectionString), string(cd.Direction)))
 
@@ -680,7 +688,7 @@ func (cd *ClassDiagram) String() string <span class="cov8" title="1">{
                 sb.WriteString(relation.String())
         }</span>
 
-        <span class="cov8" title="1">return cd.WrapWithFence(sb.String())</span>
+        <span class="cov8" title="1">return cd.BaseDiagram.String(sb.String())</span>
 }
 
 // RenderToFile saves the diagram to a file at the specified path.
@@ -735,6 +743,8 @@ func (cd *ClassDiagram) AddRelation(classA *Class, classB *Class) (newRelation *
 import (
         "fmt"
         "strings"
+
+        "github.com/TyphonHill/go-mermaid/diagrams/utils/basediagram"
 )
 
 // fieldVisibility represents the access modifier for a field in a class diagram.
@@ -758,7 +768,7 @@ const (
 
 // Formatting constants for field string representation.
 const (
-        baseFieldBaseString  string = "\t%s%s %s%s"
+        baseFieldBaseString  string = basediagram.Indentation + "%s%s %s%s"
         baseFieldParamString string = "%s:%s,"
 )
 
@@ -800,6 +810,8 @@ func (f *Field) String() string <span class="cov8" title="1">{
 import (
         "fmt"
         "strings"
+
+        "github.com/TyphonHill/go-mermaid/diagrams/utils/basediagram"
 )
 
 // methodVisibility represents the access modifier for a method
@@ -824,7 +836,7 @@ const (
 
 // Mermaid method syntax templates
 const (
-        baseMethodBaseString  string = "\t%s%s(%s)%s %s"
+        baseMethodBaseString  string = basediagram.Indentation + "%s%s(%s)%s %s"
         baseMethodParamString string = "%s:%s,"
 )
 
@@ -896,12 +908,14 @@ func (m *Method) String() string <span class="cov8" title="1">{
 import (
         "fmt"
         "strings"
+
+        "github.com/TyphonHill/go-mermaid/diagrams/utils/basediagram"
 )
 
 // Namespace constants for formatting the Mermaid syntax representation.
 const (
-        baseNamespaceStartString string = "\tnamespace %s{\n"
-        baseNamespaceEndString   string = "\t}\n"
+        baseNamespaceStartString string = basediagram.Indentation + "namespace %s{\n"
+        baseNamespaceEndString   string = basediagram.Indentation + "}\n"
 )
 
 // Namespace represents a container for grouping related classes
@@ -940,7 +954,7 @@ func (n *Namespace) String(curIndentation string) string <span class="cov8" titl
                 sb.WriteString(fmt.Sprintf(string(baseNamespaceStartString), n.Name))
 
                 for _, class := range n.Classes </span><span class="cov8" title="1">{
-                        sb.WriteString(class.String(curIndentation + "\t%s"))
+                        sb.WriteString(class.String(curIndentation + basediagram.Indentation + "%s"))
                 }</span>
 
                 <span class="cov8" title="1">sb.WriteString(baseNamespaceEndString)</span>
@@ -955,12 +969,14 @@ func (n *Namespace) String(curIndentation string) string <span class="cov8" titl
 import (
         "fmt"
         "strings"
+
+        "github.com/TyphonHill/go-mermaid/diagrams/utils/basediagram"
 )
 
 // Note constants for formatting the Mermaid syntax representation.
 const (
-        baseDiagramNoteString string = "\tnote \"%s\"\n"
-        baseClassNoteString   string = "\tnote for %s \"%s\"\n"
+        baseDiagramNoteString string = basediagram.Indentation + "note \"%s\"\n"
+        baseClassNoteString   string = basediagram.Indentation + "note for %s \"%s\"\n"
 )
 
 // Note represents an annotation or comment in a class diagram.
@@ -1002,6 +1018,8 @@ func (n *Note) String() string <span class="cov8" title="1">{
 import (
         "fmt"
         "strings"
+
+        "github.com/TyphonHill/go-mermaid/diagrams/utils/basediagram"
 )
 
 // relationType represents the type of relationship between classes.
@@ -1042,7 +1060,7 @@ const (
 
 // Formatting constants for relation string representation.
 const (
-        baseRelationString     string = "\t%s %s%s%s%s%s %s%s\n"
+        baseRelationString     string = basediagram.Indentation + "%s %s%s%s%s%s %s%s\n"
         baseRelationTextString string = " : %s"
 )
 
@@ -1092,15 +1110,15 @@ func (r *Relation) String() string <span class="cov8" title="1">{
 package entityrelationship
 
 import (
-        "fmt"
         "strings"
 
         "github.com/TyphonHill/go-mermaid/diagrams/utils"
+        "github.com/TyphonHill/go-mermaid/diagrams/utils/basediagram"
 )
 
 // Diagram represents an entity relationship diagram
 type Diagram struct {
-        utils.BaseDiagram
+        basediagram.BaseDiagram
         Entities      []*Entity
         Relationships []*Relationship
 }
@@ -1108,6 +1126,7 @@ type Diagram struct {
 // NewDiagram creates a new ERD diagram
 func NewDiagram() *Diagram <span class="cov8" title="1">{
         return &amp;Diagram{
+                BaseDiagram:   basediagram.NewBaseDiagram(),
                 Entities:      make([]*Entity, 0),
                 Relationships: make([]*Relationship, 0),
         }
@@ -1131,11 +1150,7 @@ func (d *Diagram) AddRelationship(from, to *Entity) *Relationship <span class="c
 func (d *Diagram) String() string <span class="cov8" title="1">{
         var sb strings.Builder
 
-        if d.Title != "" </span><span class="cov8" title="1">{
-                sb.WriteString(fmt.Sprintf("---\ntitle: %s\n---\n\n", d.Title))
-        }</span>
-
-        <span class="cov8" title="1">sb.WriteString("erDiagram\n")
+        sb.WriteString("erDiagram\n")
 
         // Add entities
         for _, entity := range d.Entities </span><span class="cov8" title="1">{
@@ -1150,7 +1165,7 @@ func (d *Diagram) String() string <span class="cov8" title="1">{
                 }</span>
         }
 
-        <span class="cov8" title="1">return d.WrapWithFence(sb.String())</span>
+        <span class="cov8" title="1">return d.BaseDiagram.String(sb.String())</span>
 }
 
 // RenderToFile saves the diagram to a file at the specified path.
@@ -1164,6 +1179,8 @@ func (d *Diagram) RenderToFile(path string) error <span class="cov8" title="1">{
 import (
         "fmt"
         "strings"
+
+        "github.com/TyphonHill/go-mermaid/diagrams/utils/basediagram"
 )
 
 // DataType represents the type of an attribute
@@ -1240,9 +1257,9 @@ func (e *Entity) String() string <span class="cov8" title="1">{
         var sb strings.Builder
 
         if e.Alias != "" </span><span class="cov8" title="1">{
-                sb.WriteString(fmt.Sprintf("\t%s [%s] {\n", e.Name, e.Alias))
+                sb.WriteString(fmt.Sprintf(basediagram.Indentation+"%s [%s] {\n", e.Name, e.Alias))
         }</span> else<span class="cov8" title="1"> {
-                sb.WriteString(fmt.Sprintf("\t%s {\n", e.Name))
+                sb.WriteString(fmt.Sprintf(basediagram.Indentation+"%s {\n", e.Name))
         }</span>
 
         <span class="cov8" title="1">for _, attr := range e.Attributes </span><span class="cov8" title="1">{
@@ -1254,17 +1271,21 @@ func (e *Entity) String() string <span class="cov8" title="1">{
                 }</span> else<span class="cov8" title="1"> if attr.FK </span><span class="cov8" title="1">{
                         keys = " FK"
                 }</span>
-                <span class="cov8" title="1">sb.WriteString(fmt.Sprintf("\t\t%s %s%s\n", attr.Type, attr.Name, keys))</span>
+                <span class="cov8" title="1">sb.WriteString(fmt.Sprintf(basediagram.Indentation+basediagram.Indentation+"%s %s%s\n", attr.Type, attr.Name, keys))</span>
         }
 
-        <span class="cov8" title="1">sb.WriteString("\t}\n")
+        <span class="cov8" title="1">sb.WriteString(basediagram.Indentation + "}\n")
         return sb.String()</span>
 }
 </pre>
 		
 		<pre class="file" id="file13" style="display: none">package entityrelationship
 
-import "fmt"
+import (
+        "fmt"
+
+        "github.com/TyphonHill/go-mermaid/diagrams/utils/basediagram"
+)
 
 // Cardinality represents the relationship cardinality
 type Cardinality string
@@ -1319,7 +1340,7 @@ func (r *Relationship) String() string <span class="cov8" title="1">{
         if label == "" </span><span class="cov8" title="1">{
                 label = "relates"
         }</span>
-        <span class="cov8" title="1">return fmt.Sprintf("\t%s %s %s : %s\n", r.From.Name, string(r.Cardinality), r.To.Name, label)</span>
+        <span class="cov8" title="1">return fmt.Sprintf(basediagram.Indentation+"%s %s %s : %s\n", r.From.Name, string(r.Cardinality), r.To.Name, label)</span>
 }
 </pre>
 		
@@ -1328,10 +1349,12 @@ func (r *Relationship) String() string <span class="cov8" title="1">{
 import (
         "fmt"
         "strings"
+
+        "github.com/TyphonHill/go-mermaid/diagrams/utils/basediagram"
 )
 
 const (
-        baseClassString string = "\tclassDef %s %s\n"
+        baseClassString string = basediagram.Indentation + "classDef %s %s\n"
 )
 
 // Classes are a convenient way of creating a node style since you can attach them directly to a node.
@@ -1372,6 +1395,7 @@ import (
         "strings"
 
         "github.com/TyphonHill/go-mermaid/diagrams/utils"
+        "github.com/TyphonHill/go-mermaid/diagrams/utils/basediagram"
 )
 
 type flowchartDirection string
@@ -1406,7 +1430,6 @@ const (
 )
 
 const (
-        baseTitleString              string = "---\ntitle: %s\n---\n\n"
         baseCurveStyleString         string = "%%%%{ init: { 'flowchart': { 'curve': '%s' } } }%%%%\n"
         baseFlowchartDirectionString string = "flowchart %s\n"
 )
@@ -1416,7 +1439,7 @@ const (
 // multi-directional arrows, and any linking to and from subgraphs.
 // Reference: https://mermaid.js.org/syntax/flowchart.html
 type Flowchart struct {
-        utils.BaseDiagram
+        basediagram.BaseDiagram
         Direction   flowchartDirection
         CurveStyle  curveStyle
         classes     []*Class
@@ -1425,6 +1448,20 @@ type Flowchart struct {
         links       []*Link
         idGenerator utils.IDGenerator
 }
+
+// NewFlowchart creates a new flowchart diagram
+func NewFlowchart() *Flowchart <span class="cov8" title="1">{
+        return &amp;Flowchart{
+                BaseDiagram: basediagram.NewBaseDiagram(),
+                Direction:   FlowchartDirectionTopToBottom,
+                CurveStyle:  CurveStyleNone,
+                classes:     make([]*Class, 0),
+                nodes:       make([]*Node, 0),
+                subgraphs:   make([]*Subgraph, 0),
+                links:       make([]*Link, 0),
+                idGenerator: utils.NewIDGenerator(),
+        }
+}</span>
 
 // SetDirection sets the flowchart direction and returns the flowchart for chaining
 func (f *Flowchart) SetDirection(direction flowchartDirection) *Flowchart <span class="cov8" title="1">{
@@ -1483,11 +1520,7 @@ func (f *Flowchart) AddClass(name string) (newClass *Class) <span class="cov8" t
 func (f *Flowchart) String() string <span class="cov8" title="1">{
         var sb strings.Builder
 
-        if len(f.Title) &gt; 0 </span><span class="cov8" title="1">{
-                sb.WriteString(fmt.Sprintf(string(baseTitleString), f.Title))
-        }</span>
-
-        <span class="cov8" title="1">if f.CurveStyle != CurveStyleNone </span><span class="cov0" title="0">{
+        if f.CurveStyle != CurveStyleNone </span><span class="cov0" title="0">{
                 sb.WriteString(fmt.Sprintf(string(baseCurveStyleString), string(f.CurveStyle)))
         }</span>
 
@@ -1509,21 +1542,8 @@ func (f *Flowchart) String() string <span class="cov8" title="1">{
                 sb.WriteString(link.String())
         }</span>
 
-        <span class="cov8" title="1">return f.WrapWithFence(sb.String())</span>
+        <span class="cov8" title="1">return f.BaseDiagram.String(sb.String())</span>
 }
-
-// NewFlowchart creates a new flowchart diagram
-func NewFlowchart() *Flowchart <span class="cov8" title="1">{
-        return &amp;Flowchart{
-                Direction:   FlowchartDirectionTopToBottom,
-                CurveStyle:  CurveStyleNone,
-                classes:     make([]*Class, 0),
-                nodes:       make([]*Node, 0),
-                subgraphs:   make([]*Subgraph, 0),
-                links:       make([]*Link, 0),
-                idGenerator: utils.NewIDGenerator(),
-        }
-}</span>
 </pre>
 		
 		<pre class="file" id="file16" style="display: none">package flowchart
@@ -1531,6 +1551,8 @@ func NewFlowchart() *Flowchart <span class="cov8" title="1">{
 import (
         "fmt"
         "strings"
+
+        "github.com/TyphonHill/go-mermaid/diagrams/utils/basediagram"
 )
 
 type linkShape string
@@ -1556,7 +1578,7 @@ const (
 )
 
 const (
-        baseLinkString     string = "\t%s %s%s%s%s %s\n"
+        baseLinkString     string = basediagram.Indentation + "%s %s%s%s%s %s\n"
         baseLinkTextString string = "|%s|"
 )
 
@@ -1641,6 +1663,8 @@ func (l *Link) String() string <span class="cov8" title="1">{
 import (
         "fmt"
         "strings"
+
+        "github.com/TyphonHill/go-mermaid/diagrams/utils/basediagram"
 )
 
 type nodeShape string
@@ -1697,9 +1721,9 @@ const (
 )
 
 const (
-        baseNodeShapeString string = "\t%s@{ shape: %s, label: \"%s\"}"
+        baseNodeShapeString string = basediagram.Indentation + "%s@{ shape: %s, label: \"%s\"}"
         baseNodeClassString string = ":::%s"
-        baseNodeStyleString string = "\tstyle %s %s\n"
+        baseNodeStyleString string = basediagram.Indentation + "style %s %s\n"
 )
 
 // Node represents a node in a flowchart
@@ -1835,14 +1859,15 @@ import (
         "strings"
 
         "github.com/TyphonHill/go-mermaid/diagrams/utils"
+        "github.com/TyphonHill/go-mermaid/diagrams/utils/basediagram"
 )
 
 const (
-        baseSubgraphString          string = "\tsubgraph %s [%s]\n"
-        baseSubgraphDirectionString string = "\t\tdirection %s\n"
-        baseSubgraphEndString       string = "\tend\n"
-        baseSubgraphLinkString      string = "\t%s"
-        baseSubgraphSubgraphString  string = "\t%s"
+        baseSubgraphString          string = basediagram.Indentation + "subgraph %s [%s]\n"
+        baseSubgraphDirectionString string = basediagram.Indentation + "direction %s\n"
+        baseSubgraphEndString       string = basediagram.Indentation + "end\n"
+        baseSubgraphLinkString      string = basediagram.Indentation + "%s"
+        baseSubgraphSubgraphString  string = basediagram.Indentation + "%s"
 )
 
 // List of possible Subgraph directions.
@@ -1966,11 +1991,12 @@ import (
         "strings"
 
         "github.com/TyphonHill/go-mermaid/diagrams/utils"
+        "github.com/TyphonHill/go-mermaid/diagrams/utils/basediagram"
 )
 
 // Diagram represents a sequence diagram with actors, messages, and rendering options.
 type Diagram struct {
-        utils.BaseDiagram
+        basediagram.BaseDiagram
         Actors     []*Actor
         Messages   []*Message
         autonumber bool
@@ -1979,9 +2005,10 @@ type Diagram struct {
 // NewDiagram creates a new sequence diagram with default settings.
 func NewDiagram() *Diagram <span class="cov8" title="1">{
         return &amp;Diagram{
-                Actors:     make([]*Actor, 0),
-                Messages:   make([]*Message, 0),
-                autonumber: false,
+                BaseDiagram: basediagram.NewBaseDiagram(),
+                Actors:      make([]*Actor, 0),
+                Messages:    make([]*Message, 0),
+                autonumber:  false,
         }
 }</span>
 
@@ -2031,18 +2058,14 @@ func (d *Diagram) AddMessage(from, to *Actor, msgType MessageType, text string) 
 func (d *Diagram) String() string <span class="cov8" title="1">{
         var sb strings.Builder
 
-        if d.Title != "" </span><span class="cov8" title="1">{
-                sb.WriteString(fmt.Sprintf("---\ntitle: %s\n---\n\n", d.Title))
-        }</span>
-
-        <span class="cov8" title="1">sb.WriteString("sequenceDiagram\n")
+        sb.WriteString("sequenceDiagram\n")
 
         if d.autonumber </span><span class="cov8" title="1">{
                 sb.WriteString("autonumber\n")
         }</span>
 
         <span class="cov8" title="1">for _, actor := range d.Actors </span><span class="cov8" title="1">{
-                sb.WriteString(fmt.Sprintf("\t%s %s as %s\n",
+                sb.WriteString(fmt.Sprintf(basediagram.Indentation+"%s %s as %s\n",
                         actor.Type, actor.ID, actor.Name))
         }</span>
 
@@ -2050,7 +2073,7 @@ func (d *Diagram) String() string <span class="cov8" title="1">{
                 sb.WriteString(message.String(""))
         }</span>
 
-        <span class="cov8" title="1">return d.WrapWithFence(sb.String())</span>
+        <span class="cov8" title="1">return d.BaseDiagram.String(sb.String())</span>
 }
 
 // RenderToFile saves the diagram to a file at the specified path.
@@ -2286,15 +2309,15 @@ func (n *Note) String(curIndentation string) string <span class="cov8" title="1"
 package state
 
 import (
-        "fmt"
         "strings"
 
         "github.com/TyphonHill/go-mermaid/diagrams/utils"
+        "github.com/TyphonHill/go-mermaid/diagrams/utils/basediagram"
 )
 
 // Diagram represents a state diagram with states, transitions, and rendering options.
 type Diagram struct {
-        utils.BaseDiagram
+        basediagram.BaseDiagram
         States      []*State
         Transitions []*Transition
 }
@@ -2302,6 +2325,7 @@ type Diagram struct {
 // NewDiagram creates a new state diagram with default settings.
 func NewDiagram() *Diagram <span class="cov8" title="1">{
         return &amp;Diagram{
+                BaseDiagram: basediagram.NewBaseDiagram(),
                 States:      make([]*State, 0),
                 Transitions: make([]*Transition, 0),
         }
@@ -2325,11 +2349,7 @@ func (d *Diagram) AddTransition(from, to *State, description string) *Transition
 func (d *Diagram) String() string <span class="cov8" title="1">{
         var sb strings.Builder
 
-        if d.Title != "" </span><span class="cov8" title="1">{
-                sb.WriteString(fmt.Sprintf("---\ntitle: %s\n---\n\n", d.Title))
-        }</span>
-
-        <span class="cov8" title="1">sb.WriteString("stateDiagram-v2\n")
+        sb.WriteString("stateDiagram-v2\n")
 
         for _, state := range d.States </span><span class="cov8" title="1">{
                 sb.WriteString(state.String(""))
@@ -2339,7 +2359,7 @@ func (d *Diagram) String() string <span class="cov8" title="1">{
                 sb.WriteString(transition.String(""))
         }</span>
 
-        <span class="cov8" title="1">return d.WrapWithFence(sb.String())</span>
+        <span class="cov8" title="1">return d.BaseDiagram.String(sb.String())</span>
 }
 
 // RenderToFile saves the diagram to a file at the specified path.
@@ -2353,6 +2373,8 @@ func (d *Diagram) RenderToFile(path string) error <span class="cov0" title="0">{
 import (
         "fmt"
         "strings"
+
+        "github.com/TyphonHill/go-mermaid/diagrams/utils/basediagram"
 )
 
 // StateType represents the different types of states in a state diagram.
@@ -2371,15 +2393,15 @@ const (
 
 // Base string formats for state diagram elements
 const (
-        baseStartState     string = "\t[*] --&gt; %s\n"
-        baseEndState       string = "\t%s --&gt; [*]\n"
-        baseChoiceState    string = "\tstate %s &lt;&lt;choice&gt;&gt;\n"
-        baseForkState      string = "\tstate %s &lt;&lt;fork&gt;&gt;\n"
-        baseJoinState      string = "\tstate %s &lt;&lt;join&gt;&gt;\n"
-        baseNormalState    string = "\tstate %q as %s\n"
-        baseCompositeStart string = "\tstate %s {\n"
-        baseCompositeEnd   string = "\t}\n"
-        baseNote           string = "\tnote %s of %s: %s\n"
+        baseStartState     string = basediagram.Indentation + "[*] --&gt; %s\n"
+        baseEndState       string = basediagram.Indentation + "%s --&gt; [*]\n"
+        baseChoiceState    string = basediagram.Indentation + "state %s &lt;&lt;choice&gt;&gt;\n"
+        baseForkState      string = basediagram.Indentation + "state %s &lt;&lt;fork&gt;&gt;\n"
+        baseJoinState      string = basediagram.Indentation + "state %s &lt;&lt;join&gt;&gt;\n"
+        baseNormalState    string = basediagram.Indentation + "state %q as %s\n"
+        baseCompositeStart string = basediagram.Indentation + "state %s {\n"
+        baseCompositeEnd   string = basediagram.Indentation + "}\n"
+        baseNote           string = basediagram.Indentation + "note %s of %s: %s\n"
 )
 
 // NotePosition represents the positioning of a note in a state diagram.
@@ -2544,10 +2566,10 @@ func (t *Transition) String(indentation string) string <span class="cov8" title=
 package timeline
 
 import (
-        "fmt"
         "strings"
 
         "github.com/TyphonHill/go-mermaid/diagrams/utils"
+        "github.com/TyphonHill/go-mermaid/diagrams/utils/basediagram"
 )
 
 type timelineTheme string
@@ -2566,7 +2588,7 @@ const (
 
 // Diagram represents a Mermaid timeline diagram
 type Diagram struct {
-        utils.BaseDiagram
+        basediagram.BaseDiagram
         Sections          []*Section
         theme             timelineTheme
         disableMulticolor bool
@@ -2575,6 +2597,7 @@ type Diagram struct {
 // NewDiagram creates a new timeline diagram
 func NewDiagram() *Diagram <span class="cov8" title="1">{
         return &amp;Diagram{
+                BaseDiagram:       basediagram.NewBaseDiagram(),
                 Sections:          make([]*Section, 0),
                 theme:             TimelineThemeBase,
                 disableMulticolor: false,
@@ -2607,18 +2630,13 @@ func (d *Diagram) AddSection(title string) *Section <span class="cov8" title="1"
 func (d *Diagram) String() string <span class="cov8" title="1">{
         var sb strings.Builder
 
-        sb.WriteString(fmt.Sprintf(baseInitString, d.theme, d.disableMulticolor))
         sb.WriteString("timeline\n")
 
-        if d.Title != "" </span><span class="cov8" title="1">{
-                sb.WriteString(fmt.Sprintf("\ttitle %s\n", d.Title))
-        }</span>
-
-        <span class="cov8" title="1">for _, section := range d.Sections </span><span class="cov8" title="1">{
+        for _, section := range d.Sections </span><span class="cov8" title="1">{
                 sb.WriteString(section.String())
         }</span>
 
-        <span class="cov8" title="1">return d.WrapWithFence(sb.String())</span>
+        <span class="cov8" title="1">return d.BaseDiagram.String(sb.String())</span>
 }
 
 // RenderToFile saves the diagram to a file at the specified path
@@ -2632,12 +2650,14 @@ func (d *Diagram) RenderToFile(path string) error <span class="cov0" title="0">{
 import (
         "fmt"
         "strings"
+
+        "github.com/TyphonHill/go-mermaid/diagrams/utils/basediagram"
 )
 
 // Base string formats for timeline events
 const (
-        eventTitle string = "\t\t%s\n"
-        eventText  string = "\t\t: %s\n"
+        eventTitle string = basediagram.Indentation + basediagram.Indentation + "%s\n"
+        eventText  string = basediagram.Indentation + basediagram.Indentation + ": %s\n"
 )
 
 // Event represents a single event in the timeline
@@ -2686,11 +2706,13 @@ func (e *Event) String() string <span class="cov8" title="1">{
 import (
         "fmt"
         "strings"
+
+        "github.com/TyphonHill/go-mermaid/diagrams/utils/basediagram"
 )
 
 // Base string formats for timeline sections
 const (
-        baseSectionTitle string = "\tsection %s\n"
+        baseSectionTitle string = basediagram.Indentation + "section %s\n"
 )
 
 // Section represents a section in the timeline diagram
@@ -2734,35 +2756,30 @@ func (s *Section) String() string <span class="cov8" title="1">{
 package userjourney
 
 import (
-        "fmt"
         "strings"
 
         "github.com/TyphonHill/go-mermaid/diagrams/utils"
+        "github.com/TyphonHill/go-mermaid/diagrams/utils/basediagram"
 )
 
 // Base string formats for user journey diagrams
 const (
         baseDiagramType  string = "journey\n"
-        baseDiagramTitle string = "\ttitle %s\n"
+        baseDiagramTitle string = basediagram.Indentation + "title %s\n"
 )
 
 // Diagram represents a Mermaid User Journey diagram
 type Diagram struct {
-        utils.BaseDiagram
+        basediagram.BaseDiagram
         Sections []*Section
 }
 
 // NewDiagram creates a new User Journey diagram
 func NewDiagram() *Diagram <span class="cov8" title="1">{
         return &amp;Diagram{
-                Sections: make([]*Section, 0),
+                BaseDiagram: basediagram.NewBaseDiagram(),
+                Sections:    make([]*Section, 0),
         }
-}</span>
-
-// SetTitle sets the diagram title and returns the diagram for chaining
-func (d *Diagram) SetTitle(title string) *Diagram <span class="cov8" title="1">{
-        d.Title = title
-        return d
 }</span>
 
 // AddSection adds a new section to the diagram
@@ -2778,15 +2795,11 @@ func (d *Diagram) String() string <span class="cov8" title="1">{
 
         sb.WriteString(baseDiagramType)
 
-        if d.Title != "" </span><span class="cov8" title="1">{
-                sb.WriteString(fmt.Sprintf(baseDiagramTitle, d.Title))
-        }</span>
-
-        <span class="cov8" title="1">for _, section := range d.Sections </span><span class="cov8" title="1">{
+        for _, section := range d.Sections </span><span class="cov8" title="1">{
                 sb.WriteString(section.String())
         }</span>
 
-        <span class="cov8" title="1">return d.WrapWithFence(sb.String())</span>
+        <span class="cov8" title="1">return d.BaseDiagram.String(sb.String())</span>
 }
 
 // RenderToFile renders the diagram to a file
@@ -2800,13 +2813,15 @@ func (d *Diagram) RenderToFile(path string) error <span class="cov0" title="0">{
 import (
         "fmt"
         "strings"
+
+        "github.com/TyphonHill/go-mermaid/diagrams/utils/basediagram"
 )
 
 // Base string formats for user journey sections and tasks
 const (
-        baseSectionTitle   string = "\tsection %s\n"
-        baseTaskWithPartic string = "\t\t%s: %d: %s\n"
-        baseTaskNoPartic   string = "\t\t%s: %d\n"
+        baseSectionTitle   string = basediagram.Indentation + "section %s\n"
+        baseTaskWithPartic string = basediagram.Indentation + basediagram.Indentation + "%s: %d: %s\n"
+        baseTaskNoPartic   string = basediagram.Indentation + basediagram.Indentation + "%s: %d\n"
 )
 
 // Section represents a section in the user journey
@@ -2868,91 +2883,119 @@ func (s *Section) String() string <span class="cov8" title="1">{
 }
 </pre>
 		
-		<pre class="file" id="file32" style="display: none">package utils
+		<pre class="file" id="file32" style="display: none">package basediagram
+
+import (
+        "fmt"
+        "strings"
+)
+
+const Indentation = "    "
+
+const (
+        baseDiagramSeparator = "---\n"
+        baseDiagramTitle     = "title: %s\n"
+)
 
 // BaseDiagram provides common functionality for all diagram types
 type BaseDiagram struct {
-        Title string
+        title string
+        ConfigurationProperties
         MarkdownFencer
 }
 
 // NewBaseDiagram creates a new BaseDiagram with default settings
 func NewBaseDiagram() BaseDiagram <span class="cov8" title="1">{
-        return BaseDiagram{}
+        return BaseDiagram{
+                title: "",
+                ConfigurationProperties: ConfigurationProperties{
+                        theme:       ThemeDefault,
+                        maxTextSize: 50000,
+                        maxEdges:    500,
+                        fontSize:    16,
+                },
+                MarkdownFencer: MarkdownFencer{
+                        markdownFence: false,
+                },
+        }
 }</span>
 
 // SetTitle sets the diagram title and returns the diagram for chaining
 func (d *BaseDiagram) SetTitle(title string) *BaseDiagram <span class="cov8" title="1">{
-        d.Title = title
+        d.title = title
         return d
 }</span>
 
-// GetTitle returns the diagram title
-func (d *BaseDiagram) GetTitle() string <span class="cov8" title="1">{
-        return d.Title
+func (d *BaseDiagram) String(diagramText string) string <span class="cov8" title="1">{
+        var sb strings.Builder
+
+        sb.WriteString(baseDiagramSeparator)
+        sb.WriteString(fmt.Sprintf(baseDiagramTitle, d.title))
+        sb.WriteString(d.ConfigurationProperties.String())
+        sb.WriteString(baseDiagramSeparator)
+
+        sb.WriteString(diagramText)
+
+        return d.MarkdownFencer.WrapWithFence(sb.String())
 }</span>
 </pre>
 		
-		<pre class="file" id="file33" style="display: none">package utils
+		<pre class="file" id="file33" style="display: none">package basediagram
 
 import (
         "fmt"
-        "os"
-        "path/filepath"
+        "strings"
 )
 
-// RenderToFile writes content to a file, handling directory creation
-func RenderToFile(path string, content string) error <span class="cov8" title="1">{
-        // Create directory if needed
-        dir := filepath.Dir(path)
-        if dir != "" </span><span class="cov8" title="1">{
-                if err := os.MkdirAll(dir, 0755); err != nil </span><span class="cov0" title="0">{
-                        return fmt.Errorf("failed to create directory: %w", err)
-                }</span>
-        }
-
-        <span class="cov8" title="1">if err := os.WriteFile(path, []byte(content), 0644); err != nil </span><span class="cov0" title="0">{
-                return fmt.Errorf("failed to write file: %w", err)
-        }</span>
-
-        <span class="cov8" title="1">return nil</span>
-}
-</pre>
-		
-		<pre class="file" id="file34" style="display: none">package utils
-
-import "fmt"
-
-// IDGenerator defines the interface for generating unique IDs
-type IDGenerator interface {
-        NextID() string
+type ConfigurationProperties struct {
+        theme       Theme
+        maxTextSize int
+        maxEdges    int
+        fontSize    int
 }
 
-// DefaultIDGenerator provides a simple incremental ID generator
-type DefaultIDGenerator struct {
-        nextID int
-}
+const (
+        configPropertyBase        = "config:\n"
+        configPropertyTheme       = "%stheme: %s\n"
+        configPropertyMaxTextSize = "%smaxTextSize: %d\n"
+        configPropertyMaxEdges    = "%smaxEdges: %d\n"
+        configPropertyFontSize    = "%sfontSize: %d\n"
+)
 
-// NewIDGenerator creates a new DefaultIDGenerator
-func NewIDGenerator() *DefaultIDGenerator <span class="cov8" title="1">{
-        return &amp;DefaultIDGenerator{nextID: 0}
+func (c *ConfigurationProperties) SetTheme(theme Theme) *ConfigurationProperties <span class="cov0" title="0">{
+        c.theme = theme
+        return c
 }</span>
 
-// NextID generates the next unique ID
-func (g *DefaultIDGenerator) NextID() string <span class="cov8" title="1">{
-        id := g.nextID
-        g.nextID++
-        return fmt.Sprintf("%d", id)
+func (c *ConfigurationProperties) SetMaxTextSize(maxTextSize int) *ConfigurationProperties <span class="cov0" title="0">{
+        c.maxTextSize = maxTextSize
+        return c
 }</span>
 
-// Reset resets the ID generator to its initial state
-func (g *DefaultIDGenerator) Reset() *DefaultIDGenerator <span class="cov8" title="1">{
-        g.nextID = 0
-        return g
+func (c *ConfigurationProperties) SetMaxEdges(maxEdges int) *ConfigurationProperties <span class="cov0" title="0">{
+        c.maxEdges = maxEdges
+        return c
+}</span>
+
+func (c *ConfigurationProperties) SetFontSize(fontSize int) *ConfigurationProperties <span class="cov0" title="0">{
+        c.fontSize = fontSize
+        return c
+}</span>
+
+func (c *ConfigurationProperties) String() string <span class="cov8" title="1">{
+        var sb strings.Builder
+
+        sb.WriteString(configPropertyBase)
+        sb.WriteString(fmt.Sprintf(configPropertyTheme, Indentation, c.theme))
+        sb.WriteString(fmt.Sprintf(configPropertyMaxTextSize, Indentation, c.maxTextSize))
+        sb.WriteString(fmt.Sprintf(configPropertyMaxEdges, Indentation, c.maxEdges))
+        sb.WriteString(fmt.Sprintf(configPropertyFontSize, Indentation, c.fontSize))
+
+        return sb.String()
 }</span>
 </pre>
 		
-		<pre class="file" id="file35" style="display: none">package utils
+		<pre class="file" id="file34" style="display: none">package basediagram
 
 import "strings"
 
@@ -2989,6 +3032,65 @@ func (m *MarkdownFencer) WrapWithFence(content string) string <span class="cov8"
         sb.WriteString("\n```\n")
         return sb.String()</span>
 }
+</pre>
+		
+		<pre class="file" id="file35" style="display: none">package utils
+
+import (
+        "fmt"
+        "os"
+        "path/filepath"
+)
+
+// RenderToFile writes content to a file, handling directory creation
+func RenderToFile(path string, content string) error <span class="cov8" title="1">{
+        // Create directory if needed
+        dir := filepath.Dir(path)
+        if dir != "" </span><span class="cov8" title="1">{
+                if err := os.MkdirAll(dir, 0755); err != nil </span><span class="cov0" title="0">{
+                        return fmt.Errorf("failed to create directory: %w", err)
+                }</span>
+        }
+
+        <span class="cov8" title="1">if err := os.WriteFile(path, []byte(content), 0644); err != nil </span><span class="cov0" title="0">{
+                return fmt.Errorf("failed to write file: %w", err)
+        }</span>
+
+        <span class="cov8" title="1">return nil</span>
+}
+</pre>
+		
+		<pre class="file" id="file36" style="display: none">package utils
+
+import "fmt"
+
+// IDGenerator defines the interface for generating unique IDs
+type IDGenerator interface {
+        NextID() string
+}
+
+// DefaultIDGenerator provides a simple incremental ID generator
+type DefaultIDGenerator struct {
+        nextID int
+}
+
+// NewIDGenerator creates a new DefaultIDGenerator
+func NewIDGenerator() *DefaultIDGenerator <span class="cov8" title="1">{
+        return &amp;DefaultIDGenerator{nextID: 0}
+}</span>
+
+// NextID generates the next unique ID
+func (g *DefaultIDGenerator) NextID() string <span class="cov8" title="1">{
+        id := g.nextID
+        g.nextID++
+        return fmt.Sprintf("%d", id)
+}</span>
+
+// Reset resets the ID generator to its initial state
+func (g *DefaultIDGenerator) Reset() *DefaultIDGenerator <span class="cov8" title="1">{
+        g.nextID = 0
+        return g
+}</span>
 </pre>
 		
 		</div>
