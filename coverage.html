@@ -109,7 +109,7 @@
 				
 				<option value="file26">github.com/TyphonHill/go-mermaid/diagrams/state/transition.go (100.0%)</option>
 				
-				<option value="file27">github.com/TyphonHill/go-mermaid/diagrams/timeline/diagram.go (91.7%)</option>
+				<option value="file27">github.com/TyphonHill/go-mermaid/diagrams/timeline/diagram.go (75.0%)</option>
 				
 				<option value="file28">github.com/TyphonHill/go-mermaid/diagrams/timeline/event.go (100.0%)</option>
 				
@@ -2550,17 +2550,50 @@ import (
         "github.com/TyphonHill/go-mermaid/diagrams/utils"
 )
 
+type timelineTheme string
+
+const (
+        TimelineThemeBase       timelineTheme = "base"
+        TimelineThemeModernDark timelineTheme = "forest"
+        TimelineThemeDark       timelineTheme = "dark"
+        TimelineThemeDefault    timelineTheme = "default"
+        TimelineThemeNeutral    timelineTheme = "neutral"
+)
+
+const (
+        baseInitString string = "%%%%{init: { 'theme': '%s', 'timeline': {'disableMulticolor': %t}}}%%%%\n"
+)
+
 // Diagram represents a Mermaid timeline diagram
 type Diagram struct {
         utils.BaseDiagram
-        Sections []*Section
+        Sections          []*Section
+        theme             timelineTheme
+        disableMulticolor bool
 }
 
 // NewDiagram creates a new timeline diagram
 func NewDiagram() *Diagram <span class="cov8" title="1">{
         return &amp;Diagram{
-                Sections: make([]*Section, 0),
+                Sections:          make([]*Section, 0),
+                theme:             TimelineThemeBase,
+                disableMulticolor: false,
         }
+}</span>
+
+// SetTheme sets the theme for the timeline diagram
+func (d *Diagram) SetTheme(theme timelineTheme) <span class="cov0" title="0">{
+        d.theme = theme
+}</span>
+
+// EnableMultiColot enables the multi-color feature for the timeline diagram
+func (d *Diagram) EnableMultiColot() <span class="cov0" title="0">{
+        d.disableMulticolor = false
+}</span>
+
+// DisableMultiColot disables the multi-color feature for the timeline diagram
+func (d *Diagram) DisableMultiColot() <span class="cov0" title="0">{
+        d.disableMulticolor = true
 }</span>
 
 // AddSection creates and adds a new section to the timeline
@@ -2574,6 +2607,7 @@ func (d *Diagram) AddSection(title string) *Section <span class="cov8" title="1"
 func (d *Diagram) String() string <span class="cov8" title="1">{
         var sb strings.Builder
 
+        sb.WriteString(fmt.Sprintf(baseInitString, d.theme, d.disableMulticolor))
         sb.WriteString("timeline\n")
 
         if d.Title != "" </span><span class="cov8" title="1">{
